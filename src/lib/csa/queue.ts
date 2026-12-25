@@ -80,6 +80,7 @@ export const DOCUMENT_STATUSES = [
 ] as const;
 
 export const NEGOTIATION_STATUSES = [
+  "approved",
   "negotiating_terms",
   "awaiting_confirmation",
 ] as const;

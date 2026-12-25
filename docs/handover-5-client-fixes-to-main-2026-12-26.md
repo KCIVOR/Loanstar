@@ -1,0 +1,68 @@
+# Handover: five client reports to main — corrected release candidate
+
+Updated December 26, 2026 (Asia/Manila). This replaces the earlier audit-only instructions. See [the client release checklist](client-five-fixes-release-checklist-2026-12-26.md) for per-report implementation, evidence and outstanding acceptance checks.
+
+## Current boundary
+
+- Candidate: `codex/client-five-fixes-release`, isolated at `.worktrees/client-five-fixes-release`, based on main `91cd440`.
+- Original staging checkout is preserved, including its unrelated edits. Production branch and database have not been changed.
+- Remote refs were read directly: main `91cd440`, staging `780e55b`; their committed difference is documentation only.
+- The original 39 files were copied selectively, then corrected. The final candidate also contains regression coverage, three test-harness repairs, production-build configuration, this checklist, a packaged template and minimized evidence. **The old 39-file list is not the complete final release.** Use the [release manifest](release-evidence/client-five-fixes-2026-12-26/release-manifest.json).
+- Local validation uses **staging** environment variables. Do not deploy the local `.next` output or copy `.env.local` into production. The production pipeline must build the reviewed source using its own production environment.
+
+## Scope
+
+The client reports are **2 through 6**. Report 3 has count and counteroffer sub-fixes; reports 4 and 5 concern the same advance-payment feature. Report 1 (No PDC) is not built and is excluded.
+
+1. Final Computation Sheet: one active set of figures in the client's three-section print layout, with SF/SME variants. It is not a single-column layout.
+2. CSA negotiation: approved files count under In negotiation; unsigned approved terms can be recalculated and returned to Committee for new votes.
+3. Advance payment: amount input, monthly first-N-paid behavior, net deduction, ledger credit and voucher line `5003015`. The deducted amount must match the selected installments including discounts, and is checked before save and before AR creation. Amount-only deductions with zero months settle no installments.
+4. Account opening: typed amount, save/clear behavior and corrected Seafarer Net less security solving.
+5. Client-workbook centavo alignment is included where needed for these calculations. The seven previously identified broader calculator differences remain unresolved; this release is not full Excel parity or client acceptance.
+
+## Database changes: TWO migrations
+
+| Repository file | Purpose | Current staging receipt | Production status |
+|---|---|---|---|
+| `supabase/migrations/20261221120000_advance_paid_installments.sql` | Nonnegative `advance_paid_amount numeric(14,2) not null default 0` on schedules | `20261220223317`, name `advance_paid_installments` | Column and migration absent at preflight |
+| `supabase/migrations/20261225232510_atomic_csa_counteroffer.sql` | Service-role-only, security-invoker function to save computation and reset workflow/votes in one transaction | `20261225232745`, name `atomic_csa_counteroffer` | Function absent at preflight |
+
+Apply both exact reviewed SQL files **before deploying the candidate code**. Existing code remains compatible with the additive changes. JSON deductions require no separate columns. No RLS policy is widened and no new environment variable is introduced.
+
+The hosted migration tool records its own timestamp, so receipt versions differ from the local filenames. Preserve and check the explicit version/name/content mapping; do not invent history equality, blindly replay migrations, rename historical files, or run a blanket `supabase db push` across the unrelated migration backlog. When applying to production, prefer a controlled migration runner that preserves repository versions; if the tool assigns a timestamp, record that receipt alongside the reviewed SQL and resolve the history mapping deliberately before later CLI deployments.
+
+Counteroffer migration was applied **only to staging** during this preparation. Successful-save, failed-insert rollback, stale-status and signed-negotiation database assertions passed. The test transaction was rolled back. `anon` and `authenticated` cannot execute the function; `service_role` can. Existing unrelated advisor findings were not changed by this release.
+
+## Template and rendering
+
+The release artifact is [final-computation-sheet-v5.docx](release-assets/final-computation-sheet-v5.docx), 153,747 bytes, SHA-256 `a3d716c3b73d7b37f9b7e131f4c4ce34e334ae1a75e8ba6665133f20327690e7`. This preparation downloaded staging's published Word asset and verified byte-for-byte equality. Fresh local SF and SME PDF renders succeeded using the candidate's real staging context loader and Gotenberg. No rendered-document rows or storage uploads were created by those tests.
+
+Production currently publishes HTML v1 for `final_computation_sheet`. Upload the packaged Word file through Admin as a **new production-local draft version**. The next production version number need not be 5; do not reuse staging template/version IDs or storage paths. Preview with the matching candidate and publish in coordination with its code deployment. Keep production v1 for rollback.
+
+Production `doc_render_engine` was read and is `chromium`; its Gotenberg URL is configured. Endpoint health, credentials in the deployed runtime and an actual production render remain smoke checks. Staging remains `pdfmake`; no shared render setting was changed. Word templates use Gotenberg's LibreOffice route regardless of the HTML engine setting. The known HTML/pdfmake release failure LS-DEF-014 remains a conditional blocker wherever that configuration is used.
+
+## Validation and limits
+
+[Final verification results](release-evidence/client-five-fixes-2026-12-26/verification-results.md) distinguish the baseline, final suite, strict application build, existing full-test type errors, current browser checks, rolled-back database tests and historical end-to-end evidence.
+
+Correction to the earlier handover: `.mts` IS included in `tsconfig.json`. The new rounding tests' unsupported suffix imports have been repaired. Application type checking remains enabled in the production build, using `tsconfig.build.json` to exclude test fixtures. The full default type check still reports existing test-fixture problems; it is not reported as passing. The complete existing `.mts` runtime test suite runs separately.
+
+The final code must be rechecked if changed. Prior three-run staging releases, collector checks and six PDF comparisons are historical evidence, not reruns of this final transactional candidate. Fresh positive Committee voting/disclosure/signing, borrower/remedial/aging screens and native Excel recalculation were not completed during this preparation. Client decisions/acceptance remain explicitly pending in the checklist.
+
+## Excluded changes
+
+Do not copy quick-login UI, seed-account helpers, ESTRADA rate changes, nine historical production-reconciliation SQL files, unrelated scripts, debug/test output, environment files or arbitrary original-worktree documentation. The two existing test files formerly excluded by the earlier handover now have narrowly scoped deterministic test-harness repairs in the candidate; take the candidate versions, not all original-worktree edits.
+
+## Release order — after approval
+
+1. Review the final candidate and manifest; confirm the recorded tests/build are from its final code. Recheck origin/main and the production prerequisites for drift.
+2. Confirm the production deployment environment targets `acopcwlhkovssjnrqygk`, not the candidate's local staging environment. Do not copy local secrets or compiled staging assets.
+3. Apply only the two reviewed migrations to production and verify column type/default/check, function definition and grants, and migration receipts. Do not backfill historical installments or recalculate existing loans as part of this release.
+4. Upload the packaged Word template as a draft and verify its bytes/preview. Retain the old published template.
+5. Merge/push the reviewed candidate to main when authorized, and deploy through the existing production pipeline. Publish the new Word version with its matching deployed code.
+6. Smoke-test production with the allowed test record: CSA count/filter, unsigned counteroffer to Committee with cleared votes, reapproval/disclosure, signed-file rejection, account-opening and advance save/reload, advance funding consistency, generated SF/SME sheets, and a controlled release/ledger check if authorized. Read-only checks alone cannot prove paid-installment creation.
+7. Mark production tasks complete only after the application deployment, template publication and smoke evidence are verified. A Git push, a migration receipt or an earlier staging pass alone is insufficient.
+
+## Rollback
+
+Revert the application release and republish production's prior template. Leave the additive column and unused counteroffer function installed unless there is a separately reviewed reason to remove them. Never drop `advance_paid_amount` as an automatic rollback: nonzero paid-installment credits are financial data and must remain available to compatible readers or an explicit reconciliation plan. Reverting code does not undo applications already returned to Committee or advances already applied.

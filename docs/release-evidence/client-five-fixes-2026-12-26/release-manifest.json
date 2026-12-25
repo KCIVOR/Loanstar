@@ -1,0 +1,265 @@
+{
+  "baseCommit": "91cd440bc1788dd6ac77314a075621a09db59e08",
+  "branch": "codex/client-five-fixes-release",
+  "fileCountExcludingManifest": 64,
+  "note": "Git blob IDs identify staged source independent of working-copy newline conversion. This manifest does not hash itself. No environment files or built staging assets are included.",
+  "templateSha256": "a3d716c3b73d7b37f9b7e131f4c4ce34e334ae1a75e8ba6665133f20327690e7",
+  "files": [
+    {
+      "path": "docs/client-five-fixes-release-checklist-2026-12-26.md",
+      "gitBlob": "9ac366e7b0e293ed852475e8869220c164e123c8"
+    },
+    {
+      "path": "docs/handover-5-client-fixes-to-main-2026-12-26.md",
+      "gitBlob": "96109fe059e0dc3127c871d9a8e0ff7de6ba52f5"
+    },
+    {
+      "path": "docs/release-assets/final-computation-sheet-v5.docx",
+      "gitBlob": "0d70a52f0061bc88aabb71eb3140d330fd486219"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/baseline-typecheck.txt",
+      "gitBlob": "1b1c72b27799b82be16aeae50ef0a486791ffa59"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/candidate-full-typecheck.txt",
+      "gitBlob": "c1befa70d994dada2d0cde4717f1180f19712524"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/candidate-lint.txt",
+      "gitBlob": "9ba633c54ef0a7d4e2f3a7af9ae7157891dd422e"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/counteroffer-transaction-tests.sql",
+      "gitBlob": "5d1cca84440091c668e60697875cd488175201b5"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/csa-role-fields.png",
+      "gitBlob": "5ab250364eda2bcd3160b0b1748974a6c8e27aa1"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/database-verification.json",
+      "gitBlob": "505657a239feb16d767b5a0acea069478fe000cb"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-build.txt",
+      "gitBlob": "c495bb39e14f81fe97b0d2199275809050591922"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-computation-SF.pdf",
+      "gitBlob": "8afa3458ed6101c49541239cda3325d738c7bf61"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-computation-SF.png",
+      "gitBlob": "f470fb363cd0ad964a89517af5d3c41ae9cdaf5a"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-computation-SME.pdf",
+      "gitBlob": "fe8a75ab1af49e279223169c92d6073127f474ae"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-computation-SME.png",
+      "gitBlob": "cbe013e8746b4320747a1149a75dd0d7acebfea9"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-tests.txt",
+      "gitBlob": "6993baf1140d7415175e84821e5dd200fc0c4a93"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/template-render-verification.json",
+      "gitBlob": "0d22bbc191a98649da5c1cff72de5b2a35d32f97"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/verification-results.md",
+      "gitBlob": "a11500fb48ad1d602928d306c33bd3bffe6c2b6f"
+    },
+    {
+      "path": "next.config.ts",
+      "gitBlob": "d0c0b2f988f81516ce40b1d1bc2f55f5dba12151"
+    },
+    {
+      "path": "src/app/api/collector/accounts/[id]/route.ts",
+      "gitBlob": "0ce49505d97314704d6b65c9886e05b08119bd6b"
+    },
+    {
+      "path": "src/app/api/committee/applications/[id]/override/route.ts",
+      "gitBlob": "3656ea57c18ebd26d15af3e68f9893c25e6f9a79"
+    },
+    {
+      "path": "src/app/api/csa/applications/[id]/computation/route.ts",
+      "gitBlob": "879814b5f54c250f0d692ee22fd0278371a25208"
+    },
+    {
+      "path": "src/app/api/lra/applications/[id]/computation/route.ts",
+      "gitBlob": "6b3d8d975c3df61918e7fc694651256002cbfb5d"
+    },
+    {
+      "path": "src/app/api/remedial/accounts/[id]/route.ts",
+      "gitBlob": "214621253aadb9979c87ae7bcc2acad733574fe5"
+    },
+    {
+      "path": "src/app/csa/applications/[id]/page.tsx",
+      "gitBlob": "4cc7f13382457414c9383777edea21a34833d786"
+    },
+    {
+      "path": "src/app/lra/applications/[id]/page.tsx",
+      "gitBlob": "3462978816d0414192a4d1bc301ec17181fae557"
+    },
+    {
+      "path": "src/components/csa/ComputationPanel.tsx",
+      "gitBlob": "f7fc496f191ea46da9d1018cead7e2dc21965156"
+    },
+    {
+      "path": "src/lib/ar/__tests__/initialize-ar-account.test.mts",
+      "gitBlob": "ac454ce0bccf2621242cd2c99f141d9dd1255247"
+    },
+    {
+      "path": "src/lib/ar/__tests__/move-of-payment.test.mts",
+      "gitBlob": "41f9fb64a2be65c8896166236a2ba7b4cd3ef7af"
+    },
+    {
+      "path": "src/lib/ar/masterlist.ts",
+      "gitBlob": "5fef9352be86ce125da1f40f7b30aa556674b564"
+    },
+    {
+      "path": "src/lib/computation/__tests__/advance-months.test.mts",
+      "gitBlob": "521e47a8f977d74f37719e662561ecc9669b1ed2"
+    },
+    {
+      "path": "src/lib/computation/__tests__/other-deductions-payload.test.mts",
+      "gitBlob": "7fb113bda4d5d0e0c59bcf01c0f80fce168fedca"
+    },
+    {
+      "path": "src/lib/computation/__tests__/sf-other-deductions.test.mts",
+      "gitBlob": "932b27b3b5b0b368b1ab8f14bb730c746aa4396f"
+    },
+    {
+      "path": "src/lib/computation/__tests__/sf-workbook-rounding.test.mts",
+      "gitBlob": "cfca59d9e5fcfe74c5460d26b773f0914eb39527"
+    },
+    {
+      "path": "src/lib/computation/__tests__/sme-workbook-rounding.test.mts",
+      "gitBlob": "f8639104a3384ea9b5b9dd10e676061c0fb8dde6"
+    },
+    {
+      "path": "src/lib/computation/advance-months.ts",
+      "gitBlob": "a52aa1d255b677eb5adf72a9ea7478de499f181a"
+    },
+    {
+      "path": "src/lib/computation/other-deductions-payload.ts",
+      "gitBlob": "9fc8c8b3499920b14b4e334002b4c6837686fa13"
+    },
+    {
+      "path": "src/lib/computation/sf.ts",
+      "gitBlob": "c90900dbf295a7cc70e2e10f0a496243429a52cb"
+    },
+    {
+      "path": "src/lib/computation/sme.ts",
+      "gitBlob": "e139534de27606c98adb3437adaa12505787acff"
+    },
+    {
+      "path": "src/lib/computation/types.ts",
+      "gitBlob": "0d5746f338a670fa003a81710702c64c77267a32"
+    },
+    {
+      "path": "src/lib/csa/__tests__/queue.test.mts",
+      "gitBlob": "63eec4f93f9863a5821217bdda2ddce2dbfe0189"
+    },
+    {
+      "path": "src/lib/csa/computation.ts",
+      "gitBlob": "0d0a704f9d8ebc2f9370caccd303e350e8951d39"
+    },
+    {
+      "path": "src/lib/csa/queue.ts",
+      "gitBlob": "a22764147293b4a3474d77c3d874bca98746ed9b"
+    },
+    {
+      "path": "src/lib/documents/fidelity/__tests__/disclosure-promotion-migration.test.mts",
+      "gitBlob": "67bb2eb6d8d36dbc877803e02c7a31baeb5a5402"
+    },
+    {
+      "path": "src/lib/documents/generators/__tests__/final-computation-sheet.test.mts",
+      "gitBlob": "d1abe9ee3b380c25008e969d1d588622607ea944"
+    },
+    {
+      "path": "src/lib/documents/generators/final-computation-sheet.ts",
+      "gitBlob": "b6593f834b3aac412236c4ffa277ce6f30a86ab7"
+    },
+    {
+      "path": "src/lib/documents/templates/fields.ts",
+      "gitBlob": "7282cbdeacb0b45a7cd8bf2155c6d8c7d30ac7e4"
+    },
+    {
+      "path": "src/lib/ledger/__tests__/build-account-ledger-rows.test.mts",
+      "gitBlob": "50482c5118ebe314539b55b2f227ec092f12b5e9"
+    },
+    {
+      "path": "src/lib/ledger/build-account-ledger-rows.ts",
+      "gitBlob": "f9cfaa17eb0a043d94cc91010a73a6e5482d5be5"
+    },
+    {
+      "path": "src/lib/ledger/desk-ledger.ts",
+      "gitBlob": "7be81fa8254e24d290ca94f8f9692807395d7a6e"
+    },
+    {
+      "path": "src/lib/legacy-import/__tests__/server-workbook.test.mts",
+      "gitBlob": "9bb57c477ebdb5f8f1a853f5127e5df0a75992b7"
+    },
+    {
+      "path": "src/lib/lra/__tests__/blri-data.test.mts",
+      "gitBlob": "8b487cb9d8b4aab695130094eddda38c0b4dbca3"
+    },
+    {
+      "path": "src/lib/lra/__tests__/template-context.test.mts",
+      "gitBlob": "5b60a1a622fdf2406017b877d988ebf516c1f3cb"
+    },
+    {
+      "path": "src/lib/lra/blri-data.ts",
+      "gitBlob": "613727431e74963d829f142f5648b50bc9a15821"
+    },
+    {
+      "path": "src/lib/lra/template-context.ts",
+      "gitBlob": "7ad8df8097948fa5ce95acbe34fc3f0ea2290d1f"
+    },
+    {
+      "path": "src/lib/negotiation/__tests__/advance-payment-consistency.test.mts",
+      "gitBlob": "ba81f5ee6de83d7e249af1f8e37f7d1a31d5ce99"
+    },
+    {
+      "path": "src/lib/negotiation/__tests__/computation-confirm-state.test.mts",
+      "gitBlob": "ad3e14166d3f53241296c8f5178b7db0dc67771b"
+    },
+    {
+      "path": "src/lib/negotiation/__tests__/csa-counteroffer.test.mts",
+      "gitBlob": "0c36a32e954537e0dbfa4c6d77721b2dec6b33c1"
+    },
+    {
+      "path": "src/lib/negotiation/__tests__/recomputation-doc-stamp.test.mts",
+      "gitBlob": "69433ac25aea008c93b4e4650c7d0640eaf229f8"
+    },
+    {
+      "path": "src/lib/negotiation/__tests__/recomputation-security-rate.test.mts",
+      "gitBlob": "6d91b799ca17dc71cf71263030a3a35633bfb466"
+    },
+    {
+      "path": "src/lib/negotiation/computation-confirm-state.ts",
+      "gitBlob": "d132a3be129faa4e99c47a2f168470e4f64881a0"
+    },
+    {
+      "path": "src/lib/negotiation/csa-counteroffer.ts",
+      "gitBlob": "c81633504fd5bdc330da1c67ff1b382a091bf620"
+    },
+    {
+      "path": "supabase/migrations/20261221120000_advance_paid_installments.sql",
+      "gitBlob": "e28c83020e10a542aa11e63cb94fadf394f36c7d"
+    },
+    {
+      "path": "supabase/migrations/20261225232510_atomic_csa_counteroffer.sql",
+      "gitBlob": "fb30079d4bdbc3e26cbe8a6480b8dfea613ec752"
+    },
+    {
+      "path": "tsconfig.build.json",
+      "gitBlob": "1cb6443ab09d25ec94bc1dd714a8613f8f179f4a"
+    }
+  ]
+}

@@ -20,8 +20,10 @@ import {
   maxDiscountUnits,
   type ScheduleType,
 } from "@/lib/computation/discount-units";
-import { computeSfLoan } from "@/lib/computation/sf";
+import { computeSfAdminCents, computeSfLoan } from "@/lib/computation/sf";
 import { computeDocumentaryStamp, documentaryStampTermDays } from "@/lib/computation/documentary-stamp";
+import { advancePaymentMismatch, monthlyAdvancePayment, validateAdvanceMonths } from "@/lib/computation/advance-months";
+import { ValidationError } from "@/lib/api/errors";
 import { computeSmeLoan } from "@/lib/computation/sme";
 import { fromCentavos, halfUp, toCentavos } from "@/lib/computation/money";
 import type {
@@ -34,6 +36,7 @@ import {
   sumActiveObligations,
 } from "@/lib/borrowers/existing-obligations";
 import { createServiceClient } from "@/lib/supabase/server";
+import { submitCsaCounteroffer } from "@/lib/negotiation/csa-counteroffer";
 
 export type PersistComputationInput = {
   loanApplicationId: string;
@@ -100,6 +103,8 @@ export type PersistComputationInput = {
    * "daily"; ignored otherwise. */
   manualPaymentDate?: string | null;
   computedBy: string;
+  /** CSA counteroffer only: save and return to Committee in one transaction. */
+  counterofferFromStatus?: string;
 };
 
 export type OriginationDiscount = {
@@ -498,6 +503,13 @@ export async function persistComputation(
       : "monthly";
   const isDaily = paymentFrequency === "daily";
 
+  const advanceMonthsError = validateAdvanceMonths(
+    input.otherDeductions?.advanceMonths,
+    input.terms,
+    paymentFrequency,
+  );
+  if (advanceMonthsError) throw new ValidationError(advanceMonthsError);
+
   if (isDaily && !input.manualPaymentDate) {
     throw new Error("Daily Interest loans require a manual payment date");
   }
@@ -532,26 +544,16 @@ export async function persistComputation(
     const maturity = addCalendarMonths(firstPayment, result.terms - 1, dueDay);
     const days = documentaryStampTermDays(releaseDate, maturity);
     const stamp = computeDocumentaryStamp(result.principal, days);
+    // Workbook F9: admin = rounded PF total minus the UNROUNDED processing,
+    // (prorated) stamp and notary, rounded once.
     result.adminCost = fromCentavos(
-      toCentavos(result.adminCost) + toCentavos(result.docStamp) - toCentavos(stamp),
+      computeSfAdminCents(
+        toCentavos(result.principal),
+        toCentavos(result.pfTotal),
+        days,
+      ),
     );
     result.docStamp = stamp;
-  }
-
-  // Deactivate prior actives with service role: CSA RLS cannot update rows
-  // that already have signed_at set, which left multiple is_active=true rows
-  // and broke detail GET (.maybeSingle()).
-  const admin = createServiceClient();
-  const { error: deactivateError } = await admin
-    .from("computations")
-    .update({ is_active: false })
-    .eq("loan_application_id", input.loanApplicationId)
-    .eq("is_active", true);
-
-  if (deactivateError) {
-    throw new Error(
-      `Failed to deactivate prior computations: ${deactivateError.message}`,
-    );
   }
 
   const grossTotals = resolveGrossTotals(
@@ -644,65 +646,90 @@ export async function persistComputation(
     effectiveMonthlyAmortization = halfUp(effectiveTotalLoan / result.terms);
   }
 
+  if (input.otherDeductions?.advanceMonths) {
+    const expected = monthlyAdvancePayment({
+      terms: result.terms,
+      advanceMonths: input.otherDeductions.advanceMonths,
+      principal: result.principal,
+      grossTotalInterest,
+      originationDiscounts: input.originationDiscounts,
+    });
+    const mismatch = advancePaymentMismatch(expected, input.otherDeductions.advancePayment);
+    if (mismatch) throw new ValidationError(mismatch);
+  }
+
+  // Counteroffers deactivate and insert inside their database transaction.
+  if (!input.counterofferFromStatus) {
+    const admin = createServiceClient();
+    const { error: deactivateError } = await admin
+      .from("computations")
+      .update({ is_active: false })
+      .eq("loan_application_id", input.loanApplicationId)
+      .eq("is_active", true);
+    if (deactivateError) {
+      throw new Error(`Failed to deactivate prior computations: ${deactivateError.message}`);
+    }
+  }
+
   const { count } = await supabase
     .from("computations")
     .select("id", { count: "exact", head: true })
     .eq("loan_application_id", input.loanApplicationId);
 
-  const { data, error } = await supabase
-    .from("computations")
-    .insert({
-      loan_application_id: input.loanApplicationId,
-      version: (count ?? 0) + 1,
-      input_mode: input.inputMode,
-      seafarer_borrower_type: seafarerBorrowerType,
-      input_amount: input.amount,
-      terms: input.terms,
-      addon_months: result.addonMonths,
-      pf_rate: input.pfRate,
-      interest_rate: input.interestRate,
-      security_fee_rate:
-        segment === "sme" || segment === "individual" || hasCollateral
-          ? 0
-          : input.securityFeeRate,
-      loan_type_id: input.loanTypeId ?? null,
-      loan_type_name: input.loanTypeName ?? null,
-      other_deductions: result.otherDeductions,
-      principal: result.principal,
-      processing_fee: result.processingFee,
-      admin_cost: result.adminCost,
-      doc_stamp: result.docStamp,
-      notary_fee: result.notaryFee,
-      security_fee: result.securityFee,
-      other_deductions_total: result.otherDeductionsTotal,
-      total_deductions: result.totalDeductions,
-      net_released: result.netReleased,
-      total_interest: effectiveTotalInterest,
-      gross_total_interest: isDaily ? null : grossTotalInterest,
-      total_loan: effectiveTotalLoan,
-      monthly_amortization: effectiveMonthlyAmortization,
-      release_date: formatDateLocal(releaseDate),
-      first_payment_date: formatDateLocal(firstPayment),
-      due_day: dueDay,
-      origination_discounts: input.originationDiscounts ?? null,
-      line_items: buildLineItems({
-        ...result,
-        totalInterest: effectiveTotalInterest,
-        totalLoan: effectiveTotalLoan,
-        monthlyAmortization: effectiveMonthlyAmortization,
-      }),
-      coverage_ratio: coverage.ratio,
-      coverage_warning: coverage.warning,
-      admin_rate: input.adminRate ?? null,
-      chattel_rate: input.chattelRate ?? null,
-      chattel_fee: smeChattelFee,
-      with_ds_and_notary: input.withDsAndNotary ?? null,
-      payment_frequency: paymentFrequency,
-      computed_by: input.computedBy,
-      is_active: true,
-    })
-    .select("*")
-    .single();
+  const payload = {
+    loan_application_id: input.loanApplicationId,
+    version: (count ?? 0) + 1,
+    input_mode: input.inputMode,
+    seafarer_borrower_type: seafarerBorrowerType,
+    input_amount: input.amount,
+    terms: input.terms,
+    addon_months: result.addonMonths,
+    pf_rate: input.pfRate,
+    interest_rate: input.interestRate,
+    security_fee_rate:
+      segment === "sme" || segment === "individual" || hasCollateral
+        ? 0
+        : input.securityFeeRate,
+    loan_type_id: input.loanTypeId ?? null,
+    loan_type_name: input.loanTypeName ?? null,
+    other_deductions: result.otherDeductions,
+    principal: result.principal,
+    processing_fee: result.processingFee,
+    admin_cost: result.adminCost,
+    doc_stamp: result.docStamp,
+    notary_fee: result.notaryFee,
+    security_fee: result.securityFee,
+    other_deductions_total: result.otherDeductionsTotal,
+    total_deductions: result.totalDeductions,
+    net_released: result.netReleased,
+    total_interest: effectiveTotalInterest,
+    gross_total_interest: isDaily ? null : grossTotalInterest,
+    total_loan: effectiveTotalLoan,
+    monthly_amortization: effectiveMonthlyAmortization,
+    release_date: formatDateLocal(releaseDate),
+    first_payment_date: formatDateLocal(firstPayment),
+    due_day: dueDay,
+    origination_discounts: input.originationDiscounts ?? null,
+    line_items: buildLineItems({
+      ...result,
+      totalInterest: effectiveTotalInterest,
+      totalLoan: effectiveTotalLoan,
+      monthlyAmortization: effectiveMonthlyAmortization,
+    }),
+    coverage_ratio: coverage.ratio,
+    coverage_warning: coverage.warning,
+    admin_rate: input.adminRate ?? null,
+    chattel_rate: input.chattelRate ?? null,
+    chattel_fee: smeChattelFee,
+    with_ds_and_notary: input.withDsAndNotary ?? null,
+    payment_frequency: paymentFrequency,
+    computed_by: input.computedBy,
+    is_active: true,
+  };
+
+  const { data, error } = input.counterofferFromStatus
+    ? { data: await submitCsaCounteroffer(supabase, input.loanApplicationId, input.computedBy, input.counterofferFromStatus, payload), error: null }
+    : await supabase.from("computations").insert(payload).select("*").single();
 
   if (error) {
     throw new Error(`Failed to save computation: ${error.message}`);

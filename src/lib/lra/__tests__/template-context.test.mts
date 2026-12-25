@@ -379,7 +379,7 @@ test("SF Loan Information keys: interest split, fee rate, other-deduction cells"
       { label: "Doc Stamp", amount: 480.44, accountCode: "5003014" },
       { label: "Security Fee", amount: 1284.76, accountCode: "2100002" },
       { label: "Notary Fee", amount: 111.34, accountCode: "5003011" },
-      { label: "Advance Payment", amount: 500, accountCode: "" },
+      { label: "Advance Payment", amount: 500, accountCode: "5003015" },
     ],
   };
   const ctx = buildReleaseTemplateContext(
@@ -392,6 +392,10 @@ test("SF Loan Information keys: interest split, fee rate, other-deduction cells"
   assert.equal(ctx.addonInterest, "5,010.30");
   assert.equal(ctx.processingAndOtherFeesRate, "10.19%");
   assert.equal(ctx.advancePaymentDeduction, "500.00");
+  const entries = ctx.accountingEntries as Array<{ description: string; accountCode: string; credit: string }>;
+  const advanceEntry = entries.find((e) => e.accountCode === "5003015");
+  assert.equal(advanceEntry?.description, "Account Receivable - Advance Payment");
+  assert.equal(advanceEntry?.credit, "500.00");
   assert.equal(ctx.otherLoanDeduction, "");
   assert.equal(ctx.previousLoanDeduction, "");
   assert.equal(ctx.accountOpeningDeduction, "");

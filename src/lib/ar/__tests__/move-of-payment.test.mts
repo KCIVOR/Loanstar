@@ -1,4 +1,4 @@
-import test from "node:test";
+import test, { afterEach, beforeEach, mock } from "node:test";
 import assert from "node:assert/strict";
 
 import {
@@ -10,6 +10,13 @@ import {
 
 const FUTURE_DEADLINE = "2099-01-15";
 const PAST_DEADLINE = "2000-01-15";
+
+// These scenarios use fixed 2026 schedules. Keep "today" fixed too rather
+// than moving their dates forward whenever the real clock overtakes them.
+beforeEach(() => {
+  mock.timers.enable({ apis: ["Date"], now: new Date("2026-01-01T00:00:00Z") });
+});
+afterEach(() => mock.timers.reset());
 
 test("canApplyMoveOfPayment rejects when already used on this loan", () => {
   const result = canApplyMoveOfPayment({

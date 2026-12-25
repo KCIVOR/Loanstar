@@ -40,6 +40,13 @@ describe("csaMatchesWorkFilter", () => {
     );
   });
 
+  it("counts committee-approved files awaiting disclosure as negotiation", () => {
+    assert.equal(
+      csaMatchesWorkFilter({ status: "approved" }, "negotiation"),
+      true,
+    );
+  });
+
   it("filters attention bucket", () => {
     assert.equal(
       csaMatchesWorkFilter(

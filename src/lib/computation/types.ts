@@ -31,6 +31,8 @@ export type OtherDeductions = {
   offsets?: OffsetDeductionEntry[];
 
   advancePayment?: number;
+  /** Months the borrower pays in advance: the first N installments are marked paid at release. */
+  advanceMonths?: number;
   previousLoanBalance?: number;
   accountOpening?: number;
 };

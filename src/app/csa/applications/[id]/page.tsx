@@ -28,6 +28,7 @@ import { ConnectBorrowerAccountPanel } from "@/components/csa/ConnectBorrowerAcc
 import { ChangeOwnerPanel } from "@/components/csa/ChangeOwnerPanel";
 import { canChangeOwner } from "@/lib/csa/change-owner-stages";
 import { NegotiationPanel } from "@/components/csa/NegotiationPanel";
+import { canCsaCounterOffer } from "@/lib/negotiation/csa-counteroffer";
 import { ApplicantProfileFields } from "@/components/borrowers/ApplicantProfileFields";
 import { CoBorrowerSection } from "@/components/applications/CoBorrowerSection";
 import {
@@ -297,6 +298,9 @@ export default function CsaApplicationPage() {
   const [confirmInterview, setConfirmInterview] = useState(false);
   const [confirmClearHold, setConfirmClearHold] = useState(false);
   const [confirmWitnessSign, setConfirmWitnessSign] = useState(false);
+  const [countering, setCountering] = useState(false);
+  // Holds the panel's submit until the CSA answers the confirmation.
+  const [counterConfirm, setCounterConfirm] = useState<((ok: boolean) => void) | null>(null);
   const [interviewNotes, setInterviewNotes] = useState("");
   // Guards against an in-flight `load()` (e.g. from a recompute) resolving
   // after a newer one and overwriting fresher data with a stale snapshot —
@@ -620,6 +624,13 @@ export default function CsaApplicationPage() {
   }
 
   const editable = isCsaEditableStatus(data.application.status);
+  const canCounter = canCsaCounterOffer(data.application.status, data.negotiation?.status);
+  const counterMode = countering && canCounter;
+
+  function answerCounter(ok: boolean) {
+    counterConfirm?.(ok);
+    setCounterConfirm(null);
+  }
   const formCompleteness = assessApplicationFormCompleteness(data.borrower, {
     segment: data.application.segment ?? "seafarer",
     entityType: data.application.entityType ?? null,
@@ -1374,6 +1385,31 @@ export default function CsaApplicationPage() {
           />
         ) : null}
 
+        {canCounter ? (
+          <Card>
+            <h2 className="mb-1 font-display text-lg font-semibold text-navy-900">
+              Borrower counteroffer
+            </h2>
+            <p className="mb-3 text-sm text-ink-500">
+              {counterMode
+                ? "Change the computation below, then submit it. The Committee must approve it again before you can disclose the new terms."
+                : "If the borrower does not accept the approved terms, recalculate on their behalf and send it back to the Committee."}
+            </p>
+            <Button type="button" variant="outline" onClick={() => setCountering(!counterMode)}>
+              {counterMode ? "Cancel counteroffer" : "Make a counteroffer"}
+            </Button>
+          </Card>
+        ) : null}
+        <ConfirmDialog
+          open={Boolean(counterConfirm)}
+          title="Submit counteroffer to Committee?"
+          message="The current approval is withdrawn, the Committee votes again, and you disclose the new terms after approval."
+          confirmLabel="Yes, submit"
+          cancelLabel="Cancel"
+          onConfirm={() => answerCounter(true)}
+          onCancel={() => answerCounter(false)}
+        />
+
         <ComputationPanel
           ref={computationPanelRef}
           applicationId={applicationId}
@@ -1381,9 +1417,19 @@ export default function CsaApplicationPage() {
           segment={data.application.segment}
           collateralType={data.application.collateralType}
           rateHistory={data.rateHistory}
-          editable={editable}
+          editable={editable || counterMode}
           computation={data.computation}
-          onUpdated={() => void load({ silent: true })}
+          onUpdated={() => {
+            setCountering(false);
+            void load({ silent: true });
+          }}
+          extraFields={counterMode ? { counteroffer: true } : undefined}
+          beforeCompute={
+            counterMode
+              ? () => new Promise<boolean>((resolve) => setCounterConfirm(() => resolve))
+              : undefined
+          }
+          submitLabel={counterMode ? "Submit counteroffer to Committee" : undefined}
           interviewComplete={Boolean(data.application.initialInterviewAt)}
           interviewBlockReason={
             data.application.initialInterviewAt

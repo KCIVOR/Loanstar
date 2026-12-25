@@ -1,0 +1,45 @@
+{
+  "checkedLocalDate": "2026-12-26",
+  "production": {
+    "project": "acopcwlhkovssjnrqygk",
+    "access": "Main Loanstar connection; read-only checks",
+    "advancePaidAmountColumn": false,
+    "atomicCounterofferFunction": false,
+    "finalComputationSheet": { "publishedVersion": 1, "format": "html" },
+    "renderEngine": "chromium",
+    "gotenbergUrlConfigured": true,
+    "serviceRoleHasRequiredTableWrites": true,
+    "computationCount": 79,
+    "activeAccountOpeningAboveZero": 0,
+    "advancePaymentAboveZero": 0,
+    "advanceMonthsAboveZero": 0,
+    "writesPerformed": false
+  },
+  "staging": {
+    "project": "ddsvqjaknuniekygpbdr",
+    "advancePaidAmountColumn": { "type": "numeric(14,2)", "nullable": false, "default": 0 },
+    "advanceMigrationRecordedVersion": "20261220223317",
+    "atomicCounterofferMigrationRecordedVersion": "20261225232745",
+    "atomicCounterofferMigrationRepoVersion": "20261225232510",
+    "counterofferFunctionSecurity": {
+      "securityDefiner": false,
+      "searchPath": "",
+      "anonExecute": false,
+      "authenticatedExecute": false,
+      "serviceRoleExecute": true
+    },
+    "counterofferDatabaseTests": {
+      "successfulSave": true,
+      "forcedInsertFailureRollsBackAllWrites": true,
+      "staleApplicationRejected": true,
+      "signedNegotiationRejected": true,
+      "repeatedAsServiceRole": true,
+      "testFixture": "AN300004",
+      "outerTransactionRolledBack": true
+    },
+    "finalComputationSheet": { "publishedVersion": 5, "format": "docx" },
+    "renderEngine": "pdfmake",
+    "renderEngineChanged": false,
+    "securityAdvisors": "Existing backup-table, policy, function and Auth findings remain outside this release. No finding names the new counteroffer function."
+  }
+}

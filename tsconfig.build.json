@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "tmp",
+    "playwright.config.ts",
+    "e2e",
+    "scripts/document-fidelity",
+    "**/__tests__/**"
+  ]
+}

@@ -241,6 +241,10 @@ export const FIELD_GROUPS: FieldGroup[] = [
       { key: "accountOpeningDeduction", label: "Deduction — account opening", sample: "" },
       { key: "previousLoanDeduction", label: "Deduction — previous loan", sample: "" },
       { key: "advancePaymentDeduction", label: "Deduction — advance payment", sample: "" },
+      { key: "computationLoanDesired", label: "Loan desired on the Final Computation Sheet (principal less PF, notary, admin, doc stamp)", sample: "61,055.03" },
+      { key: "borrowerSegmentLabel", label: "Borrower type line (SEAFARER / SME / INDIVIDUAL)", sample: "SEAFARER" },
+      { key: "disclosedTo", label: "Disclosed-to line on the Final Computation Sheet (names, upper case)", sample: "JUAN DELA CRUZ AND MARIA DELA CRUZ" },
+      { key: "loanEntryType", label: "Loan entry type line on the Final Computation Sheet (FRESH / RELOAN)", sample: "FRESH" },
     ],
   },
   {
@@ -617,6 +621,7 @@ export const FIELD_FLAGS: MergeField[] = [
   { key: "isFinal", label: "Final demand (legal-action clause)", sample: "true" },
   { key: "isSme", label: "SME segment application", sample: "" },
   { key: "isSeafarer", label: "Seafarer segment application", sample: "true" },
+  { key: "isSmeLayout", label: "Final Computation Sheet uses the SME calculator print layout (SME / Individual)", sample: "" },
   { key: "hasDiscount", label: "Has a discount (any type)", sample: "true" },
   { key: "hasInterestDiscount", label: "Has an interest discount", sample: "true" },
   { key: "hasPenaltyDiscount", label: "Has a penalty discount", sample: "true" },

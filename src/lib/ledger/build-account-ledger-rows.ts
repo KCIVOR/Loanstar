@@ -1,6 +1,10 @@
 export type LedgerSchedule = {
   id: string;
   dueDate: string;
+  /** Part of this installment settled by an advance payment at release (Report 4); shown as a credit. */
+  advancePaid?: number;
+  /** Date the advance settled it (the release date). */
+  advancePaidAt?: string | null;
   target: number;
   penalty: number;
   /** Early-settlement or origination discount on this installment, if any. */
@@ -56,6 +60,8 @@ export type RawAmortizationScheduleRow = {
   due_date?: string | null;
   amount_due?: number | string | null;
   amount_paid?: number | string | null;
+  advance_paid_amount?: number | string | null;
+  paid_at?: string | null;
   penalty_amount?: number | string | null;
   discount_amount?: number | string | null;
   discount_source?: string | null;
@@ -79,6 +85,8 @@ export function mapScheduleRowForLedger(
     dueDate: String(row.due_date ?? ""),
     target: Number(row.amount_due ?? 0),
     amountPaid: Number(row.amount_paid ?? 0),
+    advancePaid: Number(row.advance_paid_amount ?? 0),
+    advancePaidAt: row.paid_at ?? null,
     penalty: Number(row.penalty_amount ?? 0),
     discount: Number(row.discount_amount ?? 0),
     discountSource: row.discount_source ?? null,
@@ -112,7 +120,7 @@ export function mapScheduleRowForLedger(
  * `amount_paid` is here because the ledger's per-month "still owed" columns
  * need it (2026-09-09) — routes no longer append it separately. */
 export const AMORTIZATION_SCHEDULE_LEDGER_COLUMNS =
-  "id, installment_no, due_date, amount_due, amount_paid, penalty_amount, discount_amount, discount_source, penalty_discount_amount, carried_interest_amount, carried_penalty_amount, carried_from_installment_no, status, paid_at, moved_at, move_surcharge_amount, move_of_payment_batch_id, deferred_from_move_of_payment_batch_id";
+  "id, installment_no, due_date, amount_due, amount_paid, advance_paid_amount, penalty_amount, discount_amount, discount_source, penalty_discount_amount, carried_interest_amount, carried_penalty_amount, carried_from_installment_no, status, paid_at, moved_at, move_surcharge_amount, move_of_payment_batch_id, deferred_from_move_of_payment_batch_id";
 
 export type LedgerPaymentEntry = {
   id: string;
@@ -277,6 +285,20 @@ export function buildAccountLedgerRows(
   const scheduleById = new Map(
     input.schedules.map((schedule) => [schedule.id, schedule]),
   );
+  // Installments settled by an advance payment at release have no posting, so
+  // they get a credit of their own: the balance stays opening debit minus credits.
+  const advanceCredits: LedgerPaymentEntry[] = input.schedules
+    .filter((schedule) => (schedule.advancePaid ?? 0) > 0)
+    .map((schedule) => ({
+      id: `advance:${schedule.id}`,
+      paymentDate: String(schedule.advancePaidAt ?? schedule.dueDate).slice(0, 10),
+      amount: Number(schedule.advancePaid),
+      referenceNo: "Advance payment",
+      channel: "Advance payment",
+      status: "posted",
+      scheduleId: schedule.id,
+    }));
+  const allPayments = [...input.payments, ...advanceCredits];
 
   const creditsByScheduleId = new Map<string, LedgerPaymentEntry[]>();
   const unappliedCredits: LedgerPaymentEntry[] = [];
@@ -285,7 +307,7 @@ export function buildAccountLedgerRows(
   // NOT reduce the loan balance or the credit total (D2 = B). Split those
   // out here so they never flow through pushCredit.
   const surchargePaymentsByBatch = new Map<string, LedgerPaymentEntry[]>();
-  for (const payment of input.payments) {
+  for (const payment of allPayments) {
     if (payment.status !== "posted") continue;
     if (payment.moveOfPaymentBatchId) {
       const list = surchargePaymentsByBatch.get(payment.moveOfPaymentBatchId) ?? [];

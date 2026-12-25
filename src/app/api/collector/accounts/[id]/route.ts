@@ -151,6 +151,7 @@ export async function GET(_request: Request, { params }: RouteParams) {
           dueDate: String(row.due_date ?? ""),
           amountDue: Number(row.amount_due ?? 0),
           amountPaid: Number(row.amount_paid ?? 0),
+          advancePaidAmount: Number(row.advance_paid_amount ?? 0),
           penaltyAmount: Number(row.penalty_amount ?? 0),
           discountAmount: Number(row.discount_amount ?? 0),
           status: String(row.status ?? "pending"),

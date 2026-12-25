@@ -36,6 +36,7 @@ export type BlriData = {
 };
 
 const ACCOUNT_CODES = {
+  advancePayment: "5003015",
   loansReceivable: "1100001",
   processingFee: "5003010",
   securityFee: "2100002",
@@ -137,7 +138,12 @@ export function buildBlriData(input: {
     });
   }
   for (const row of buildDeductionBreakdownRows(input.computation.otherDeductions)) {
-    particulars.push({ label: row.label, amount: row.amount, accountCode: "" });
+    particulars.push({
+      label: row.label,
+      amount: row.amount,
+      // Client's Check/Cash Voucher code for this line (SF and SME workbooks).
+      accountCode: row.label === "Advance Payment" ? ACCOUNT_CODES.advancePayment : "",
+    });
   }
 
   let pdcSchedule: BlriPdcRow[];

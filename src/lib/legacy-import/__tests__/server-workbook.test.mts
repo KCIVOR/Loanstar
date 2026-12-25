@@ -69,7 +69,7 @@ test("reads the supplied dummy workbook that uses SpreadsheetML namespace prefix
   );
 
   assert.deepEqual(workbook.sheetNames, ["Accounts", "Installments", "Payments", "PDC Checks", "Instructions"]);
-  assert.equal(workbook.sheets.Accounts[1]?.[0], "TEST-SF-20261005-001");
+  assert.equal(workbook.sheets.Accounts[1]?.[0], "TEST-SF-20261007-001");
 });
 
 test("ships a seafarer dummy workbook that auto-maps and validates without errors", async () => {

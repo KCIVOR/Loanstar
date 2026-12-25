@@ -2039,7 +2039,7 @@ export default function LraApplicationPage() {
 
           <GeneratedDocPanel
             title="Final Computation Sheet"
-            description="Original-vs-renegotiated computation summary."
+            description="Final computation sheet for this loan, from its active computation."
             endpoint={`/api/lra/applications/${applicationId}/final-computation-sheet`}
             generateLabel="Generate sheet"
           />

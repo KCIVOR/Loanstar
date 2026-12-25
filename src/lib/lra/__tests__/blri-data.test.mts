@@ -198,6 +198,9 @@ test("Other Deductions expand into one row per real entry (Previous Loan Balance
 
   const prevLoan = blri.particulars.find((p) => p.label === "Previous Loan Balance");
   assert.equal(prevLoan!.amount, 425_597.64);
+  assert.equal(prevLoan!.accountCode, "");
+  const advance = blri.particulars.find((p) => p.label === "Advance Payment");
+  assert.equal(advance!.accountCode, "5003015");
 });
 
 test("particulars order: fixed 4, then Notary Fee, then Chattel Mortgage Fee, then Other Deductions", () => {
