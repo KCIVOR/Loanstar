@@ -1,0 +1,46 @@
+[
+  {
+    "file": "qa5-verified-final-sheet-SF.pdf",
+    "pages": 1,
+    "requiredValues": [
+      "4,500.00",
+      "38,000.00",
+      "45,564.98",
+      "01/15/2027",
+      "06/15/2027"
+    ],
+    "pass": true
+  },
+  {
+    "file": "qa5-verified-final-sheet-SME.pdf",
+    "pages": 1,
+    "requiredValues": [
+      "4,250.00",
+      "39,780.00",
+      "53,970.00",
+      "08/10/2026",
+      "01/10/2027"
+    ],
+    "pass": true
+  },
+  {
+    "file": "qa5-check-voucher-SF.pdf",
+    "pages": 1,
+    "requiredValues": [
+      "5003015",
+      "38,000.00",
+      "45,564.98"
+    ],
+    "pass": true
+  },
+  {
+    "file": "qa5-cash-voucher-SME.pdf",
+    "pages": 1,
+    "requiredValues": [
+      "5003015",
+      "39,780.00",
+      "53,970.00"
+    ],
+    "pass": true
+  }
+]

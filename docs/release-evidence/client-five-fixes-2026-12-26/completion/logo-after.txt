@@ -1,0 +1,14 @@
+✔ renderTemplateToPdf produces a valid PDF (257.1457ms)
+✔ output is byte-deterministic across renders (stable content hash) (148.0769ms)
+✔ different data yields a different hash (112.3456ms)
+✔ htmlToPdf renders plain merged HTML directly (23.3813ms)
+✔ pdfmake renders the bundled relative logo used by published release templates (52.2366ms)
+✔ determinism holds across many sequential renders (no font-state leak) (437.7197ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6881.6734

@@ -1,265 +1,684 @@
 {
   "baseCommit": "91cd440bc1788dd6ac77314a075621a09db59e08",
   "branch": "codex/client-five-fixes-release",
-  "fileCountExcludingManifest": 64,
-  "note": "Git blob IDs identify staged source independent of working-copy newline conversion. This manifest does not hash itself. No environment files or built staging assets are included.",
+  "fileCountExcludingManifest": 135,
+  "note": "Git blob IDs identify final staged content relative to main. Deleted files have null blobs. The manifest does not hash itself. No environment, private fixture credentials or staging build assets are included.",
   "templateSha256": "a3d716c3b73d7b37f9b7e131f4c4ce34e334ae1a75e8ba6665133f20327690e7",
   "files": [
     {
       "path": "docs/client-five-fixes-release-checklist-2026-12-26.md",
-      "gitBlob": "9ac366e7b0e293ed852475e8869220c164e123c8"
+      "status": "A",
+      "gitBlob": "cf8f4cfc1a075faab778fc36493e7de1124aba4a"
     },
     {
       "path": "docs/handover-5-client-fixes-to-main-2026-12-26.md",
-      "gitBlob": "96109fe059e0dc3127c871d9a8e0ff7de6ba52f5"
+      "status": "A",
+      "gitBlob": "fc59118c26f49d025a964136f5ae2d56f1b0b357"
     },
     {
       "path": "docs/release-assets/final-computation-sheet-v5.docx",
+      "status": "A",
       "gitBlob": "0d70a52f0061bc88aabb71eb3140d330fd486219"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/baseline-typecheck.txt",
+      "status": "A",
       "gitBlob": "1b1c72b27799b82be16aeae50ef0a486791ffa59"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/candidate-full-typecheck.txt",
+      "status": "A",
       "gitBlob": "c1befa70d994dada2d0cde4717f1180f19712524"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/candidate-lint.txt",
+      "status": "A",
       "gitBlob": "9ba633c54ef0a7d4e2f3a7af9ae7157891dd422e"
     },
     {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/browser-results.md",
+      "status": "A",
+      "gitBlob": "4a8d19fad29a4f1db34b8d686c626c61ffb23793"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/check-summary.json",
+      "status": "A",
+      "gitBlob": "79fa6fc0831434921cb8b2fe93361589c3c89278"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/final-build.txt",
+      "status": "A",
+      "gitBlob": "e1b457c49b412cf6275699c41423a5eaa6556433"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/final-lint.txt",
+      "status": "A",
+      "gitBlob": "9ba633c54ef0a7d4e2f3a7af9ae7157891dd422e"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/final-tests.txt",
+      "status": "A",
+      "gitBlob": "f149db55183ee937e36d777e548f034abb6fb9fd"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/final-typecheck.txt",
+      "status": "A",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/fresh-browser-packet-checks.json",
+      "status": "A",
+      "gitBlob": "340701025cd05a677f0ce818d54ce50e48138568"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/live-renderer-tests-confirmed.txt",
+      "status": "A",
+      "gitBlob": "e31b2c0918963c3e0fa8d677542d9b58e74fb34f"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/logo-after.txt",
+      "status": "A",
+      "gitBlob": "0d203363e5348f03f7296366fdee919b76db53a0"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/logo-before.txt",
+      "status": "A",
+      "gitBlob": "9f60c281024b7b6b723db689050c7da3a925fa5f"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/pdf-checks.json",
+      "status": "A",
+      "gitBlob": "fc3140668439ec1ea3d1bd52652d18ba579a8dc4"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-advance-mismatch-rejected.png",
+      "status": "A",
+      "gitBlob": "eea49d3d4ed654beecd99b372ede699e55d5b2e7"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-ar-SF.png",
+      "status": "A",
+      "gitBlob": "13db53e8c87aaa206318c18741b5b87e08bf5b82"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-ar-SME.png",
+      "status": "A",
+      "gitBlob": "1ae7e067048e042ff9ab68f6ff69ac07c2106d40"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-borrower-SF.png",
+      "status": "A",
+      "gitBlob": "927bd7784b4e1a9a4048f1aca0bf071a5dec0012"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-borrower-SME.png",
+      "status": "A",
+      "gitBlob": "2254b0cb71e65f4e352919a24c7d1f317e5cd217"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-borrower-confirmed.png",
+      "status": "A",
+      "gitBlob": "40767688ca969fc02961a817545a6969927f16c5"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-borrower-pending-committee.png",
+      "status": "A",
+      "gitBlob": "03aaa6da0062f66d607fbba4ff21e4b0cc1bac10"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-browser-corrected-SME-blri.pdf",
+      "status": "A",
+      "gitBlob": "e9ecc00bb52da97400d0ea4ddebd37c23394f7a5"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-browser-corrected-SME-blri.png",
+      "status": "A",
+      "gitBlob": "609c755d24492de213c7f7a4612452a75bd4da14"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-browser-corrected-SME-blri.txt",
+      "status": "A",
+      "gitBlob": "9f85579e0a7e4530e04a8339c117f8aa3f11d942"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-browser-corrected-SME-packet.png",
+      "status": "A",
+      "gitBlob": "93919c8d0a6d6ec997ade3f9fd8b1b100c6bebdd"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-browser-corrected-SME-sheet.pdf",
+      "status": "A",
+      "gitBlob": "94733641e19cee8c1d92f6bd85cd34ad326e96e5"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-browser-corrected-SME-sheet.png",
+      "status": "A",
+      "gitBlob": "fdc2e7f331aa9df5478261306a539da6e722c35c"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-browser-corrected-SME-sheet.txt",
+      "status": "A",
+      "gitBlob": "a1ab299c590a759962ee8f94b549d483a9502c3e"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-cash-voucher-SME.pdf",
+      "status": "A",
+      "gitBlob": "a4c755dc4dac6c3e2f9bdbe94e99c280de304a78"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-cash-voucher-SME.txt",
+      "status": "A",
+      "gitBlob": "a46dca89fd2474c16b875af03106e4a20d59de99"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-check-voucher-SF.pdf",
+      "status": "A",
+      "gitBlob": "2f58e77cd94f3bd43f43e0f8b0bff333825ec9a7"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-check-voucher-SF.txt",
+      "status": "A",
+      "gitBlob": "b7327df95f9652c24b98a84fc135b36dccb4f494"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-closed-SF.png",
+      "status": "A",
+      "gitBlob": "780632bb1a527c6eb890b771946626aeecba87c5"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-closed-SME.png",
+      "status": "A",
+      "gitBlob": "eaf8dee0cb334be2995d5cfd22adb9bcad203b28"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-committee-save-clear-reload.png",
+      "status": "A",
+      "gitBlob": "5cc541bfac4181902dff9c2dbd04651abf594792"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-counter-source-DISCLOSED.png",
+      "status": "A",
+      "gitBlob": "1d45db1cdf151632c2833038c94d7c6c71820c63"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-counter-source-ONLINE.png",
+      "status": "A",
+      "gitBlob": "57b8867e33ab0fdff209bc60292b96429d59b88d"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-counteroffer-approved-disclosed.png",
+      "status": "A",
+      "gitBlob": "541e720eb292055dd4a9f109d042ba1cc0efa039"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-counteroffer-returned.png",
+      "status": "A",
+      "gitBlob": "11d40ddbca4b4a2090fa6a7f9d30505431acfd36"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-final-state.json",
+      "status": "A",
+      "gitBlob": "bebfd879bcc44b913f11efbd8b3f12e2f9483bd4"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-lra-save-reload.png",
+      "status": "A",
+      "gitBlob": "b9bfa589f82d26f92511094fd4025dbf136a3fe3"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-move-of-payment-SF.png",
+      "status": "A",
+      "gitBlob": "85e4b1c6b22adae7706abcb5bf3d81c2d42a03b1"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-move-of-payment-SME.png",
+      "status": "A",
+      "gitBlob": "6495fafa1ef98fb934818e1a7389599836cea67c"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-negotiation-approved-count.png",
+      "status": "A",
+      "gitBlob": "2120355ba36049678c9ac4ce5c57c03ec9e92f95"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-record-payment-SF.png",
+      "status": "A",
+      "gitBlob": "399fab3fa4f0a13c9a50ada76f6e3f8ad1b38bc4"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-record-payment-SME.png",
+      "status": "A",
+      "gitBlob": "597d5b2871a46444cba7b2a55572a12820fa8f6a"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-release-balances.json",
+      "status": "A",
+      "gitBlob": "b91fe7e6328a65a2b9f253cc7d3e34356f62ee53"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-remedial.png",
+      "status": "A",
+      "gitBlob": "cf15bc522e0f6e36422ebf9d4d6a7b083ffe0620"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-verified-final-sheet-SF.pdf",
+      "status": "A",
+      "gitBlob": "e3e94fec1a0adad554694f2cf2a80556e8c6de06"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-verified-final-sheet-SF.png",
+      "status": "A",
+      "gitBlob": "7bbb66304f51595e6491c2dcc88b8cd7e516f9e2"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-verified-final-sheet-SF.txt",
+      "status": "A",
+      "gitBlob": "018a72d1bb3cb544f9e1769f32ab8f8f28062b80"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-verified-final-sheet-SME.pdf",
+      "status": "A",
+      "gitBlob": "875716a7940d8557ba59b7a1ad7a1d2cac40d4dc"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-verified-final-sheet-SME.png",
+      "status": "A",
+      "gitBlob": "775bfbed744074b869a040bdb7513b037d4694bd"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/qa5-verified-final-sheet-SME.txt",
+      "status": "A",
+      "gitBlob": "a1ab299c590a759962ee8f94b549d483a9502c3e"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/saved-date-after.txt",
+      "status": "A",
+      "gitBlob": "75c8414543677b8779f3b4aebbebfaf4b4b0d392"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/saved-date-before.txt",
+      "status": "A",
+      "gitBlob": "ccf0a71367c6ebf90e15c2f8e30114a0be9d88e1"
+    },
+    {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/counteroffer-transaction-tests.sql",
+      "status": "A",
       "gitBlob": "5d1cca84440091c668e60697875cd488175201b5"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/csa-role-fields.png",
+      "status": "A",
       "gitBlob": "5ab250364eda2bcd3160b0b1748974a6c8e27aa1"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/database-verification.json",
+      "status": "A",
       "gitBlob": "505657a239feb16d767b5a0acea069478fe000cb"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-build.txt",
+      "status": "A",
       "gitBlob": "c495bb39e14f81fe97b0d2199275809050591922"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-computation-SF.pdf",
+      "status": "A",
       "gitBlob": "8afa3458ed6101c49541239cda3325d738c7bf61"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-computation-SF.png",
+      "status": "A",
       "gitBlob": "f470fb363cd0ad964a89517af5d3c41ae9cdaf5a"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-computation-SME.pdf",
+      "status": "A",
       "gitBlob": "fe8a75ab1af49e279223169c92d6073127f474ae"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-computation-SME.png",
+      "status": "A",
       "gitBlob": "cbe013e8746b4320747a1149a75dd0d7acebfea9"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/final-tests.txt",
+      "status": "A",
       "gitBlob": "6993baf1140d7415175e84821e5dd200fc0c4a93"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/template-render-verification.json",
+      "status": "A",
       "gitBlob": "0d22bbc191a98649da5c1cff72de5b2a35d32f97"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/verification-results.md",
-      "gitBlob": "a11500fb48ad1d602928d306c33bd3bffe6c2b6f"
-    },
-    {
-      "path": "next.config.ts",
-      "gitBlob": "d0c0b2f988f81516ce40b1d1bc2f55f5dba12151"
+      "status": "A",
+      "gitBlob": "d93037b2a4d80505e37b5d72ef84d9990881e37c"
     },
     {
       "path": "src/app/api/collector/accounts/[id]/route.ts",
+      "status": "M",
       "gitBlob": "0ce49505d97314704d6b65c9886e05b08119bd6b"
     },
     {
       "path": "src/app/api/committee/applications/[id]/override/route.ts",
+      "status": "M",
       "gitBlob": "3656ea57c18ebd26d15af3e68f9893c25e6f9a79"
     },
     {
       "path": "src/app/api/csa/applications/[id]/computation/route.ts",
+      "status": "M",
       "gitBlob": "879814b5f54c250f0d692ee22fd0278371a25208"
     },
     {
       "path": "src/app/api/lra/applications/[id]/computation/route.ts",
+      "status": "M",
       "gitBlob": "6b3d8d975c3df61918e7fc694651256002cbfb5d"
     },
     {
       "path": "src/app/api/remedial/accounts/[id]/route.ts",
+      "status": "M",
       "gitBlob": "214621253aadb9979c87ae7bcc2acad733574fe5"
     },
     {
       "path": "src/app/csa/applications/[id]/page.tsx",
-      "gitBlob": "4cc7f13382457414c9383777edea21a34833d786"
+      "status": "M",
+      "gitBlob": "06e1798ac50f294e3fe043267c405a24f499b990"
     },
     {
       "path": "src/app/lra/applications/[id]/page.tsx",
-      "gitBlob": "3462978816d0414192a4d1bc301ec17181fae557"
+      "status": "M",
+      "gitBlob": "666e8bbd91d89f667b866412ecf9db44826fd6ce"
     },
     {
       "path": "src/components/csa/ComputationPanel.tsx",
+      "status": "M",
       "gitBlob": "f7fc496f191ea46da9d1018cead7e2dc21965156"
     },
     {
+      "path": "src/lib/account/__tests__/preferences-phase4.test.mts",
+      "status": "M",
+      "gitBlob": "88801dceb98edf2365f544c0c17c62c1f21d6a45"
+    },
+    {
+      "path": "src/lib/account/__tests__/preferences.test.mts",
+      "status": "M",
+      "gitBlob": "e59fa88f58fc1def496e1160a12e7bfdd97956ea"
+    },
+    {
       "path": "src/lib/ar/__tests__/initialize-ar-account.test.mts",
-      "gitBlob": "ac454ce0bccf2621242cd2c99f141d9dd1255247"
+      "status": "M",
+      "gitBlob": "c50e0959f6e66a796808d7864ff86b243bffbc76"
     },
     {
       "path": "src/lib/ar/__tests__/move-of-payment.test.mts",
+      "status": "M",
       "gitBlob": "41f9fb64a2be65c8896166236a2ba7b4cd3ef7af"
     },
     {
+      "path": "src/lib/ar/__tests__/schedule.test.mts",
+      "status": "A",
+      "gitBlob": "e64f915876cbddb176a9b23e7a8355ae668f7c3a"
+    },
+    {
+      "path": "src/lib/ar/__tests__/schedule.test.ts",
+      "status": "D",
+      "gitBlob": null
+    },
+    {
       "path": "src/lib/ar/masterlist.ts",
+      "status": "M",
       "gitBlob": "5fef9352be86ce125da1f40f7b30aa556674b564"
     },
     {
+      "path": "src/lib/cig/__tests__/field-visit.test.mts",
+      "status": "M",
+      "gitBlob": "9f2e8ab2e984bc27cf790c5e123425643b3b2a8f"
+    },
+    {
+      "path": "src/lib/cig/__tests__/queue.test.mts",
+      "status": "M",
+      "gitBlob": "a8d891d76b275078e5c311e6fd638a291614c4e2"
+    },
+    {
+      "path": "src/lib/cig/__tests__/sequence.test.mts",
+      "status": "M",
+      "gitBlob": "8ad2a629cd9e7bbfb963ad60844048184f8a495d"
+    },
+    {
       "path": "src/lib/computation/__tests__/advance-months.test.mts",
+      "status": "A",
       "gitBlob": "521e47a8f977d74f37719e662561ecc9669b1ed2"
     },
     {
+      "path": "src/lib/computation/__tests__/discount-units.test.mts",
+      "status": "A",
+      "gitBlob": "42a289ac4c189b059eaa22d4d5e29a57c7ca0b48"
+    },
+    {
+      "path": "src/lib/computation/__tests__/discount-units.test.ts",
+      "status": "D",
+      "gitBlob": null
+    },
+    {
+      "path": "src/lib/computation/__tests__/invoice.test.mts",
+      "status": "A",
+      "gitBlob": "c1ccf323ce34d008bece21118fcd656a392ad966"
+    },
+    {
+      "path": "src/lib/computation/__tests__/invoice.test.ts",
+      "status": "D",
+      "gitBlob": null
+    },
+    {
       "path": "src/lib/computation/__tests__/other-deductions-payload.test.mts",
+      "status": "A",
       "gitBlob": "7fb113bda4d5d0e0c59bcf01c0f80fce168fedca"
     },
     {
       "path": "src/lib/computation/__tests__/sf-other-deductions.test.mts",
+      "status": "A",
       "gitBlob": "932b27b3b5b0b368b1ab8f14bb730c746aa4396f"
     },
     {
       "path": "src/lib/computation/__tests__/sf-workbook-rounding.test.mts",
+      "status": "A",
       "gitBlob": "cfca59d9e5fcfe74c5460d26b773f0914eb39527"
     },
     {
       "path": "src/lib/computation/__tests__/sme-workbook-rounding.test.mts",
+      "status": "A",
       "gitBlob": "f8639104a3384ea9b5b9dd10e676061c0fb8dde6"
     },
     {
       "path": "src/lib/computation/advance-months.ts",
+      "status": "A",
       "gitBlob": "a52aa1d255b677eb5adf72a9ea7478de499f181a"
     },
     {
       "path": "src/lib/computation/other-deductions-payload.ts",
+      "status": "A",
       "gitBlob": "9fc8c8b3499920b14b4e334002b4c6837686fa13"
     },
     {
       "path": "src/lib/computation/sf.ts",
-      "gitBlob": "c90900dbf295a7cc70e2e10f0a496243429a52cb"
+      "status": "M",
+      "gitBlob": "9a771c676330879416ca6df03724f28f15255dff"
     },
     {
       "path": "src/lib/computation/sme.ts",
+      "status": "M",
       "gitBlob": "e139534de27606c98adb3437adaa12505787acff"
     },
     {
       "path": "src/lib/computation/types.ts",
+      "status": "M",
       "gitBlob": "0d5746f338a670fa003a81710702c64c77267a32"
     },
     {
+      "path": "src/lib/csa/__tests__/change-owner-contract.test.mts",
+      "status": "M",
+      "gitBlob": "abb99cdd81eb8689308d5ec190658c1f5ebe895a"
+    },
+    {
       "path": "src/lib/csa/__tests__/queue.test.mts",
+      "status": "M",
       "gitBlob": "63eec4f93f9863a5821217bdda2ddce2dbfe0189"
     },
     {
       "path": "src/lib/csa/computation.ts",
+      "status": "M",
       "gitBlob": "0d0a704f9d8ebc2f9370caccd303e350e8951d39"
     },
     {
       "path": "src/lib/csa/queue.ts",
+      "status": "M",
       "gitBlob": "a22764147293b4a3474d77c3d874bca98746ed9b"
     },
     {
       "path": "src/lib/documents/fidelity/__tests__/disclosure-promotion-migration.test.mts",
+      "status": "M",
       "gitBlob": "67bb2eb6d8d36dbc877803e02c7a31baeb5a5402"
     },
     {
       "path": "src/lib/documents/generators/__tests__/final-computation-sheet.test.mts",
+      "status": "M",
       "gitBlob": "d1abe9ee3b380c25008e969d1d588622607ea944"
     },
     {
       "path": "src/lib/documents/generators/final-computation-sheet.ts",
+      "status": "M",
       "gitBlob": "b6593f834b3aac412236c4ffa277ce6f30a86ab7"
     },
     {
+      "path": "src/lib/documents/render/__tests__/chromium.integration.test.mts",
+      "status": "M",
+      "gitBlob": "1fdac6b301013840daa430785f4dae15e2d00fef"
+    },
+    {
+      "path": "src/lib/documents/render/__tests__/deterministic.test.mts",
+      "status": "M",
+      "gitBlob": "951f4a2f0e0c283a77e2c79cff0da02f76f8c224"
+    },
+    {
+      "path": "src/lib/documents/render/__tests__/render.test.mts",
+      "status": "M",
+      "gitBlob": "8cf744043c0b364c34c59d63ae62ff5db7f062fe"
+    },
+    {
+      "path": "src/lib/documents/render/deterministic.ts",
+      "status": "M",
+      "gitBlob": "9088f5db80c7de33b1ef21fc8a24fa686c4a89ac"
+    },
+    {
+      "path": "src/lib/documents/render/pdf.ts",
+      "status": "M",
+      "gitBlob": "a63d439c3235dee2ff9653c4b40766249bb481b6"
+    },
+    {
       "path": "src/lib/documents/templates/fields.ts",
+      "status": "M",
       "gitBlob": "7282cbdeacb0b45a7cd8bf2155c6d8c7d30ac7e4"
     },
     {
+      "path": "src/lib/ledger/__tests__/account-ledger-overflow.test.mts",
+      "status": "M",
+      "gitBlob": "1806a8d1181f35563aca4ae294097a24fe0d8989"
+    },
+    {
       "path": "src/lib/ledger/__tests__/build-account-ledger-rows.test.mts",
+      "status": "M",
       "gitBlob": "50482c5118ebe314539b55b2f227ec092f12b5e9"
     },
     {
       "path": "src/lib/ledger/build-account-ledger-rows.ts",
+      "status": "M",
       "gitBlob": "f9cfaa17eb0a043d94cc91010a73a6e5482d5be5"
     },
     {
       "path": "src/lib/ledger/desk-ledger.ts",
+      "status": "M",
       "gitBlob": "7be81fa8254e24d290ca94f8f9692807395d7a6e"
     },
     {
+      "path": "src/lib/legacy-import/__tests__/active-import.test.mts",
+      "status": "M",
+      "gitBlob": "63c872d82d4321663eb8c32f2f828c7709d3303e"
+    },
+    {
       "path": "src/lib/legacy-import/__tests__/server-workbook.test.mts",
+      "status": "M",
       "gitBlob": "9bb57c477ebdb5f8f1a853f5127e5df0a75992b7"
     },
     {
       "path": "src/lib/lra/__tests__/blri-data.test.mts",
-      "gitBlob": "8b487cb9d8b4aab695130094eddda38c0b4dbca3"
+      "status": "M",
+      "gitBlob": "7fa363d4581c8e8ab27ad8f94db3fc3101b75a64"
+    },
+    {
+      "path": "src/lib/lra/__tests__/blri-f2.test.mts",
+      "status": "M",
+      "gitBlob": "e36398128adfa40ac8a489596666f08b295a6446"
     },
     {
       "path": "src/lib/lra/__tests__/template-context.test.mts",
+      "status": "M",
       "gitBlob": "5b60a1a622fdf2406017b877d988ebf516c1f3cb"
     },
     {
       "path": "src/lib/lra/blri-data.ts",
-      "gitBlob": "613727431e74963d829f142f5648b50bc9a15821"
+      "status": "M",
+      "gitBlob": "84d673cd3d4e9d29c56cbe85595d78316b2a9d23"
     },
     {
       "path": "src/lib/lra/template-context.ts",
+      "status": "M",
       "gitBlob": "7ad8df8097948fa5ce95acbe34fc3f0ea2290d1f"
     },
     {
       "path": "src/lib/negotiation/__tests__/advance-payment-consistency.test.mts",
+      "status": "A",
       "gitBlob": "ba81f5ee6de83d7e249af1f8e37f7d1a31d5ce99"
     },
     {
       "path": "src/lib/negotiation/__tests__/computation-confirm-state.test.mts",
+      "status": "M",
       "gitBlob": "ad3e14166d3f53241296c8f5178b7db0dc67771b"
     },
     {
       "path": "src/lib/negotiation/__tests__/csa-counteroffer.test.mts",
+      "status": "A",
       "gitBlob": "0c36a32e954537e0dbfa4c6d77721b2dec6b33c1"
     },
     {
       "path": "src/lib/negotiation/__tests__/recomputation-doc-stamp.test.mts",
+      "status": "M",
       "gitBlob": "69433ac25aea008c93b4e4650c7d0640eaf229f8"
     },
     {
       "path": "src/lib/negotiation/__tests__/recomputation-security-rate.test.mts",
+      "status": "M",
       "gitBlob": "6d91b799ca17dc71cf71263030a3a35633bfb466"
     },
     {
       "path": "src/lib/negotiation/computation-confirm-state.ts",
+      "status": "M",
       "gitBlob": "d132a3be129faa4e99c47a2f168470e4f64881a0"
     },
     {
       "path": "src/lib/negotiation/csa-counteroffer.ts",
+      "status": "A",
       "gitBlob": "c81633504fd5bdc330da1c67ff1b382a091bf620"
     },
     {
       "path": "supabase/migrations/20261221120000_advance_paid_installments.sql",
+      "status": "A",
       "gitBlob": "e28c83020e10a542aa11e63cb94fadf394f36c7d"
     },
     {
       "path": "supabase/migrations/20261225232510_atomic_csa_counteroffer.sql",
+      "status": "A",
       "gitBlob": "fb30079d4bdbc3e26cbe8a6480b8dfea613ec752"
-    },
-    {
-      "path": "tsconfig.build.json",
-      "gitBlob": "1cb6443ab09d25ec94bc1dd714a8613f8f179f4a"
     }
   ]
 }

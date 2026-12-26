@@ -102,16 +102,30 @@ function computationRow(overrides: Record<string, unknown> = {}) {
 
 test("Seafarer day 31 clamps February and returns to 31 in March in document PDC rows", () => {
   const blri = buildBlriData({ applicationNo: "QA", borrower: BORROWER, segment:"seafarer",
-    computation: computationRow({release_date:"2026-01-20",addon_months:1,due_day:31,terms:3}) });
+    computation: computationRow({release_date:"2026-01-20",first_payment_date:"2026-02-28",addon_months:1,due_day:31,terms:3}) });
   assert.deepEqual(blri.pdcSchedule.map(x=>x.checkDate),["02/28/26","03/31/26","04/30/26"]);
   assert.equal(blri.installmentDayOrdinal,"31st");
 });
 
 for (const segment of ["sme","individual"] as const) test(`${segment}: document PDCs retain a release-based anchor despite legacy due_day 31`,()=>{
   const blri=buildBlriData({applicationNo:"QA",borrower:BORROWER,segment,
-    computation:computationRow({release_date:"2026-01-28",addon_months:0,due_day:31,terms:3})});
+    computation:computationRow({release_date:"2026-01-28",first_payment_date:"2026-02-28",addon_months:0,due_day:31,terms:3})});
   assert.deepEqual(blri.pdcSchedule.map(x=>x.checkDate),["02/28/26","03/28/26","04/28/26"]);
   assert.equal(blri.installmentDayOrdinal,"28th");
+});
+
+test("monthly document dates use the saved SME schedule instead of recomputing Seafarer dates", () => {
+  const blri = buildBlriData({applicationNo:"QA", borrower:BORROWER, segment:"sme",
+    computation:computationRow({release_date:"2026-07-10",first_payment_date:"2026-08-10",due_day:10,terms:6})});
+  assert.equal(blri.firstPaymentDate,"08/10/26");
+  assert.deepEqual(blri.pdcSchedule.map(row=>row.checkDate),["08/10/26","09/10/26","10/10/26","11/10/26","12/10/26","01/10/27"]);
+});
+
+test("legacy document dates without a saved first payment retain the existing fallback", () => {
+  const blri = buildBlriData({applicationNo:"QA", borrower:BORROWER, segment:"seafarer",
+    computation:computationRow({release_date:"2026-06-10",first_payment_date:null,addon_months:2,due_day:10,terms:2})});
+  assert.equal(blri.firstPaymentDate,"08/10/26");
+  assert.deepEqual(blri.pdcSchedule.map(row=>row.checkDate),["08/10/26","09/10/26"]);
 });
 
 test("particulars still show the 4 original fees when everything else is zero (no regression)", () => {

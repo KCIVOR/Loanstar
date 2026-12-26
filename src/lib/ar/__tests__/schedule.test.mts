@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 import {
   generateAmortizationSchedule,
   generateBiMonthlySchedule,
@@ -21,13 +22,13 @@ describe("generateAmortizationSchedule — month-overflow bug fix (2026-08-30)",
       totalLoan: 129_800,
     });
 
-    expect(result).toHaveLength(6);
-    expect(result[0].dueDate).toBe("2026-09-30");
-    expect(result[1].dueDate).toBe("2026-10-30");
-    expect(result[2].dueDate).toBe("2026-11-30");
-    expect(result[3].dueDate).toBe("2026-12-30");
-    expect(result[4].dueDate).toBe("2027-01-30");
-    expect(result[5].dueDate).toBe("2027-02-28"); // not 2027-03-02
+    assert.equal((result).length, 6);
+    assert.equal(result[0].dueDate, "2026-09-30");
+    assert.equal(result[1].dueDate, "2026-10-30");
+    assert.equal(result[2].dueDate, "2026-11-30");
+    assert.equal(result[3].dueDate, "2026-12-30");
+    assert.equal(result[4].dueDate, "2027-01-30");
+    assert.equal(result[5].dueDate, "2027-02-28"); // not 2027-03-02
   });
 
   it("clamps to Feb 29 in a leap year", () => {
@@ -40,7 +41,7 @@ describe("generateAmortizationSchedule — month-overflow bug fix (2026-08-30)",
       totalLoan: 60_000,
     });
 
-    expect(result[5].dueDate).toBe("2028-02-29");
+    assert.equal(result[5].dueDate, "2028-02-29");
   });
 });
 
@@ -53,10 +54,10 @@ describe("generateBiMonthlySchedule", () => {
       totalLoan: 120_000,
     });
 
-    expect(result).toHaveLength(12); // 6 months × 2
-    expect(result[0].dueDate).toBe("2026-09-16"); // release + 15
-    expect(result[1].dueDate).toBe("2026-10-01"); // release + 30
-    expect(result[11].dueDate).toBe("2027-02-28"); // release + 180
+    assert.equal((result).length, 12); // 6 months × 2
+    assert.equal(result[0].dueDate, "2026-09-16"); // release + 15
+    assert.equal(result[1].dueDate, "2026-10-01"); // release + 30
+    assert.equal(result[11].dueDate, "2027-02-28"); // release + 180
   });
 
   it("splits monthly amount in half", () => {
@@ -67,7 +68,7 @@ describe("generateBiMonthlySchedule", () => {
     });
 
     // Each installment is half of monthly (with rounding)
-    expect(result[0].amountDue).toBe(10_000); // halfUp(20000 / 2)
+    assert.equal(result[0].amountDue, 10_000); // halfUp(20000 / 2)
   });
 
   it("adjusts last installment for total loan", () => {
@@ -79,7 +80,7 @@ describe("generateBiMonthlySchedule", () => {
     });
 
     const total = result.reduce((sum, row) => sum + row.amountDue, 0);
-    expect(total).toBe(120_000);
+    assert.equal(total, 120_000);
   });
 });
 
@@ -93,25 +94,25 @@ describe("generateQuarterlySchedule", () => {
       dueDay: 10,
     });
 
-    expect(result).toHaveLength(8); // 4 quarters x 2 lines
+    assert.equal((result).length, 8); // 4 quarters x 2 lines
 
     // Q1
-    expect(result[0].dueDate).toBe("2026-12-10");
-    expect(result[0].lineType).toBe("interest");
-    expect(result[0].amountDue).toBe(2_500);
+    assert.equal(result[0].dueDate, "2026-12-10");
+    assert.equal(result[0].lineType, "interest");
+    assert.equal(result[0].amountDue, 2_500);
 
-    expect(result[1].dueDate).toBe("2026-12-10");
-    expect(result[1].lineType).toBe("principal");
-    expect(result[1].amountDue).toBe(27_500);
+    assert.equal(result[1].dueDate, "2026-12-10");
+    assert.equal(result[1].lineType, "principal");
+    assert.equal(result[1].amountDue, 27_500);
 
     // Q4
-    expect(result[6].dueDate).toBe("2027-09-10");
-    expect(result[6].lineType).toBe("interest");
-    expect(result[6].amountDue).toBe(2_500);
+    assert.equal(result[6].dueDate, "2027-09-10");
+    assert.equal(result[6].lineType, "interest");
+    assert.equal(result[6].amountDue, 2_500);
 
-    expect(result[7].dueDate).toBe("2027-09-10");
-    expect(result[7].lineType).toBe("principal");
-    expect(result[7].amountDue).toBe(27_500);
+    assert.equal(result[7].dueDate, "2027-09-10");
+    assert.equal(result[7].lineType, "principal");
+    assert.equal(result[7].amountDue, 27_500);
   });
 
   it("supports a 6-month term (terms divisible by 3, not just 12)", () => {
@@ -123,33 +124,33 @@ describe("generateQuarterlySchedule", () => {
       dueDay: 10,
     });
 
-    expect(result).toHaveLength(4); // 2 quarters x 2 lines
+    assert.equal((result).length, 4); // 2 quarters x 2 lines
 
-    expect(result[0].dueDate).toBe("2026-12-10");
-    expect(result[0].lineType).toBe("interest");
-    expect(result[0].amountDue).toBe(2_500);
-    expect(result[1].lineType).toBe("principal");
-    expect(result[1].amountDue).toBe(27_500);
+    assert.equal(result[0].dueDate, "2026-12-10");
+    assert.equal(result[0].lineType, "interest");
+    assert.equal(result[0].amountDue, 2_500);
+    assert.equal(result[1].lineType, "principal");
+    assert.equal(result[1].amountDue, 27_500);
 
-    expect(result[2].dueDate).toBe("2027-03-10");
-    expect(result[2].lineType).toBe("interest");
-    expect(result[2].amountDue).toBe(2_500);
-    expect(result[3].lineType).toBe("principal");
-    expect(result[3].amountDue).toBe(27_500);
+    assert.equal(result[2].dueDate, "2027-03-10");
+    assert.equal(result[2].lineType, "interest");
+    assert.equal(result[2].amountDue, 2_500);
+    assert.equal(result[3].lineType, "principal");
+    assert.equal(result[3].amountDue, 27_500);
 
     const total = result.reduce((sum, row) => sum + row.amountDue, 0);
-    expect(total).toBe(60_000);
+    assert.equal(total, 60_000);
   });
 
   it("rejects terms not divisible by 3", () => {
-    expect(() => {
+    assert.throws(() => {
       generateQuarterlySchedule({
         terms: 7,
         totalLoan: 120_000,
         totalInterest: 10_000,
         releaseDate: new Date("2026-09-01"),
       });
-    }).toThrow("Quarterly loans require terms divisible by 3");
+    }, new RegExp("Quarterly loans require terms divisible by 3"));
   });
 
   it("does not skip a month when the release day overflows the target month (month-skip bug fix, 2026-08-30)", () => {
@@ -164,8 +165,8 @@ describe("generateQuarterlySchedule", () => {
       dueDay: 10,
     });
 
-    expect(result[0].dueDate).toBe("2026-11-10"); // not 2026-12-10
-    expect(result[2].dueDate).toBe("2027-02-10");
+    assert.equal(result[0].dueDate, "2026-11-10"); // not 2026-12-10
+    assert.equal(result[2].dueDate, "2027-02-10");
   });
 });
 
@@ -179,25 +180,25 @@ describe("generateTwoMonthlySchedule", () => {
       dueDay: 10,
     });
 
-    expect(result).toHaveLength(12); // 6 payments x 2 lines
+    assert.equal((result).length, 12); // 6 payments x 2 lines
 
     // Payment 1
-    expect(result[0].dueDate).toBe("2026-11-10");
-    expect(result[0].lineType).toBe("interest");
-    expect(result[0].amountDue).toBe(1666.67); // 10000 / 6
+    assert.equal(result[0].dueDate, "2026-11-10");
+    assert.equal(result[0].lineType, "interest");
+    assert.equal(result[0].amountDue, 1666.67); // 10000 / 6
 
-    expect(result[1].dueDate).toBe("2026-11-10");
-    expect(result[1].lineType).toBe("principal");
-    expect(result[1].amountDue).toBe(18333.33); // (120000 / 6) - 1666.67
+    assert.equal(result[1].dueDate, "2026-11-10");
+    assert.equal(result[1].lineType, "principal");
+    assert.equal(result[1].amountDue, 18333.33); // (120000 / 6) - 1666.67
 
     // Payment 6 (last)
-    expect(result[10].dueDate).toBe("2027-09-10");
-    expect(result[10].lineType).toBe("interest");
-    expect(result[10].amountDue).toBe(1666.67);
+    assert.equal(result[10].dueDate, "2027-09-10");
+    assert.equal(result[10].lineType, "interest");
+    assert.equal(result[10].amountDue, 1666.67);
 
-    expect(result[11].dueDate).toBe("2027-09-10");
-    expect(result[11].lineType).toBe("principal");
-    expect(result[11].amountDue).toBe(18333.35); // rounding diff applied
+    assert.equal(result[11].dueDate, "2027-09-10");
+    assert.equal(result[11].lineType, "principal");
+    assert.equal(result[11].amountDue, 18333.35); // rounding diff applied
   });
 
   it("supports a 4-month term (terms divisible by 2, not just 12)", () => {
@@ -209,33 +210,33 @@ describe("generateTwoMonthlySchedule", () => {
       dueDay: 10,
     });
 
-    expect(result).toHaveLength(4); // 2 payments x 2 lines
+    assert.equal((result).length, 4); // 2 payments x 2 lines
 
-    expect(result[0].dueDate).toBe("2026-11-10");
-    expect(result[0].lineType).toBe("interest");
-    expect(result[0].amountDue).toBe(1_000);
-    expect(result[1].lineType).toBe("principal");
-    expect(result[1].amountDue).toBe(19_000);
+    assert.equal(result[0].dueDate, "2026-11-10");
+    assert.equal(result[0].lineType, "interest");
+    assert.equal(result[0].amountDue, 1_000);
+    assert.equal(result[1].lineType, "principal");
+    assert.equal(result[1].amountDue, 19_000);
 
-    expect(result[2].dueDate).toBe("2027-01-10");
-    expect(result[2].lineType).toBe("interest");
-    expect(result[2].amountDue).toBe(1_000);
-    expect(result[3].lineType).toBe("principal");
-    expect(result[3].amountDue).toBe(19_000);
+    assert.equal(result[2].dueDate, "2027-01-10");
+    assert.equal(result[2].lineType, "interest");
+    assert.equal(result[2].amountDue, 1_000);
+    assert.equal(result[3].lineType, "principal");
+    assert.equal(result[3].amountDue, 19_000);
 
     const total = result.reduce((sum, row) => sum + row.amountDue, 0);
-    expect(total).toBe(40_000);
+    assert.equal(total, 40_000);
   });
 
   it("rejects terms not divisible by 2", () => {
-    expect(() => {
+    assert.throws(() => {
       generateTwoMonthlySchedule({
         terms: 5,
         totalLoan: 120_000,
         totalInterest: 10_000,
         releaseDate: new Date("2026-09-01"),
       });
-    }).toThrow("Two-monthly loans require terms divisible by 2");
+    }, new RegExp("Two-monthly loans require terms divisible by 2"));
   });
 
   it("does not skip a month when the release day overflows the target month (month-skip bug fix, 2026-08-30)", () => {
@@ -250,9 +251,9 @@ describe("generateTwoMonthlySchedule", () => {
       dueDay: 10,
     });
 
-    expect(result[0].dueDate).toBe("2026-10-10");
-    expect(result[2].dueDate).toBe("2026-12-10");
-    expect(result[4].dueDate).toBe("2027-02-10"); // not 2027-03-10
+    assert.equal(result[0].dueDate, "2026-10-10");
+    assert.equal(result[2].dueDate, "2026-12-10");
+    assert.equal(result[4].dueDate, "2027-02-10"); // not 2027-03-10
   });
 });
 
@@ -266,33 +267,33 @@ describe("generateQuarterlySpecialSchedule", () => {
       dueDay: 10,
     });
 
-    expect(result).toHaveLength(8); // 4 quarters x 2 lines
+    assert.equal((result).length, 8); // 4 quarters x 2 lines
 
     const interestRows = result.filter((row) => row.lineType === "interest");
     const principalRows = result.filter((row) => row.lineType === "principal");
 
-    expect(interestRows).toHaveLength(4);
-    expect(interestRows.every((row) => row.amountDue === 2_500)).toBe(true);
+    assert.equal((interestRows).length, 4);
+    assert.equal(interestRows.every((row) => row.amountDue === 2_500), true);
 
-    expect(principalRows).toHaveLength(4);
-    expect(principalRows[0].amountDue).toBe(0);
-    expect(principalRows[1].amountDue).toBe(0);
-    expect(principalRows[2].amountDue).toBe(0);
-    expect(principalRows[3].amountDue).toBe(110_000);
+    assert.equal((principalRows).length, 4);
+    assert.equal(principalRows[0].amountDue, 0);
+    assert.equal(principalRows[1].amountDue, 0);
+    assert.equal(principalRows[2].amountDue, 0);
+    assert.equal(principalRows[3].amountDue, 110_000);
 
     const total = result.reduce((sum, row) => sum + row.amountDue, 0);
-    expect(total).toBe(120_000);
+    assert.equal(total, 120_000);
   });
 
   it("rejects terms not divisible by 3", () => {
-    expect(() => {
+    assert.throws(() => {
       generateQuarterlySpecialSchedule({
         terms: 7,
         totalLoan: 120_000,
         totalInterest: 10_000,
         releaseDate: new Date("2026-09-01"),
       });
-    }).toThrow("Quarterly Special loans require terms divisible by 3");
+    }, new RegExp("Quarterly Special loans require terms divisible by 3"));
   });
 });
 
@@ -306,33 +307,33 @@ describe("generateTwoMonthlySpecialSchedule", () => {
       dueDay: 10,
     });
 
-    expect(result).toHaveLength(12); // 6 payments x 2 lines
+    assert.equal((result).length, 12); // 6 payments x 2 lines
 
     const interestRows = result.filter((row) => row.lineType === "interest");
     const principalRows = result.filter((row) => row.lineType === "principal");
 
-    expect(interestRows).toHaveLength(6);
-    expect(interestRows.every((row) => row.amountDue === 1666.67)).toBe(true);
+    assert.equal((interestRows).length, 6);
+    assert.equal(interestRows.every((row) => row.amountDue === 1666.67), true);
 
-    expect(principalRows).toHaveLength(6);
-    expect(principalRows.slice(0, 5).every((row) => row.amountDue === 0)).toBe(true);
+    assert.equal((principalRows).length, 6);
+    assert.equal(principalRows.slice(0, 5).every((row) => row.amountDue === 0), true);
     // 6 x 1666.67 = 10,000.02 (2 cents over totalInterest from per-row
     // rounding), so the final principal absorbs that drift: 120,000 -
     // 10,000.02 = 109,999.98 — keeps the whole schedule summing to totalLoan.
-    expect(principalRows[5].amountDue).toBe(109_999.98);
+    assert.equal(principalRows[5].amountDue, 109_999.98);
 
     const total = result.reduce((sum, row) => sum + row.amountDue, 0);
-    expect(total).toBe(120_000);
+    assert.equal(total, 120_000);
   });
 
   it("rejects terms not divisible by 2", () => {
-    expect(() => {
+    assert.throws(() => {
       generateTwoMonthlySpecialSchedule({
         terms: 5,
         totalLoan: 120_000,
         totalInterest: 10_000,
         releaseDate: new Date("2026-09-01"),
       });
-    }).toThrow("Two-Monthly Special loans require terms divisible by 2");
+    }, new RegExp("Two-Monthly Special loans require terms divisible by 2"));
   });
 });

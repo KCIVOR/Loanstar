@@ -53,12 +53,7 @@ describe("account preferences merge (Phase 0)", () => {
       timezone: "Asia/Manila",
       locale: "en-PH",
     });
-    assert.equal(
-      "notifications" in merged &&
-        merged.notifications &&
-        "email" in merged.notifications,
-      false,
-    );
+    assert.equal(Object.hasOwn(merged, "notifications"), false);
   });
 
   it("strips email/sms channel keys from patch before Phase 6", () => {

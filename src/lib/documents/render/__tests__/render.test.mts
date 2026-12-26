@@ -58,6 +58,12 @@ test("htmlToPdf renders plain merged HTML directly", async () => {
   assert.equal(Buffer.from(bytes.subarray(0, 5)).toString("latin1"), "%PDF-");
 });
 
+test("pdfmake renders the bundled relative logo used by published release templates", async () => {
+  const bytes = await renderTemplateToPdf('<img src="logo.png" width="160"><h2>QA release document</h2>', {}, { engine: "pdfmake" });
+  assert.equal(Buffer.from(bytes.subarray(0, 5)).toString("latin1"), "%PDF-");
+  assert.ok(bytes.length > 1000);
+});
+
 test("determinism holds across many sequential renders (no font-state leak)", async () => {
   // Guards against the shared-printer font-subset accumulation bug: render the
   // same input repeatedly, interleaving a different document, and assert every

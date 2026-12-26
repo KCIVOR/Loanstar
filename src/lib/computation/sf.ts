@@ -1,6 +1,5 @@
 import {
   fromCentavos,
-  halfUp,
   rateOf,
   sumHalfUp,
   toCentavos,

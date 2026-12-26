@@ -1,0 +1,16 @@
+✔ chromium: produces a valid PDF (1583.3212ms)
+✔ chromium: byte-deterministic across renders (3880.0681ms)
+✔ chromium: determinism holds with interleaved different documents (9834.1848ms)
+✔ chromium: different data yields a different hash (1592.7653ms)
+✔ chromium: output differs from the pdfmake engine (proves the switch) (868.0034ms)
+﹣ chromium: matches pinned golden hashes (0.3364ms) # SKIP
+✔ officeToPdfViaGotenberg: converts a minimal .docx to a valid PDF (517.854ms)
+✔ officeToPdfViaGotenberg: converts the real Disclosure Statement source (.doc) — same file the document-fidelity spike used (1377.9333ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 23707.0271

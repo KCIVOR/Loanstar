@@ -373,6 +373,8 @@ export default function CsaApplicationPage() {
   );
 
   useEffect(() => {
+    // This starts the external workspace request; load() also owns its loading/error state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 

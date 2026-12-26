@@ -99,6 +99,8 @@ function emptyVerification(
     cmContractStatus: null,
     cmFitToWork: null,
     cmNotes: null,
+    cmInspection: null,
+    remInspection: null,
     cmManagerName: null,
     cmManagerPosition: null,
     cmManagerContact: null,

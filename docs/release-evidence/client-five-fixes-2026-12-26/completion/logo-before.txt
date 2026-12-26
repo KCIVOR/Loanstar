@@ -1,0 +1,15 @@
+✖ pdfmake renders the bundled relative logo used by published release templates (83.05ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3179.0334
+
+✖ failing tests:
+
+test at src\lib\documents\render\__tests__\render.test.mts:10:1254
+✖ pdfmake renders the bundled relative logo used by published release templates (83.05ms)
+  "Invalid image: Error: ENOENT: no such file or directory, open 'C:\\Users\\Rovick\\Desktop\\Loanstar System\\loanstar\\.worktrees\\client-five-fixes-release\\logo.png'\nImages dictionary should contain dataURL entries (or local file paths in node.js)"

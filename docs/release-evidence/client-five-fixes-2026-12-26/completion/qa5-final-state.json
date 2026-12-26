@@ -1,0 +1,157 @@
+[
+  {
+    "id": "bab57423-f7c9-44af-8f85-d3e7d62940b0",
+    "application_no": "QA5-20261226-SF",
+    "status": "loan_active",
+    "activeCount": 1,
+    "active": [
+      {
+        "signed_at": "2026-12-26T00:11:15.978+00:00",
+        "other_deductions": {
+          "offset": 0,
+          "offsets": [],
+          "otherLoan": 0,
+          "otherLoans": [],
+          "offsetMonths": null,
+          "advanceMonths": 2,
+          "accountOpening": 4500,
+          "advancePayment": 38000,
+          "offsetAccountNo": null,
+          "otherLoanAccountNo": null,
+          "previousLoanBalance": 0
+        },
+        "principal": 100000,
+        "total_loan": 114000,
+        "monthly_amortization": 19000,
+        "net_released": 45564.98,
+        "first_payment_date": "2027-01-15"
+      }
+    ],
+    "negotiation": "signed",
+    "votes": 1
+  },
+  {
+    "id": "8ef93506-6c95-47fb-8a33-2216f90ed72b",
+    "application_no": "QA5-20261226-SME",
+    "status": "loan_active",
+    "activeCount": 1,
+    "active": [
+      {
+        "signed_at": "2026-12-26T00:09:27.207+00:00",
+        "other_deductions": {
+          "offset": 0,
+          "offsets": [],
+          "otherLoan": 0,
+          "otherLoans": [],
+          "offsetMonths": null,
+          "advanceMonths": 2,
+          "accountOpening": 4250,
+          "advancePayment": 39780,
+          "offsetAccountNo": null,
+          "otherLoanAccountNo": null,
+          "previousLoanBalance": 0
+        },
+        "principal": 108000,
+        "total_loan": 119340,
+        "monthly_amortization": 19890,
+        "net_released": 53970,
+        "first_payment_date": "2026-08-10"
+      }
+    ],
+    "negotiation": "signed",
+    "votes": 1
+  },
+  {
+    "id": "883fd78f-b490-4ed8-b58e-96e95de2af8c",
+    "application_no": "QA5-20261226-DISCLOSED",
+    "status": "for_approval",
+    "activeCount": 1,
+    "active": [
+      {
+        "signed_at": null,
+        "other_deductions": {
+          "offset": 0,
+          "offsets": [],
+          "otherLoan": 0,
+          "otherLoans": [],
+          "offsetMonths": null,
+          "advanceMonths": 0,
+          "accountOpening": 4500,
+          "advancePayment": 0,
+          "offsetAccountNo": null,
+          "otherLoanAccountNo": null,
+          "previousLoanBalance": 0
+        },
+        "principal": 99999.88,
+        "total_loan": 113999.86,
+        "monthly_amortization": 18999.98,
+        "net_released": 83564.87,
+        "first_payment_date": "2027-01-15"
+      }
+    ],
+    "negotiation": "pending_disclosure",
+    "votes": 0
+  },
+  {
+    "id": "d10c04b3-829d-4b81-9db4-81a8ecd39d93",
+    "application_no": "QA5-20261226-ONLINE",
+    "status": "for_approval",
+    "activeCount": 1,
+    "active": [
+      {
+        "signed_at": null,
+        "other_deductions": {
+          "offset": 0,
+          "offsets": [],
+          "otherLoan": 0,
+          "otherLoans": [],
+          "offsetMonths": null,
+          "advanceMonths": 0,
+          "accountOpening": 4500,
+          "advancePayment": 0,
+          "offsetAccountNo": null,
+          "otherLoanAccountNo": null,
+          "previousLoanBalance": 0
+        },
+        "principal": 100000,
+        "total_loan": 114000,
+        "monthly_amortization": 19000,
+        "net_released": 83564.98,
+        "first_payment_date": "2027-01-15"
+      }
+    ],
+    "negotiation": "pending_disclosure",
+    "votes": 0
+  },
+  {
+    "id": "72d48da0-9cbe-4529-96b9-e141f3a1e937",
+    "application_no": "QA5-20261226-SME-DATES",
+    "status": "release_signing",
+    "activeCount": 1,
+    "active": [
+      {
+        "signed_at": "2026-12-26T05:17:13.478+00:00",
+        "other_deductions": {
+          "offset": 0,
+          "offsets": [],
+          "otherLoan": 0,
+          "otherLoans": [],
+          "offsetMonths": null,
+          "advanceMonths": 2,
+          "accountOpening": 4250,
+          "advancePayment": 39780,
+          "offsetAccountNo": null,
+          "otherLoanAccountNo": null,
+          "previousLoanBalance": 0
+        },
+        "principal": 108000,
+        "total_loan": 119340,
+        "monthly_amortization": 19890,
+        "net_released": 53970,
+        "first_payment_date": "2026-08-10"
+      }
+    ],
+    "negotiation": "signed",
+    "votes": 0
+  }
+]

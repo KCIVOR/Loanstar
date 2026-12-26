@@ -34,7 +34,7 @@ describe("initializeArAccount", () => {
   });
 
   it("marks ar_queue processed when the masterlist row already exists", async () => {
-    let queueUpdate: Record<string, unknown> | null = null;
+    const queueUpdates: Record<string, unknown>[] = [];
 
     const supabase = {
       from(table: string) {
@@ -57,7 +57,7 @@ describe("initializeArAccount", () => {
         if (table === "ar_queue") {
           return {
             update(payload: Record<string, unknown>) {
-              queueUpdate = payload;
+              queueUpdates.push(payload);
               return {
                 eq() {
                   return {
@@ -80,8 +80,8 @@ describe("initializeArAccount", () => {
     );
 
     assert.deepEqual(result, { masterlistId: "ml-1", created: false });
-    assert.equal(queueUpdate?.masterlist_id, "ml-1");
-    assert.equal(typeof queueUpdate?.processed_at, "string");
+    assert.equal(queueUpdates[0]?.masterlist_id, "ml-1");
+    assert.equal(typeof queueUpdates[0]?.processed_at, "string");
   });
 });
 

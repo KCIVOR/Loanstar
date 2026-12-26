@@ -1,9 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Type-check application code during the production build. The node:test
-  // suite runs separately via npm test; legacy test fixtures are not app code.
-  typescript: { tsconfigPath: "tsconfig.build.json" },
   // pdfmake (→ @foliojs-fork/pdfkit → fontkit) and jsdom read data/font files
   // via runtime readFileSync. Bundling them rewrites those paths and breaks the
   // reads (e.g. fontkit's data.trie), so keep them external and require them

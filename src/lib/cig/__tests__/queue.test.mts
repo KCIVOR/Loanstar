@@ -22,6 +22,7 @@ function row(
     id: overrides.id,
     applicationNo: overrides.applicationNo ?? "APP-001",
     status: overrides.status ?? "for_verification",
+    segment: overrides.segment ?? "seafarer",
     endorsedAt: overrides.endorsedAt ?? null,
     createdAt: overrides.createdAt ?? "2026-08-01T00:00:00.000Z",
     borrower:

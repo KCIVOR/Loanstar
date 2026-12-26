@@ -442,7 +442,16 @@ export default function LraApplicationPage() {
       try {
         const res = await fetch(`/api/lra/applications/${applicationId}`);
         if (!res.ok) throw new Error("Failed to load");
-        setData((await res.json()) as LraWorkspace);
+        const workspace = (await res.json()) as LraWorkspace;
+        setData(workspace);
+        const rf = workspace.releaseFile;
+        if (rf) {
+          const paths = pathsFromReleaseFile(rf);
+          if (paths.length > 0) setSelectedPaths(new Set(paths));
+          if (rf.atm_bank_name) setAtmBank(rf.atm_bank_name);
+          if (rf.atm_card_last4) setAtmCardLast4(rf.atm_card_last4);
+          if (rf.atm_account_number) setAtmAccountNumber(rf.atm_account_number);
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load");
       } finally {
@@ -453,20 +462,10 @@ export default function LraApplicationPage() {
   );
 
   useEffect(() => {
+    // This starts the external workspace request; path hydration happens in its response.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
-
-  useEffect(() => {
-    const rf = data?.releaseFile;
-    if (!rf) return;
-    const paths = pathsFromReleaseFile(rf);
-    if (paths.length > 0) {
-      setSelectedPaths(new Set(paths));
-    }
-    if (rf.atm_bank_name) setAtmBank(rf.atm_bank_name);
-    if (rf.atm_card_last4) setAtmCardLast4(rf.atm_card_last4);
-    if (rf.atm_account_number) setAtmAccountNumber(rf.atm_account_number);
-  }, [data?.releaseFile]);
 
   useEffect(() => {
     let cancelled = false;

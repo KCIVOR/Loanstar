@@ -7,7 +7,7 @@ Updated December 26, 2026 (Asia/Manila). This replaces the earlier audit-only in
 - Candidate: `codex/client-five-fixes-release`, isolated at `.worktrees/client-five-fixes-release`, based on main `91cd440`.
 - Original staging checkout is preserved, including its unrelated edits. Production branch and database have not been changed.
 - Remote refs were read directly: main `91cd440`, staging `780e55b`; their committed difference is documentation only.
-- The original 39 files were copied selectively, then corrected. The final candidate also contains regression coverage, three test-harness repairs, production-build configuration, this checklist, a packaged template and minimized evidence. **The old 39-file list is not the complete final release.** Use the [release manifest](release-evidence/client-five-fixes-2026-12-26/release-manifest.json).
+- The original 39 files were copied selectively, then corrected. The final candidate also contains regression coverage, test-fixture repairs, full default type checking, renderer and saved-date corrections, this checklist, a packaged template and minimized evidence. **The old 39-file list is not the complete final release.** Use the [release manifest](release-evidence/client-five-fixes-2026-12-26/release-manifest.json).
 - Local validation uses **staging** environment variables. Do not deploy the local `.next` output or copy `.env.local` into production. The production pipeline must build the reviewed source using its own production environment.
 
 ## Scope
@@ -35,19 +35,23 @@ Counteroffer migration was applied **only to staging** during this preparation. 
 
 ## Template and rendering
 
-The release artifact is [final-computation-sheet-v5.docx](release-assets/final-computation-sheet-v5.docx), 153,747 bytes, SHA-256 `a3d716c3b73d7b37f9b7e131f4c4ce34e334ae1a75e8ba6665133f20327690e7`. This preparation downloaded staging's published Word asset and verified byte-for-byte equality. Fresh local SF and SME PDF renders succeeded using the candidate's real staging context loader and Gotenberg. No rendered-document rows or storage uploads were created by those tests.
+The release artifact is [final-computation-sheet-v5.docx](release-assets/final-computation-sheet-v5.docx), 153,747 bytes, SHA-256 `a3d716c3b73d7b37f9b7e131f4c4ce34e334ae1a75e8ba6665133f20327690e7`. This preparation downloaded staging's published Word asset and verified byte-for-byte equality. Fresh SF and SME PDF renders succeeded using the candidate's real staging context loader and Gotenberg. The completion run also generated actual test-loan documents through the authenticated browser; those staging test artifacts are retained and separately identified in the checklist.
 
 Production currently publishes HTML v1 for `final_computation_sheet`. Upload the packaged Word file through Admin as a **new production-local draft version**. The next production version number need not be 5; do not reuse staging template/version IDs or storage paths. Preview with the matching candidate and publish in coordination with its code deployment. Keep production v1 for rollback.
 
-Production `doc_render_engine` was read and is `chromium`; its Gotenberg URL is configured. Endpoint health, credentials in the deployed runtime and an actual production render remain smoke checks. Staging remains `pdfmake`; no shared render setting was changed. Word templates use Gotenberg's LibreOffice route regardless of the HTML engine setting. The known HTML/pdfmake release failure LS-DEF-014 remains a conditional blocker wherever that configuration is used.
+Production `doc_render_engine` was read and is `chromium`; its Gotenberg URL is configured. Endpoint health, credentials in the deployed runtime and an actual production render remain smoke checks. Staging remains `pdfmake`; no shared render setting was changed. Word templates use Gotenberg's LibreOffice route regardless of the HTML engine setting. The actual missing `logo.png` cause observed in this candidate was corrected by resolving the bundled logo in the renderer. Both QA release packets now generate on unchanged staging pdfmake. Production Chromium rendering and deployment still require smoke verification.
 
 ## Validation and limits
 
-[Final verification results](release-evidence/client-five-fixes-2026-12-26/verification-results.md) distinguish the baseline, final suite, strict application build, existing full-test type errors, current browser checks, rolled-back database tests and historical end-to-end evidence.
+[Final verification results](release-evidence/client-five-fixes-2026-12-26/verification-results.md) and [browser completion evidence](release-evidence/client-five-fixes-2026-12-26/completion/browser-results.md) record the current results.
 
-Correction to the earlier handover: `.mts` IS included in `tsconfig.json`. The new rounding tests' unsupported suffix imports have been repaired. Application type checking remains enabled in the production build, using `tsconfig.build.json` to exclude test fixtures. The full default type check still reports existing test-fixture problems; it is not reported as passing. The complete existing `.mts` runtime test suite runs separately.
+All 15 full-default TypeScript errors were repaired. The temporary `tsconfig.build.json` workaround and Next override were removed. The default type check and production build include test fixtures; type checking is enabled. Three obsolete Vitest files now use the repository's native test runner, preserving their assertions and executing 57 previously omitted tests.
 
-The final code must be rechecked if changed. Prior three-run staging releases, collector checks and six PDF comparisons are historical evidence, not reruns of this final transactional candidate. Fresh positive Committee voting/disclosure/signing, borrower/remedial/aging screens and native Excel recalculation were not completed during this preparation. Client decisions/acceptance remain explicitly pending in the checklist.
+Fresh staging browser work completed CSA counteroffer → new Committee votes/approval → CSA disclosure → borrower confirmation → LRA documents/signing → briefing → release/close → Accounting. Advance credits and balances were checked in Accounting, Collector payment/move screens, borrower and Remedial. Saved/cleared deductions and revised LRA documents were checked. See the completion record for exact fixtures, amounts and scope.
+
+The browser-discovered logo and SME saved-date issues and live Chromium reproducibility issue are fixed with regressions. Signed QA packets produced before the saved-date fix remain immutable evidence; corrected final-context PDFs and fresh unsigned source states verify the revised output without altering signed history. No claim is made that old signed PDFs were silently repaired.
+
+The final code must be rechecked if changed. Native Excel recalculation, broader historic calculator differences and client sign-off remain outside the completed checks. Production migrations, template publication, push and deployment remain pending. Dedicated staging fixtures and sample prerequisite files are retained; no real customer balances were edited.
 
 ## Excluded changes
 

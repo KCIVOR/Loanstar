@@ -78,11 +78,15 @@ export function buildBlriData(input: {
   const releaseDate = input.computation.releaseDate
     ? new Date(input.computation.releaseDate)
     : new Date();
-  const firstPayment = computeFirstPaymentDate(
-    releaseDate,
-    input.computation.addonMonths,
-    input.computation.dueDay ?? 10,
-  );
+  // Persisted dates already include the segment's scheduling rules. Reusing
+  // them keeps printed dates aligned with PDC encoding and Accounting's ledger.
+  const firstPayment = input.computation.firstPaymentDate
+    ? new Date(`${input.computation.firstPaymentDate}T00:00:00`)
+    : computeFirstPaymentDate(
+        releaseDate,
+        input.computation.addonMonths,
+        input.computation.dueDay ?? 10,
+      );
 
   const lineByKey = Object.fromEntries(
     input.computation.lineItems.map((item) => [item.key, item.amount]),

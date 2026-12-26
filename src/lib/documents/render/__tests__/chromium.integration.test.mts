@@ -60,7 +60,8 @@ test(
   "chromium: determinism holds with interleaved different documents",
   { skip: !LIVE },
   async () => {
-    const first = hashPdf(await renderTemplateToPdf(TABLE_TPL, CTX, opts));
+    const firstPdf = await renderTemplateToPdf(TABLE_TPL, CTX, opts);
+    const first = hashPdf(firstPdf);
     for (let i = 0; i < 4; i += 1) {
       await renderTemplateToPdf(HEADING_TPL, { ...CTX, amount: `${i}` }, opts);
       const again = hashPdf(await renderTemplateToPdf(TABLE_TPL, CTX, opts));
@@ -71,7 +72,8 @@ test(
 
 test("chromium: different data yields a different hash", { skip: !LIVE }, async () => {
   const a = await renderTemplateToPdf(TABLE_TPL, CTX, opts);
-  const b = await renderTemplateToPdf(TABLE_TPL, { ...CTX, amount: "45,000.00" }, opts);
+  // TABLE_TPL prints row-scoped amounts, not the unrelated top-level amount.
+  const b = await renderTemplateToPdf(TABLE_TPL, { ...CTX, pdcSchedule: [{ checkNumber: "102901", amount: "45,000.00" }] }, opts);
   assert.notEqual(hashPdf(a), hashPdf(b));
 });
 

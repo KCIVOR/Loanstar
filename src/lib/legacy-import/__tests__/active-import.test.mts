@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { buildActiveImport } from "../active-import";
 import { suggestMapping } from "../suggest";
+import type { CellValue } from "../normalize";
 
 const headers = ["Legacy Loan No.", "First Name", "Last Name", "Email", "Loan Desired", "Terms", "Monthly Amort.", "Interest Rate", "Processing Fee Rate", "Principal Loan", "Total Loan Amount", "Total Interest", "Net Loan Amount", "Processing Fee", "Notary Fee", "Security Fee", "Admin Cost", "Documentary Stamp", "Total Deduction", "Outstanding Balance", "Balance As Of"];
 const cells = ["TEST-IMPORT", "Test", "Borrower", "test@example.com", 1000, 2, 600, 0.2, 0.03, 1000, 1200, 200, 970, 30, 0, 0, 0, 0, 30, 850, "2026-10-07"];
 const installmentHeaders = ["Legacy Loan No.", "Installment No.", "Due Date", "Amount Due", "Amount Paid", "Discount", "Penalty Charged", "Penalty Waived", "Penalty Paid", "Status", "Paid Date", "Line Type"];
-function build(balance = 850, installments: unknown[][] = [
+function build(balance = 850, installments: CellValue[][] = [
   ["TEST-IMPORT", 1, "2026-09-10", 600, 400, 0, 50, 0, 0, "partial", null, "standard"],
   ["TEST-IMPORT", 2, "2026-11-10", 600, 0, 0, 0, 0, 0, "pending", null, "standard"],
 ]) {
@@ -39,7 +40,7 @@ test("accepts blank optional status and line type cells", () => {
   assert.deepEqual(build(850, [["TEST-IMPORT", 1, "2026-09-10", 850, 0, 0, 0, 0, 0, "", null, ""]]).errors, []);
 });
 
-function paid(balance = 0, closed: unknown = "2026-09-10", lines: unknown[][] = [
+function paid(balance = 0, closed: CellValue = "2026-09-10", lines: CellValue[][] = [
   ["TEST-IMPORT", 1, "2026-09-10", 1200, 1200, 0, 0, 0, 0, "paid", "2026-09-10", "standard"],
 ]) {
   const row = [...cells, "paid", closed]; row[19] = balance;

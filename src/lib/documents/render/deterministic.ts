@@ -43,6 +43,18 @@ export function makeDeterministic(buf: Buffer): Buffer {
     (_m, val: string) => `/Creator (${sameLength(val, "Loanstar")})`,
   );
 
+  // Tagged Chromium PDFs can assign different DOM-node IDs to an otherwise
+  // identical accessibility tree. Preserve the tree, unique IDs, reference
+  // targets and byte lengths; canonicalise only these generated metadata keys.
+  const ids = [...new Set(Array.from(s.matchAll(/\/ID\s*\((node\d{8})\)/g), (match) => match[1]))].sort();
+  const canonical = new Map(ids.map((id, index) => [id, `node${String(index + 1).padStart(8, "0")}`]));
+  if (canonical.size) {
+    s = s.replace(/(\/ID\s*\()(node\d{8})(\))/g,
+      (_match, prefix: string, id: string, suffix: string) => `${prefix}${canonical.get(id) ?? id}${suffix}`);
+    s = s.replace(/\/(?:Names|Limits)\s*\[[\s\S]*?\]/g, (block) =>
+      block.replace(/\((node\d{8})\)/g, (_match, id: string) => `(${canonical.get(id) ?? id})`));
+  }
+
   return Buffer.from(s, "latin1");
 }
 

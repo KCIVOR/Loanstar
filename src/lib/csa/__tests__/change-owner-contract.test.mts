@@ -29,7 +29,7 @@ const EXPECTED_STATUSES = [
 ];
 
 test("stage list exports exactly the approved statuses", async () => {
-  const mod = await import("../change-owner-stages.ts");
+  const mod = await import("../change-owner-stages");
   assert.deepEqual([...mod.CHANGE_OWNER_ALLOWED_STATUSES], EXPECTED_STATUSES);
   assert.equal(mod.canChangeOwner("submitted"), true);
   assert.equal(mod.canChangeOwner("approved"), false);
