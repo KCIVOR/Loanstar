@@ -1,0 +1,50 @@
+# Five client fixes — independent verification handover (2026-12-26)
+
+Status: **READY FOR RELEASE REVIEW — not pushed or production-verified.**
+Branch `codex/client-five-fixes-release` (local only), base main `91cd440bc1788dd6ac77314a075621a09db59e08`.
+Nothing was pushed, merged, deployed or applied to production. All verification used the staging Supabase project (`ddsvqjaknuniekygpbdr`) and the staging app only.
+
+## What the independent verification covered
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Final computation sheet, SF and SME | PASS — fresh sheets reconcile (SF net 45,564.98; SME net 53,970.00) |
+| 2 | CSA "In negotiation" count equals its filter | PASS — 2 / 2 / 1 across approved, disclosed, signed |
+| 3 | CSA counteroffer (approved state) | PASS — wrong advance amounts rejected with no DB change; valid offer leaves one active unsigned version, clears votes, returns to Committee; signed/active files refused with 400 |
+| 4 | Advance payment through release | PASS — installments 1–2 paid once; balance 98,298.72 = 137,618.22 − 39,319.50; AR ledger, Collector record-payment, Move of Payment, Remedial view agree |
+| 5 | Account opening | PASS — LRA recalculation requires a reason; voucher shows code 5003015 and a separate Account Opening line |
+| 6 | Lint follow-up | PASS — after this handover's fix, no suppressions remain in the two application pages |
+| 7 | Templates | PASS — HTML and DOCX hashes match the manifests |
+| 8 | Optional checks | PASS — goldens, determinism, live template round trip, no skips |
+
+Final commands on the committed tree: `npm run test:client-five-fixes:live` 2,543 pass / 0 fail / 0 skipped; `tsc --noEmit --incremental false` clean; `npm run build` clean; eslint on changed files with `--max-warnings 0` clean; `git diff --check` clean.
+
+## Change made during verification
+
+The two `eslint-disable-next-line react-hooks/set-state-in-effect` lines that the earlier notes said did not exist (they did) were removed from `src/app/csa/applications/[id]/page.tsx` and `src/app/lra/applications/[id]/page.tsx`. Each effect now starts `load()` from a `setTimeout(..., 0)` and clears the timer on cleanup. Both pages were load-checked in the browser afterwards.
+
+## Known items (not blockers)
+
+- **1-centavo display difference.** Deduction lines can differ from `total_deductions` by 0.01 (for example 58,309.35 vs 58,309.36 on the Disclosure). This mirrors the SF workbook (`SEAMAN (offset)` F18 sums unrounded amounts and rounds once; F9 admin cost is unrounded). The code in `src/lib/computation/sf.ts` matches the workbook. Do not change it unless the client asks for lines that add up exactly.
+- **Golden hashes are self-pinned** by the author after changing `deterministic.ts`; they prove stability, not correctness.
+- **Cosmetic:** on the SME final sheet, right-aligned numbers touch neighbouring labels.
+- **Not confirmed:** the Disclosure PDF's right-hand amount column looked shifted in a text extract; the rendered layout was not inspected.
+- **Not tested:** a counteroffer from the disclosed (awaiting confirmation) state, and the borrower-online entry point.
+- `tmp/` is already tracked on main; not a candidate defect.
+
+## Staging data left behind (do NOT carry to production)
+
+- Applications `QA6-20261226-SF` and `QA6-20261226-SME` with computations, votes and 8 QA-sample documents (marked "NOT A SIGNED LOAN DOCUMENT").
+- QA6 SF went through release to an AR account (masterlist `7beacd2b-be5a-49c5-8bf5-e7c3c7e06061`), assigned to UAT Collector and turned over to UAT Remedial. PDC check numbers 1001–1007 were entered.
+- QA6 SME is untouched at status approved.
+- Extra final-sheet `rendered_documents` rows exist on the QA5 SF/SME files.
+
+## Still required before production (needs the owner's approval)
+
+1. Owner approval to touch production.
+2. Apply the two migrations: `20261221120000_advance_paid_installments.sql` and `20261225232510_atomic_csa_counteroffer.sql`.
+3. Publish the final-sheet v5 DOCX and the three HTML template versions (hashes in `release-manifest.json`).
+4. Push the branch to main and deploy.
+5. Production smoke checks: final sheet, CSA In-negotiation count, counteroffer, advance payment at release, account opening.
+
+Production Supabase (`acopcwlhkovssjnrqygk`) was never read or changed in this verification.

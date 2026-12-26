@@ -462,9 +462,9 @@ export default function LraApplicationPage() {
   );
 
   useEffect(() => {
-    // This starts the external workspace request; path hydration happens in its response.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void load();
+    // Start the workspace request after the effect returns; load() owns its loading/error state.
+    const timer = setTimeout(() => void load(), 0);
+    return () => clearTimeout(timer);
   }, [load]);
 
   useEffect(() => {
