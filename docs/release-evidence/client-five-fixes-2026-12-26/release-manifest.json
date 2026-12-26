@@ -1,7 +1,7 @@
 {
   "baseCommit": "91cd440bc1788dd6ac77314a075621a09db59e08",
   "branch": "codex/client-five-fixes-release",
-  "fileCountExcludingManifest": 177,
+  "fileCountExcludingManifest": 178,
   "note": "Final staged Git blobs relative to main; deleted files have null blobs. Manifest does not hash itself. No environments, credentials or staging build assets included.",
   "templateSha256": "a3d716c3b73d7b37f9b7e131f4c4ce34e334ae1a75e8ba6665133f20327690e7",
   "htmlTemplateManifest": "docs/release-assets/client-five-fixes-html/manifest.json",
@@ -15,6 +15,11 @@
       "path": "docs/client-five-fixes-release-checklist-2026-12-26.md",
       "status": "A",
       "gitBlob": "ae1de487ad4718b7cae2cd5e7261bee364a0ce69"
+    },
+    {
+      "path": "docs/client-five-fixes-verification-handover-2026-12-26.md",
+      "status": "A",
+      "gitBlob": "79c632c636b05edf9e9576661dd8b3e324f163d4"
     },
     {
       "path": "docs/handover-5-client-fixes-to-main-2026-12-26.md",
@@ -584,12 +589,12 @@
     {
       "path": "src/app/csa/applications/[id]/page.tsx",
       "status": "M",
-      "gitBlob": "06e1798ac50f294e3fe043267c405a24f499b990"
+      "gitBlob": "717422e2b56da5eba975a42c90f300080d8ca19a"
     },
     {
       "path": "src/app/lra/applications/[id]/page.tsx",
       "status": "M",
-      "gitBlob": "666e8bbd91d89f667b866412ecf9db44826fd6ce"
+      "gitBlob": "ad7b193c5e693d1aec9c01d3c82a5ba30a571030"
     },
     {
       "path": "src/components/csa/ComputationPanel.tsx",
