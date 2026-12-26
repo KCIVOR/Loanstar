@@ -1,5 +1,7 @@
 # Five client reports: verified release candidate
 
+**December 27 release update:** approved production promotion is complete. Main was pushed, Vercel automatically deployed it, the two migrations are verified and required Word templates are published with previous versions retained. The December 26 preparation status below is historical. [Production evidence and remaining acceptance boundaries](client-five-fixes-production-release-2026-12-27.md).
+
 Updated December 26, 2026 (Asia/Manila). Candidate: `codex/client-five-fixes-release`, isolated in `.worktrees/client-five-fixes-release`, based on main `91cd440`. All development database work targets **staging `ddsvqjaknuniekygpbdr`**. Main Git and production Supabase have not been changed. **Do not push yet.**
 
 The scope is reports **2, 3, 4, 5 and 6** in the original December 3–4 client checklist. Report 3 has count and counteroffer corrections; reports 4 and 5 concern the same advance-payment feature. Report 1, No PDC, is excluded. The existing ATM surrender path used in QA is not a new No PDC implementation.

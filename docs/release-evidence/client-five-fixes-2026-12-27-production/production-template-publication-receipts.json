@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "final_computation_sheet",
+    "id": "85287dba-d5c2-4502-8fd5-374bb42e599b",
+    "versionId": "ea55a3bf-c0c4-4a36-9af9-8a27ec1a9ce0",
+    "versionNo": 2,
+    "format": "docx",
+    "status": "published",
+    "previousVersionId": "b1907ebb-0dd6-4e1a-a57e-7ba4e9bb6ad7",
+    "previousVersionRetained": true,
+    "publishedAt": "2026-12-26T16:37:04.95+00:00"
+  },
+  {
+    "slug": "disclosure_statement",
+    "id": "89e66c5b-8933-45c7-9bde-527f0e88448b",
+    "versionId": "a899f6bb-25f5-4f7c-9d56-7ff0c9453c1b",
+    "versionNo": 13,
+    "format": "docx",
+    "status": "published",
+    "previousVersionId": "c0efbbde-4f87-41ad-b7a6-3cc9bf2b6953",
+    "previousVersionRetained": true,
+    "publishedAt": "2026-12-26T16:37:15.385+00:00"
+  }
+]

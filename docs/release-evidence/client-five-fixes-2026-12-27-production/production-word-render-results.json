@@ -1,0 +1,62 @@
+[
+  {
+    "label": "SF",
+    "slug": "cash_voucher",
+    "segmentLabel": "Seafarer Loan",
+    "advance": "38,000.00",
+    "opening": "4,500.00",
+    "total": "54,435.02",
+    "net": "45,564.98",
+    "bytes": 39021
+  },
+  {
+    "label": "SF",
+    "slug": "check_voucher",
+    "segmentLabel": "Seafarer Loan",
+    "advance": "38,000.00",
+    "opening": "4,500.00",
+    "total": "54,435.02",
+    "net": "45,564.98",
+    "bytes": 39343
+  },
+  {
+    "label": "SF",
+    "slug": "disclosure_statement",
+    "segmentLabel": "Seafarer Loan",
+    "advance": "38,000.00",
+    "opening": "4,500.00",
+    "total": "54,435.02",
+    "net": "45,564.98",
+    "bytes": 83397
+  },
+  {
+    "label": "SME",
+    "slug": "cash_voucher",
+    "segmentLabel": "Business Loan",
+    "advance": "39,780.00",
+    "opening": "4,250.00",
+    "total": "54,030.00",
+    "net": "53,970.00",
+    "bytes": 38621
+  },
+  {
+    "label": "SME",
+    "slug": "check_voucher",
+    "segmentLabel": "Business Loan",
+    "advance": "39,780.00",
+    "opening": "4,250.00",
+    "total": "54,030.00",
+    "net": "53,970.00",
+    "bytes": 38931
+  },
+  {
+    "label": "SME",
+    "slug": "disclosure_statement",
+    "segmentLabel": "Business Loan",
+    "advance": "39,780.00",
+    "opening": "4,250.00",
+    "total": "54,030.00",
+    "net": "53,970.00",
+    "bytes": 83401
+  }
+]

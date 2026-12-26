@@ -1,5 +1,7 @@
 # Handover: five client reports to main — corrected release candidate
 
+**December 27 release update:** promotion is complete; the earlier pending/no-push instructions below are historical. [Production release and verification](client-five-fixes-production-release-2026-12-27.md) records the main push, successful automatic deployment, exact migration receipts and production Word template preservation/publication.
+
 Updated December 26, 2026 (Asia/Manila). This replaces the earlier audit-only instructions. See [the client release checklist](client-five-fixes-release-checklist-2026-12-26.md) for per-report implementation, evidence and outstanding acceptance checks.
 
 Final follow-up is complete: **2,543 tests pass with zero skips, full default type check/build pass, strict changed-file lint has zero warnings.** Both formerly optional checks executed. The remaining template issues are fixed on staging. See [final follow-up](release-evidence/client-five-fixes-2026-12-26/followup/results.md) and [Claude verification prompt](claude-verify-five-client-fixes-prompt-2026-12-26.md).

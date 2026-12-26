@@ -1,5 +1,7 @@
 # Approved production promotion
 
+**Release completed December 27, 2026 (Asia/Manila).** KCIVOR authentication succeeded; reviewed commit `863e5cfb0d1d25d7f3e569d7e1868c68b3183ddf` was pushed to main and automatically deployed to Vercel Production, deployment `8865374557`. Final computation Word v2 and Disclosure Word v13 are published, with both previous versions retained. The earlier access-blocker section below is historical. See [production verification evidence](release-evidence/client-five-fixes-2026-12-27-production/results.md).
+
 The owner authorized production migrations, template updates, main push and deployed verification on December 27, 2026 (Asia/Manila). Application candidate remains the verified `bc97ca4`; no application source was changed during promotion. Main preflight was `91cd440bc1788dd6ac77314a075621a09db59e08`.
 
 Production Supabase `acopcwlhkovssjnrqygk` is healthy. Applied only the exact reviewed repository SQL:
@@ -25,7 +27,7 @@ GitHub's Vercel integration is the deployment route. The Vercel CLI's unauthenti
 
 Pre-existing Supabase advisor findings are outside this release: three historical backup tables without RLS, existing mutable-path/definer functions, and disabled leaked-password protection. No new grants, RLS policies or unrelated security settings were changed by these two migrations. See the [Supabase database linter reference](https://supabase.com/docs/guides/database/database-linter) for the existing advisory categories.
 
-## Promotion blocked by GitHub access
+## Earlier GitHub access blocker (resolved)
 
 The push of local commit `260cc29` was rejected with HTTP 403: `Permission to KCIVOR/Loanstar.git denied to Rovick-SimplySource`. Credential Manager lists only `Rovick-SimplySource`. This is an access blocker, not a build or application failure. Remote main remains `91cd440bc1788dd6ac77314a075621a09db59e08`; no new deployment occurred.
 

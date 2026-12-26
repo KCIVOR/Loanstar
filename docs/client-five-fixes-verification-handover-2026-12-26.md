@@ -1,5 +1,7 @@
 # Five client fixes — independent verification handover (2026-12-26)
 
+**December 27 release update:** approved changes are now on main and deployed to Vercel Production. Both required migrations are applied; final computation Word v2 and Disclosure Word v13 are published. Production checks were read-only apart from the authorized new template versions. The following December 26 notes are historical. [Production release record](client-five-fixes-production-release-2026-12-27.md).
+
 Status: **READY FOR RELEASE REVIEW — not pushed or production-verified.**
 Branch `codex/client-five-fixes-release` (local only), base main `91cd440bc1788dd6ac77314a075621a09db59e08`.
 Nothing was pushed, merged, deployed or applied to production. All verification used the staging Supabase project (`ddsvqjaknuniekygpbdr`) and the staging app only.
