@@ -2,6 +2,8 @@
 
 Updated December 26, 2026 (Asia/Manila). This replaces the earlier audit-only instructions. See [the client release checklist](client-five-fixes-release-checklist-2026-12-26.md) for per-report implementation, evidence and outstanding acceptance checks.
 
+Final follow-up is complete: **2,543 tests pass with zero skips, full default type check/build pass, strict changed-file lint has zero warnings.** Both formerly optional checks executed. The remaining template issues are fixed on staging. See [final follow-up](release-evidence/client-five-fixes-2026-12-26/followup/results.md) and [Claude verification prompt](claude-verify-five-client-fixes-prompt-2026-12-26.md).
+
 ## Current boundary
 
 - Candidate: `codex/client-five-fixes-release`, isolated at `.worktrees/client-five-fixes-release`, based on main `91cd440`.
@@ -41,6 +43,8 @@ Production currently publishes HTML v1 for `final_computation_sheet`. Upload the
 
 Production `doc_render_engine` was read and is `chromium`; its Gotenberg URL is configured. Endpoint health, credentials in the deployed runtime and an actual production render remain smoke checks. Staging remains `pdfmake`; no shared render setting was changed. Word templates use Gotenberg's LibreOffice route regardless of the HTML engine setting. The actual missing `logo.png` cause observed in this candidate was corrected by resolving the bundled logo in the renderer. Both QA release packets now generate on unchanged staging pdfmake. Production Chromium rendering and deployment still require smoke verification.
 
+Three additional HTML template publications are now part of the approved release scope: [Cash Voucher, Check Voucher and Disclosure Statement assets](release-assets/client-five-fixes-html/manifest.json). New staging versions are respectively v2, v2 and v6; prior versions are retained. Publish new production-local drafts using that environment's own identities/numbers. Verify the target's current legal-body diff before applying; preserve intervening changes. Publish with the matching code because Disclosure's total also changed. No new schema migration was added by this follow-up.
+
 ## Validation and limits
 
 [Final verification results](release-evidence/client-five-fixes-2026-12-26/verification-results.md) and [browser completion evidence](release-evidence/client-five-fixes-2026-12-26/completion/browser-results.md) record the current results.
@@ -51,7 +55,7 @@ Fresh staging browser work completed CSA counteroffer → new Committee votes/ap
 
 The browser-discovered logo and SME saved-date issues and live Chromium reproducibility issue are fixed with regressions. Signed QA packets produced before the saved-date fix remain immutable evidence; corrected final-context PDFs and fresh unsigned source states verify the revised output without altering signed history. No claim is made that old signed PDFs were silently repaired.
 
-The final code must be rechecked if changed. Native Excel recalculation, broader historic calculator differences and client sign-off remain outside the completed checks. Production migrations, template publication, push and deployment remain pending. Dedicated staging fixtures and sample prerequisite files are retained; no real customer balances were edited.
+The final code must be rechecked if changed. Both formerly optional checks and all 3 warning repairs are complete; the entire live-enabled suite passes twice with zero skips. Native Excel recalculation, broader historic calculator differences and client sign-off remain outside the completed checks. Production migrations, template publication, push and deployment remain pending. Dedicated staging fixtures and sample prerequisite files are retained; no real customer balances were edited.
 
 ## Excluded changes
 
@@ -62,11 +66,11 @@ Do not copy quick-login UI, seed-account helpers, ESTRADA rate changes, nine his
 1. Review the final candidate and manifest; confirm the recorded tests/build are from its final code. Recheck origin/main and the production prerequisites for drift.
 2. Confirm the production deployment environment targets `acopcwlhkovssjnrqygk`, not the candidate's local staging environment. Do not copy local secrets or compiled staging assets.
 3. Apply only the two reviewed migrations to production and verify column type/default/check, function definition and grants, and migration receipts. Do not backfill historical installments or recalculate existing loans as part of this release.
-4. Upload the packaged Word template as a draft and verify its bytes/preview. Retain the old published template.
-5. Merge/push the reviewed candidate to main when authorized, and deploy through the existing production pipeline. Publish the new Word version with its matching deployed code.
+4. Upload the packaged Word template and three corrected HTML assets as drafts; verify bytes/body diff and preview. Retain the old published versions.
+5. Merge/push the reviewed candidate to main when authorized, and deploy through the existing production pipeline. Publish the new Word and HTML versions with their matching deployed code.
 6. Smoke-test production with the allowed test record: CSA count/filter, unsigned counteroffer to Committee with cleared votes, reapproval/disclosure, signed-file rejection, account-opening and advance save/reload, advance funding consistency, generated SF/SME sheets, and a controlled release/ledger check if authorized. Read-only checks alone cannot prove paid-installment creation.
 7. Mark production tasks complete only after the application deployment, template publication and smoke evidence are verified. A Git push, a migration receipt or an earlier staging pass alone is insufficient.
 
 ## Rollback
 
-Revert the application release and republish production's prior template. Leave the additive column and unused counteroffer function installed unless there is a separately reviewed reason to remove them. Never drop `advance_paid_amount` as an automatic rollback: nonzero paid-installment credits are financial data and must remain available to compatible readers or an explicit reconciliation plan. Reverting code does not undo applications already returned to Committee or advances already applied.
+Revert the application release and republish production's prior Word and three HTML template versions. Leave the additive column and unused counteroffer function installed unless there is a separately reviewed reason to remove them. Never drop `advance_paid_amount` as an automatic rollback: nonzero paid-installment credits are financial data and must remain available to compatible readers or an explicit reconciliation plan. Reverting code does not undo applications already returned to Committee or advances already applied.

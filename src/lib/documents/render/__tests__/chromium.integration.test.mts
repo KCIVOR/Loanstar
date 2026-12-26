@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { renderTemplateToPdf, hashPdf } from "../index";
+import { TABLE_TPL, HEADING_TPL, CTX } from "./chromium-fixtures";
 
 /**
  * Chromium (Gotenberg) renderer — determinism + validity.
@@ -22,26 +23,6 @@ import { renderTemplateToPdf, hashPdf } from "../index";
 const LIVE = Boolean(process.env.GOTENBERG_URL);
 const opts = { engine: "chromium" as const };
 
-const TABLE_TPL = `<h2>{{companyName}}</h2>
-<table><tbody>
-<tr><th>Item</th><th>Amount</th></tr>
-<tr data-repeat="pdcSchedule"><td>{{checkNumber}}</td><td>{{amount}}</td></tr>
-</tbody></table>`;
-
-const HEADING_TPL = `<h1>{{companyName}}</h1><h2>Loan Agreement</h2>
-<p>Borrower: {{borrowerName}}. Amount <b>{{amount}}</b>.<span data-if="isFinal"> FINAL.</span></p>`;
-
-const CTX = {
-  companyName: "Loan Star Lending Group Corp.",
-  borrowerName: "Jonathan Del Poso",
-  amount: "90,000.00",
-  isFinal: true,
-  checkNumber: "102901",
-  pdcSchedule: [
-    { checkNumber: "102901", amount: "17,428.20" },
-    { checkNumber: "102902", amount: "17,428.20" },
-  ],
-};
 
 test("chromium: produces a valid PDF", { skip: !LIVE }, async () => {
   const pdf = await renderTemplateToPdf(TABLE_TPL, CTX, opts);
@@ -64,7 +45,8 @@ test(
     const first = hashPdf(firstPdf);
     for (let i = 0; i < 4; i += 1) {
       await renderTemplateToPdf(HEADING_TPL, { ...CTX, amount: `${i}` }, opts);
-      const again = hashPdf(await renderTemplateToPdf(TABLE_TPL, CTX, opts));
+      const againPdf = await renderTemplateToPdf(TABLE_TPL, CTX, opts);
+      const again = hashPdf(againPdf);
       assert.equal(again, first, `render #${i} diverged`);
     }
   },
@@ -83,23 +65,17 @@ test("chromium: output differs from the pdfmake engine (proves the switch)", { s
   assert.notEqual(hashPdf(chromium), hashPdf(pdfmake));
 });
 
-/**
- * Golden hashes — pin per representative template once the dev Gotenberg is up:
- *
- *   1. run this file with GOTENBERG_URL set,
- *   2. copy the logged hashes into GOLDEN below,
- *   3. flip GOLDEN_ACTIVE to true.
- *
- * A Gotenberg image-tag bump or a `doc.woff2` change will then fail here until
- * the goldens are regenerated deliberately (with a note saying why).
+/** Initial baseline captured December 26, 2026, after byte-stability fixes.
+ * Both PDFs were visually reviewed and their text checked. Changes to renderer,
+ * fonts or fixture content require deliberate baseline review; never auto-update.
+ * See docs/release-evidence/client-five-fixes-2026-12-26/followup/.
  */
-const GOLDEN_ACTIVE = false;
 const GOLDEN: Record<string, string> = {
-  table: "TODO",
-  heading: "TODO",
+  table: "defd064bd442974b242c83f5a3f4e9762e27b31c79cc222ce041f3905d8e5724",
+  heading: "6f0ea66179043b31edfecaddf88cfdfc3cac3f028576a7445a12019e54613404",
 };
 
-test("chromium: matches pinned golden hashes", { skip: !LIVE || !GOLDEN_ACTIVE }, async () => {
+test("chromium: matches pinned golden hashes", { skip: !LIVE }, async () => {
   const table = hashPdf(await renderTemplateToPdf(TABLE_TPL, CTX, opts));
   const heading = hashPdf(await renderTemplateToPdf(HEADING_TPL, CTX, opts));
   console.log("[chromium golden] table  =", table);

@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "check_voucher",
+    "templateId": "a3202e50-b1e5-46e6-85f3-8875652b488c",
+    "oldVersion": 1,
+    "version": 2,
+    "versionId": "d0f65ff9-d2be-4e8b-be80-cac40e6cfbc7",
+    "status": "published"
+  },
+  {
+    "slug": "cash_voucher",
+    "templateId": "79918ac3-0e9a-4f60-9863-43f82cdd28e9",
+    "oldVersion": 1,
+    "version": 2,
+    "versionId": "4aee9ee4-1fa2-43fc-a3d8-ba72788461fc",
+    "status": "published"
+  },
+  {
+    "slug": "disclosure_statement",
+    "templateId": "75f439e1-ccf1-480c-96ef-729ea73f1c91",
+    "oldVersion": 5,
+    "version": 6,
+    "versionId": "1f0a5a83-ba8a-43f5-8a54-1bec9e25c2b6",
+    "status": "published"
+  }
+]

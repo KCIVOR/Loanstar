@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "check_voucher",
+    "version": 2,
+    "publishedBodyMatchesAsset": true,
+    "sha256": "5552f24d7410cd128299ff5065f67055b97dd37e0dfdf725c53dfcba3e4431da"
+  },
+  {
+    "slug": "cash_voucher",
+    "version": 2,
+    "publishedBodyMatchesAsset": true,
+    "sha256": "8af9b7d007585ff255ee966d2f246b6f020586c9cd73bd823a73092f6039907c"
+  },
+  {
+    "slug": "disclosure_statement",
+    "version": 6,
+    "publishedBodyMatchesAsset": true,
+    "sha256": "04b7f2104bfa350eda750ea56d9076b3667e0a162f97aa8385429a3140bed549"
+  }
+]

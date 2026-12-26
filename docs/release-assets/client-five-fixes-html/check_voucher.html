@@ -1,0 +1,27 @@
+
+<div style="text-align:center"><h2>{{companyName}}</h2></div>
+<p style="text-align:center">4th Floor, Carson Building, Orense St. Corner Del Carmen St., Guadalupe Nuevo, 1212 Makati City, Philippines</p>
+<table><tbody><tr>
+<td><b>PHP {{checkAmount}}</b></td>
+<td style="text-align:right"><b>CHECK VOUCHER</b></td>
+</tr></tbody></table>
+<p><b>Date:</b> {{dateReleased}}</p>
+<table><tbody>
+<tr><td><b>BORROWER:</b> {{borrowerName}}</td><td><b>ADDRESS:</b> {{address}}</td></tr>
+</tbody></table>
+<p><b>DETAILS OF PAYMENT:</b> {{segmentLoanLabel}} &ndash; {{loanAccountNo}}</p>
+<table><tbody>
+<tr><th>Bank Name</th><th>Account No.</th><th>Check No.</th><th>Check Amount</th><th>Date</th></tr>
+<tr><td>{{bankName}}</td><td>{{bankAccountNo}}</td><td>{{checkNumber}}</td><td>{{checkAmount}}</td><td>{{dateReleased}}</td></tr>
+</tbody></table>
+<p><b>Amount in Words:</b> {{amountInWords}}</p>
+<table><tbody>
+<tr><th>Account Description</th><th>Account Code</th><th>Debit</th><th>Credit</th></tr>
+<tr data-repeat="accountingEntries"><td>{{description}}</td><td>{{accountCode}}</td><td>{{debit}}</td><td>{{credit}}</td></tr>
+</tbody></table>
+<p>Received from {{companyName}} the amount of <b>{{amountInWords}}</b> in full payment of the above account.</p>
+<table><tbody><tr>
+<td><b>Prepared by:</b> {{preparedBy}}</td><td><b>Checked by:</b> {{checkedBy}}</td><td><b>Approved by:</b> {{approvedBy}}</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+<p>Received by: ____________________________<br/>{{borrowerName}} &mdash; Borrower</p>

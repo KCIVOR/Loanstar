@@ -112,7 +112,7 @@ test("round-trip: every live published template body", { skip: !LIVE }, async ()
   );
   const { data, error } = await sb
     .from("document_templates")
-    .select("slug, document_template_versions!inner(body, status)")
+    .select("slug, document_template_versions!inner(body, status, format, docx_storage_path)")
     .eq("document_template_versions.status", "published")
     .order("slug");
   if (error) throw error;
@@ -121,8 +121,23 @@ test("round-trip: every live published template body", { skip: !LIVE }, async ()
   const failures: string[] = [];
   for (const row of data ?? []) {
     const slug = (row as { slug: string }).slug;
-    const body = (row as { document_template_versions: { body: string }[] })
-      .document_template_versions[0].body;
+    const version = row.document_template_versions[0];
+    if (version.format === "docx") {
+      // A Word template has no editor HTML. Verify its actual asset instead
+      // of feeding null through the HTML editor or silently ignoring it.
+      assert.equal(version.body, null, `${slug}: DOCX must not have HTML`);
+      assert.ok(version.docx_storage_path, `${slug}: DOCX asset required`);
+      const { data: asset, error: downloadError } = await sb.storage
+        .from("document-template-assets").download(version.docx_storage_path!);
+      assert.ifError(downloadError);
+      assert.ok(asset, `${slug}: DOCX asset accessible`);
+      const bytes = Buffer.from(await asset.arrayBuffer());
+      assert.equal(bytes.subarray(0, 2).toString(), "PK", `${slug}: DOCX ZIP signature`);
+      continue;
+    }
+    assert.equal(version.format, "html", `${slug}: supported format`);
+    assert.equal(typeof version.body, "string", `${slug}: HTML body required`);
+    const body = version.body as string;
     const before = norm(mergeTemplate(body, ctx));
     const after = norm(mergeTemplate(roundTrip(body), ctx));
     if (before !== after) failures.push(slug);

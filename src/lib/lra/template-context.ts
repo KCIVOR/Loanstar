@@ -424,16 +424,18 @@ export function buildReleaseTemplateContext(
     docStamp: money(computation.docStamp),
     adminCost: money(computation.adminCost),
     notaryFee: money(computation.notaryFee),
-    // Disclosure Statement item 4 total. Sums only the fees this system
-    // actually computes (Taxes/Other Loan/Payment for Previous Loan/Advance
-    // Payment/Bank Account Opening have no source anywhere yet and stay
-    // blank on the form, per this file's established convention).
+    // Disclosure item 4 must reconcile the fee lines and the saved repayment /
+    // account-opening deductions now printed on that form. Taxes stay blank.
     nonFinanceCharges: money(
       (computation.processingFee ?? 0) +
         (computation.securityFee ?? 0) +
         (computation.docStamp ?? 0) +
         (computation.adminCost ?? 0) +
-        (computation.notaryFee ?? 0),
+        (computation.notaryFee ?? 0) +
+        blri.particulars.reduce((sum, row) =>
+          row.label === "Advance Payment" || row.label === "Account Opening" ||
+          row.label.startsWith("Other Loan") || row.label.startsWith("Offset") ||
+          row.label === "Previous Loan Balance" ? sum + row.amount : sum, 0),
     ),
 
     bankName: borrower.financial?.bankName ?? "",

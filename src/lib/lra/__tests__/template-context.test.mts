@@ -504,3 +504,18 @@ test("Loan Information rates follow the calculator: fee / principal loan, three 
   );
   assert.equal(zero.adminCostRate, "0.000%");
 });
+
+test("Disclosure non-finance total includes the printed repayment and account-opening deductions", () => {
+  const blri = {...BLRI, particulars: [
+    {label:"Advance Payment",amount:39780,accountCode:"5003015"},
+    {label:"Account Opening",amount:4250,accountCode:""},
+    {label:"Other Loan (QA)",amount:100,accountCode:""},
+    {label:"Previous Loan Balance",amount:200,accountCode:""},
+  ]};
+  const ctx = buildReleaseTemplateContext(blri, {...COMPUTATION,processingFee:7092.8,adminCost:2000,docStamp:810,notaryFee:97.2}, BORROWER, "without_pdc", {segment:"sme"});
+  assert.equal(ctx.advancePaymentDeduction,"39,780.00");
+  assert.equal(ctx.accountOpeningDeduction,"4,250.00");
+  assert.equal(ctx.otherLoanDeduction,"100.00");
+  assert.equal(ctx.previousLoanDeduction,"200.00");
+  assert.equal(ctx.nonFinanceCharges,"54,330.00");
+});

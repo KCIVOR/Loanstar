@@ -4,6 +4,8 @@ Updated December 26, 2026 (Asia/Manila). Candidate: `codex/client-five-fixes-rel
 
 The scope is reports **2, 3, 4, 5 and 6** in the original December 3–4 client checklist. Report 3 has count and counteroffer corrections; reports 4 and 5 concern the same advance-payment feature. Report 1, No PDC, is excluded. The existing ATM surrender path used in QA is not a new No PDC implementation.
 
+Current final gates: **2,543/2,543 tests pass with every optional check enabled (zero skips), full default types/build pass, strict changed-file lint has zero warnings.** [Final follow-up evidence](release-evidence/client-five-fixes-2026-12-26/followup/results.md) supersedes earlier warning/skip/template-issue notes. [Claude verification prompt](claude-verify-five-client-fixes-prompt-2026-12-26.md) is prepared for independent egolite review.
+
 ## Client checklist
 
 | Report | Corrected behavior | Current verification |
@@ -26,7 +28,7 @@ The first-N-months rule was previously chosen by the user, not supplied by the c
 - Real release generation exposed relative `logo.png` references in published HTML templates. The PDF renderer resolves those references to the bundled logo; the regression failed before the fix. Staging's renderer setting remains `pdfmake`.
 - Repeated live Chromium renders exposed varying accessibility node IDs. Normalization preserves unique accessibility links, byte lengths and page content while stabilizing the generated IDs. Live reproducibility tests now pass.
 - Fresh SME sheet review exposed dates independently recomputed using Seafarer rules. BLRI/document context now uses the stored first-payment date, retaining the existing fallback only for legacy rows without one. New regression failed before the fix; final SME dates are 08/10/2026–01/10/2027, matching Accounting.
-- LRA hydrates saved path/ATM fields with the network response instead of a separate state-copy effect. The initial CSA/LRA network-loading effects have narrowly documented lint exceptions; no lint rule is disabled globally. Three existing calculator dependency warnings remain recorded.
+- LRA hydrates saved path/ATM fields with the network response instead of a separate state-copy effect. The initial CSA/LRA network-loading effects have narrowly documented lint exceptions; no lint rule is disabled globally. All three calculator dependency warnings are now fixed without new suppressions; actual Committee refresh/save/reload behavior was verified.
 
 ## Evidence and checks
 
@@ -36,7 +38,7 @@ Both release paths completed in the actual UI: SF With PDC (6 encoded checks and
 
 Dedicated `QA5-20261226-*` records and a separate QA borrower were created on staging. Prerequisite employment-contract and signed-scan uploads were seeded with clearly marked **QA samples, no legal effect**; they are setup data, not evidence of genuine signed documents or an upload-feature test. The generated packets, signing markers, audit entries, assignments, in-app notifications and test account are retained. No pre-existing customer's computation, payment or loan balance was edited. External email delivery was already disabled and was not enabled.
 
-The SF QA account was manually assigned to Remedial **after** verifying its original current bucket and Collector views. This tests role visibility and ledger consistency, not automatic aging eligibility. No payment or move-of-payment was posted. Existing legal-template wording/blank disclosure sublines are recorded in the browser completion record for separate template review; packet generation is not certification of all legal content. Existing legal-template wording/blank disclosure sublines are recorded in the browser completion record for separate template review; packet generation is not certification of all legal content. Existing legal-template wording/blank disclosure sublines are recorded in the browser completion record for separate template review; packet generation is not certification of all legal content. Native Excel recalculation, broader historical calculator differences, the client's original 18,067.40/18,067.41 inputs and client layout acceptance are not claimed as complete.
+The SF QA account was manually assigned to Remedial **after** verifying its original current bucket and Collector views. This tests role visibility and ledger consistency, not automatic aging eligibility. No payment or move-of-payment was posted. The observed template issues are now fixed: Cash/Check Voucher labels follow the segment, and Disclosure deduction lines/total use the saved values. Corrected staging versions and actual PDFs are in the final follow-up record; this is not certification of unrelated legal content. Native Excel recalculation, broader historical calculator differences, the client's original 18,067.40/18,067.41 inputs and client layout acceptance are not claimed as complete.
 
 ## Production steps — pending approval
 
@@ -44,7 +46,7 @@ The earlier production preflight was read-only: project `acopcwlhkovssjnrqygk`, 
 
 - [ ] Review/approve this candidate; keep main unchanged until authorization.
 - [ ] Apply only the **two exact migrations** in the [handover](handover-5-client-fixes-to-main-2026-12-26.md), checking grants and receipt mapping. No historical backfill/recalculation.
-- [ ] Upload [the packaged Word template](release-assets/final-computation-sheet-v5.docx) as a new production-local draft. Preview and publish with matching code; retain the prior version.
+- [ ] Upload [the packaged Word template](release-assets/final-computation-sheet-v5.docx) and the three [corrected HTML templates](release-assets/client-five-fixes-html/manifest.json) as new production-local drafts. Verify current body diffs, preview and publish with matching code; retain prior versions.
 - [ ] Merge/push when authorized; build/deploy source with production environment, not local staging `.next` assets or environment files.
 - [ ] Verify the deployed production app, renderer and controlled workflow after deployment. A Git push alone does not establish deployment.
 - [ ] Obtain final client acceptance of layout and calculation-policy boundaries.

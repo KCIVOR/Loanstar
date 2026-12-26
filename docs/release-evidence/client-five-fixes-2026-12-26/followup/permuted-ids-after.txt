@@ -1,0 +1,16 @@
+✔ canonicalises generated accessibility IDs and their name-tree references without losing unique IDs (24.9699ms)
+✔ zeros the trailer /ID, keeping both hex strings' length (0.3863ms)
+✔ pins every D:YYYYMMDDHHMMSS date to a constant (0.2139ms)
+✔ normalises a long Chromium /Producer in place (truncates to fit) (0.3281ms)
+✔ normalises a short /Creator in place (pads with spaces to fit) (0.3387ms)
+✔ pdfmake-shaped output (no Producer/Creator strings) is only ID+date normalised (0.2896ms)
+✔ is idempotent (0.3454ms)
+✔ accessibility node allocation order may swap while owner objects and content remain identical (0.8128ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 519.0445

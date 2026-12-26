@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --import tsx --test \"src/lib/**/__tests__/*.mts\"",
+    "test:client-five-fixes:live": "node --import tsx scripts/verify-client-five-fixes-live.mts",
     "test:e2e": "playwright test",
     "test:ci": "npm run test && npm run test:e2e",
     "ds:unpack": "node scripts/unpack-design-system.mjs",

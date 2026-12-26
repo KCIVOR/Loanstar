@@ -1,0 +1,81 @@
+✔ canonicalises generated accessibility IDs and their name-tree references without losing unique IDs (2.7291ms)
+✔ zeros the trailer /ID, keeping both hex strings' length (0.3526ms)
+✔ pins every D:YYYYMMDDHHMMSS date to a constant (0.2171ms)
+✔ normalises a long Chromium /Producer in place (truncates to fit) (0.2659ms)
+✔ normalises a short /Creator in place (pads with spaces to fit) (0.1928ms)
+✔ pdfmake-shaped output (no Producer/Creator strings) is only ID+date normalised (0.1784ms)
+✔ is idempotent (0.2155ms)
+✖ accessibility node allocation order may swap while owner objects and content remain identical (4.8371ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 528.6317
+
+✖ failing tests:
+
+test at src\lib\documents\render\__tests__\deterministic.test.mts:4:2818
+✖ accessibility node allocation order may swap while owner objects and content remain identical (4.8371ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+
+    Buffer(233) [Uint8Array] [
+      49,
+      49,
+      32,
+      48,
+  ...
+      48,
+  +   49,
+  -   50,
+      41,
+      32,
+      62,
+      62,
+      10,
+  ...
+      48,
+  +   50,
+  -   49,
+      41,
+      32,
+      62,
+      62,
+      10,
+  ...
+      49,
+  +   49,
+  -   50,
+      32,
+      48,
+      32,
+      82,
+      32,
+  ...
+      49,
+  +   50,
+  -   49,
+      32,
+      48,
+      32,
+      82,
+      93,
+
+      at TestContext.<anonymous> (C:\Users\Rovick\Desktop\Loanstar System\loanstar\.worktrees\client-five-fixes-release\src\lib\documents\render\__tests__\deterministic.test.mts:100:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: <Buffer 31 31 20 30 20 6f 62 6a 0a 3c 3c 20 2f 54 79 70 65 20 2f 53 74 72 75 63 74 45 6c 65 6d 20 2f 49 44 20 28 6e 6f 64 65 30 30 30 30 30 30 30 31 29 20 3e ... 183 more bytes>,
+    expected: <Buffer 31 31 20 30 20 6f 62 6a 0a 3c 3c 20 2f 54 79 70 65 20 2f 53 74 72 75 63 74 45 6c 65 6d 20 2f 49 44 20 28 6e 6f 64 65 30 30 30 30 30 30 30 32 29 20 3e ... 183 more bytes>,
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

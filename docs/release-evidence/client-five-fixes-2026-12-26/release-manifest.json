@@ -1,19 +1,45 @@
 {
   "baseCommit": "91cd440bc1788dd6ac77314a075621a09db59e08",
   "branch": "codex/client-five-fixes-release",
-  "fileCountExcludingManifest": 135,
-  "note": "Git blob IDs identify final staged content relative to main. Deleted files have null blobs. The manifest does not hash itself. No environment, private fixture credentials or staging build assets are included.",
+  "fileCountExcludingManifest": 177,
+  "note": "Final staged Git blobs relative to main; deleted files have null blobs. Manifest does not hash itself. No environments, credentials or staging build assets included.",
   "templateSha256": "a3d716c3b73d7b37f9b7e131f4c4ce34e334ae1a75e8ba6665133f20327690e7",
+  "htmlTemplateManifest": "docs/release-assets/client-five-fixes-html/manifest.json",
   "files": [
+    {
+      "path": "docs/claude-verify-five-client-fixes-prompt-2026-12-26.md",
+      "status": "A",
+      "gitBlob": "0cdc1d0755c477fd3828626208bd3e0a6da6c2d0"
+    },
     {
       "path": "docs/client-five-fixes-release-checklist-2026-12-26.md",
       "status": "A",
-      "gitBlob": "cf8f4cfc1a075faab778fc36493e7de1124aba4a"
+      "gitBlob": "ae1de487ad4718b7cae2cd5e7261bee364a0ce69"
     },
     {
       "path": "docs/handover-5-client-fixes-to-main-2026-12-26.md",
       "status": "A",
-      "gitBlob": "fc59118c26f49d025a964136f5ae2d56f1b0b357"
+      "gitBlob": "12367fa4f91c176865cbee54460e4e6c987ecd55"
+    },
+    {
+      "path": "docs/release-assets/client-five-fixes-html/cash_voucher.html",
+      "status": "A",
+      "gitBlob": "4988b2478c8d67bb15dddf72c113264240fb79ce"
+    },
+    {
+      "path": "docs/release-assets/client-five-fixes-html/check_voucher.html",
+      "status": "A",
+      "gitBlob": "31f58a8df33fac554812a24127a0cb71becd01ef"
+    },
+    {
+      "path": "docs/release-assets/client-five-fixes-html/disclosure_statement.html",
+      "status": "A",
+      "gitBlob": "4920828ec2938c6f1fbc8faa3ef295e6e2d0bdb7"
+    },
+    {
+      "path": "docs/release-assets/client-five-fixes-html/manifest.json",
+      "status": "A",
+      "gitBlob": "b1d57a0f61097508f403f6e6513c76332cfcec26"
     },
     {
       "path": "docs/release-assets/final-computation-sheet-v5.docx",
@@ -346,6 +372,171 @@
       "gitBlob": "6993baf1140d7415175e84821e5dd200fc0c4a93"
     },
     {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/captured-golden.json",
+      "status": "A",
+      "gitBlob": "15569e62826bc76493667b01ec2acddf2fd7adb6"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/check-summary.json",
+      "status": "A",
+      "gitBlob": "c9d17df14c2d6fe808638479502153de358e2593"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/disclosure-after.txt",
+      "status": "A",
+      "gitBlob": "d5ea0466a1f07baae2ce500bf42a5075d7805cb3"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/disclosure-before.txt",
+      "status": "A",
+      "gitBlob": "ed2313cd0362732f8ebf8da781d4981b36922bf7"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-all-live-tests-confirmed.txt",
+      "status": "A",
+      "gitBlob": "842d4122b4d705b1a80bd5f0f87a54922ae07210"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-all-live-tests.txt",
+      "status": "A",
+      "gitBlob": "6cc98942f98f98b319fe86807cf19ebe74cde2db"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-build.txt",
+      "status": "A",
+      "gitBlob": "17a868e3db5d9b60b5cdc173ade9c6285fb18a87"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-calculator-reload.png",
+      "status": "A",
+      "gitBlob": "8f94f03235dbbae8bdfa20d34eed7ff8794ed823"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-calculator.json",
+      "status": "A",
+      "gitBlob": "bccc5c81eba92c47f5307ec3aa18fe9c28652003"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-cash_voucher.pdf",
+      "status": "A",
+      "gitBlob": "6c87cfa343a0b11d9090600143526fb0ca124892"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-cash_voucher.png",
+      "status": "A",
+      "gitBlob": "5df510a742ff8ffe8955b4646b1185a2bce9545c"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-cash_voucher.txt",
+      "status": "A",
+      "gitBlob": "d54f13dea30218659103bd3290ace01f6291b3d9"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-chromium-SF-check_voucher.pdf",
+      "status": "A",
+      "gitBlob": "051893c6574b0af8e9aefb4b66e68f08f5cd1c26"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-chromium-SF-check_voucher.png",
+      "status": "A",
+      "gitBlob": "342dadc710eb1b8b31a3bf0be8abe0c705964940"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-chromium-SME-check_voucher.pdf",
+      "status": "A",
+      "gitBlob": "804710887b1053984c1517dc5282aba918051740"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-chromium-SME-check_voucher.png",
+      "status": "A",
+      "gitBlob": "bebb99bb059467b14010319401e13b1e3616cf5d"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-disclosure_statement-page2.png",
+      "status": "A",
+      "gitBlob": "ea95b76e653ef0b689d368a58adeff9c90a2f173"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-disclosure_statement.pdf",
+      "status": "A",
+      "gitBlob": "f16b39d8a3274391183666d096cbbf49de0335c4"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-disclosure_statement.png",
+      "status": "A",
+      "gitBlob": "89999276281049598daf817d44ae8928b6319b5d"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-disclosure_statement.txt",
+      "status": "A",
+      "gitBlob": "6b5e40671d8a046dd2d30e9e2eb8d6ccd2eb1636"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-lint.txt",
+      "status": "A",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-lra-template-generation.png",
+      "status": "A",
+      "gitBlob": "d4d891ed7c6f67e2dc39824c691105f297919ecb"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/followup-typecheck.txt",
+      "status": "A",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/golden-heading.pdf",
+      "status": "A",
+      "gitBlob": "e8728fca82354d6d3c3a20065005342aa22e9352"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/golden-heading.png",
+      "status": "A",
+      "gitBlob": "6ffa03d54242e9796407599e147bb906d1a21fdc"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/golden-table.pdf",
+      "status": "A",
+      "gitBlob": "a47bc5f1b8984373ab05b0861dfff3e71d589bb3"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/golden-table.png",
+      "status": "A",
+      "gitBlob": "51d5868e13719be13ee3b9f1ecd3e404770d9426"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/pdf-verification.json",
+      "status": "A",
+      "gitBlob": "b723ef3ba0b8bf67fb26eafd1d872a24101d3b12"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/permuted-ids-after.txt",
+      "status": "A",
+      "gitBlob": "449a98bbbe9107e9b3965bdaf567a4e786896ab1"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/permuted-ids-before.txt",
+      "status": "A",
+      "gitBlob": "92ef847684347033d7e00f219a9bff8a3bea335d"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/published-template-verification.json",
+      "status": "A",
+      "gitBlob": "9ff4419edec3e6d2b0d0e8f491ee951cdcb2fe84"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/results.md",
+      "status": "A",
+      "gitBlob": "c67a18508ac36d403026556a239b00f1a08821a7"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/followup/template-followup-receipts.json",
+      "status": "A",
+      "gitBlob": "46fae7f88cff8eb37603e9c1dea9a38c9e21de38"
+    },
+    {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/template-render-verification.json",
       "status": "A",
       "gitBlob": "0d22bbc191a98649da5c1cff72de5b2a35d32f97"
@@ -353,7 +544,17 @@
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/verification-results.md",
       "status": "A",
-      "gitBlob": "d93037b2a4d80505e37b5d72ef84d9990881e37c"
+      "gitBlob": "c6bc623f888e8ff6d21a18b7661b17db12857b51"
+    },
+    {
+      "path": "package.json",
+      "status": "M",
+      "gitBlob": "79803248582250ed18ffd448353bfe4a245f9245"
+    },
+    {
+      "path": "scripts/verify-client-five-fixes-live.mts",
+      "status": "A",
+      "gitBlob": "42c6b987bbf822072337bcf0de8577085837386c"
     },
     {
       "path": "src/app/api/collector/accounts/[id]/route.ts",
@@ -393,7 +594,7 @@
     {
       "path": "src/components/csa/ComputationPanel.tsx",
       "status": "M",
-      "gitBlob": "f7fc496f191ea46da9d1018cead7e2dc21965156"
+      "gitBlob": "5094ac48c2b6c530be427642cac8e32ee0133067"
     },
     {
       "path": "src/lib/account/__tests__/preferences-phase4.test.mts",
@@ -551,14 +752,19 @@
       "gitBlob": "b6593f834b3aac412236c4ffa277ce6f30a86ab7"
     },
     {
+      "path": "src/lib/documents/render/__tests__/chromium-fixtures.ts",
+      "status": "A",
+      "gitBlob": "8030d98aaa91c6c3faba0ffd7f1feba7180aa1c5"
+    },
+    {
       "path": "src/lib/documents/render/__tests__/chromium.integration.test.mts",
       "status": "M",
-      "gitBlob": "1fdac6b301013840daa430785f4dae15e2d00fef"
+      "gitBlob": "a62ac1448358b80b21235e902aa74456c288d1ea"
     },
     {
       "path": "src/lib/documents/render/__tests__/deterministic.test.mts",
       "status": "M",
-      "gitBlob": "951f4a2f0e0c283a77e2c79cff0da02f76f8c224"
+      "gitBlob": "266e051f4545b424e1f642bbba31a920adb8a691"
     },
     {
       "path": "src/lib/documents/render/__tests__/render.test.mts",
@@ -566,9 +772,14 @@
       "gitBlob": "8cf744043c0b364c34c59d63ae62ff5db7f062fe"
     },
     {
+      "path": "src/lib/documents/render/__tests__/tiptap-roundtrip.test.mts",
+      "status": "M",
+      "gitBlob": "2326277f87f1871419e109e129008d58dc06f0da"
+    },
+    {
       "path": "src/lib/documents/render/deterministic.ts",
       "status": "M",
-      "gitBlob": "9088f5db80c7de33b1ef21fc8a24fa686c4a89ac"
+      "gitBlob": "723d265ca71b418d2c370652ed89662342552e12"
     },
     {
       "path": "src/lib/documents/render/pdf.ts",
@@ -623,7 +834,7 @@
     {
       "path": "src/lib/lra/__tests__/template-context.test.mts",
       "status": "M",
-      "gitBlob": "5b60a1a622fdf2406017b877d988ebf516c1f3cb"
+      "gitBlob": "9c294351a626f9e67f5f4b4d429627b5bf85edc0"
     },
     {
       "path": "src/lib/lra/blri-data.ts",
@@ -633,7 +844,7 @@
     {
       "path": "src/lib/lra/template-context.ts",
       "status": "M",
-      "gitBlob": "7ad8df8097948fa5ce95acbe34fc3f0ea2290d1f"
+      "gitBlob": "93f07dfa3b652aa65ed94c4850539fc4cdb25975"
     },
     {
       "path": "src/lib/negotiation/__tests__/advance-payment-consistency.test.mts",

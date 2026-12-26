@@ -1,0 +1,27 @@
+{
+  "note": "Publish as new environment-local HTML draft versions with matching candidate code. Verify target body diff before applying; staging IDs/version numbers are not production identities. Retain prior versions and signed documents.",
+  "templates": [
+    {
+      "slug": "check_voucher",
+      "file": "check_voucher.html",
+      "reviewedStagingSourceVersion": 1,
+      "sourceBodySha256": "585bc9e026d7b861856da2b136479905787b5db64e573c06125ea4736ef58911",
+      "correctedBodySha256": "5552f24d7410cd128299ff5065f67055b97dd37e0dfdf725c53dfcba3e4431da"
+    },
+    {
+      "slug": "cash_voucher",
+      "file": "cash_voucher.html",
+      "reviewedStagingSourceVersion": 1,
+      "sourceBodySha256": "08905afc5ca28b04034fdeffa37eefb4a4bb50e86be122d4c6c8d32eec40dc32",
+      "correctedBodySha256": "8af9b7d007585ff255ee966d2f246b6f020586c9cd73bd823a73092f6039907c"
+    },
+    {
+      "slug": "disclosure_statement",
+      "file": "disclosure_statement.html",
+      "reviewedStagingSourceVersion": 5,
+      "sourceBodySha256": "e814e88374588c1d2a9e0621838b570c3f2994acd6267a0c8b526447d873aceb",
+      "correctedBodySha256": "04b7f2104bfa350eda750ea56d9076b3667e0a162f97aa8385429a3140bed549"
+    }
+  ],
+  "hashNormalization": "UTF-8 without BOM; normalize CRLF and CR to LF before hashing or uploading template bodies."
+}

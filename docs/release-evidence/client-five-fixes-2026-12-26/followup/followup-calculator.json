@@ -1,0 +1,20 @@
+{
+  "unsavedEditSurvivedParentRefresh": true,
+  "saveReloadPassed": true,
+  "restored": true,
+  "before": {
+    "principal": 99999.88,
+    "net": 83564.87,
+    "accountOpening": 4500
+  },
+  "increased": {
+    "principal": 99999.88,
+    "net": 83464.87,
+    "accountOpening": 4600
+  },
+  "after": {
+    "principal": 99999.88,
+    "net": 83564.87,
+    "accountOpening": 4500
+  }
+}

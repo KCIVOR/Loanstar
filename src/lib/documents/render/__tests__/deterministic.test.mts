@@ -89,3 +89,16 @@ test("is idempotent", () => {
   const twice = makeDeterministic(once);
   assert.equal(once.toString("latin1"), twice.toString("latin1"));
 });
+
+test("accessibility node allocation order may swap while owner objects and content remain identical", () => {
+  const sample = (swapped: boolean) => Buffer.from(
+    `11 0 obj\n<< /Type /StructElem /ID (${swapped ? 'node00000012':'node00000008'}) >>\nendobj\n`+
+    `12 0 obj\n<< /Type /StructElem /ID (${swapped ? 'node00000008':'node00000012'}) >>\nendobj\n`+
+    `13 0 obj\n<< /Limits [(node00000008) (node00000012)] /Names [(node00000008) ${swapped?12:11} 0 R (node00000012) ${swapped?11:12} 0 R] >>\nendobj\n`,"latin1");
+  const first=sample(false),second=sample(true);
+  const normalized=makeDeterministic(first);
+  assert.deepEqual(normalized,makeDeterministic(second));
+  assert.equal(normalized.length,first.length);
+  assert.match(normalized.toString('latin1'),/\/Names \[\(node00000001\) 11 0 R \(node00000002\) 12 0 R\]/);
+  assert.match(normalized.toString('latin1'),/\/Limits \[\(node00000001\) \(node00000002\)\]/);
+});

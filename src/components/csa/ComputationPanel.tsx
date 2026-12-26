@@ -3,6 +3,7 @@
 import {
   FormEvent,
   forwardRef,
+  useCallback,
   useEffect,
   useImperativeHandle,
   useMemo,
@@ -580,7 +581,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
   const [activeLoans, setActiveLoans] = useState<ActiveLoanOption[]>([]);
 
   /** Real remaining installments when known, else the balance÷monthly approximation. */
-  function maxMonthsFor(accountNo: string): number {
+  const maxMonthsFor = useCallback((accountNo: string): number => {
     const match = activeLoans.find((l) => l.loanAccountNo === accountNo);
     if (!match) return 12;
     return Math.min(
@@ -589,7 +590,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
         ? match.remainingInstallments
         : Math.ceil(match.outstandingBalance / (match.monthlyAmortization || 1)),
     );
-  }
+  }, [activeLoans]);
 
   const [inputMode, setInputMode] = useState<
     "NET_SARADO" | "NET_LESS_SECURITY" | "PRINCIPAL"
@@ -754,9 +755,11 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
 
   // Hydrate inputs from the saved active computation so refresh keeps the
   // last calculated loan params instead of blank/default fields.
-  const otherDeductionsKey = JSON.stringify(computation?.otherDeductions ?? null);
-  const originationDiscountsKey = JSON.stringify(computation?.originationDiscounts ?? null);
+  // Value-based snapshot: a parent refresh with identical saved values must
+  // not erase in-progress edits, while any changed saved field must hydrate.
+  const savedComputationKey = JSON.stringify(computation);
   useEffect(() => {
+    const computation = JSON.parse(savedComputationKey) as Computation | null;
     if (!computation) return;
     if (
       computation.inputMode === "NET_SARADO" ||
@@ -879,22 +882,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
       setOffsetEntries([]);
       setOffsetManualAmount("");
     }
-  }, [
-    computation?.id,
-    computation?.inputMode,
-    computation?.seafarerBorrowerType,
-    computation?.inputAmount,
-    computation?.terms,
-    computation?.addonMonths,
-    computation?.loanTypeId,
-    computation?.interestRate,
-    computation?.pfRate,
-    computation?.adminRate,
-    computation?.chattelRate,
-    isRateEditableSegment,
-    otherDeductionsKey,
-    originationDiscountsKey,
-  ]);
+  }, [savedComputationKey, isRateEditableSegment]);
 
   // Pre-fill sme/individual rate inputs from the borrower's most recent past
   // loan when there's no active computation yet (brand-new form) — a
@@ -949,10 +937,9 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
       }),
     );
     // Deliberately excludes offsetEntries/otherLoanRows (this effect writes
-    // them — including them would re-run this on every write it makes) and
-    // maxMonthsFor (recreated each render, but its output only meaningfully
-    // changes when activeLoans does, already a dep below).
-  }, [activeLoans, computation?.id]);
+    // them — including them would re-run this on every write it makes).
+    // maxMonthsFor is stable until the underlying account balances change.
+  }, [activeLoans, computation?.id, maxMonthsFor]);
 
   // -- Other Loan rows -------------------------------------------------
   const usedOtherLoanAccounts = new Set(
@@ -1101,6 +1088,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
     interestRatePct,
     loanTypes,
     selectedLoanTypeId,
+    selectedScheduleType,
     derivedPaymentFrequency,
     dueDay,
     segment,
