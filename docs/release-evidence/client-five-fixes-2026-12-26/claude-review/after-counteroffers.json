@@ -1,0 +1,122 @@
+[
+  {
+    "id": "d9b8244c-348b-45b2-97aa-22bca9f72c4b",
+    "application_no": "QA7-20261226-SF-DISCLOSED",
+    "status": "for_approval",
+    "blocker": null,
+    "negotiation": {
+      "status": "pending_disclosure",
+      "active_computation_id": "56668c80-110e-42d8-abdb-93f98046561c",
+      "current_amount": 45564.98,
+      "last_counter_by": "csa",
+      "last_counter_amount": null
+    },
+    "votes": 0,
+    "computations": [
+      {
+        "id": "9b508a8f-9c74-4a3c-a3e9-b4e0c9c9bb1a",
+        "version": 1,
+        "is_active": false,
+        "signed_at": null,
+        "principal": 100000,
+        "input_amount": 100000,
+        "other_deductions": {
+          "offset": 0,
+          "offsets": [],
+          "otherLoan": 0,
+          "otherLoans": [],
+          "offsetMonths": null,
+          "advanceMonths": 2,
+          "accountOpening": 4500,
+          "advancePayment": 38000,
+          "offsetAccountNo": null,
+          "otherLoanAccountNo": null,
+          "previousLoanBalance": 0
+        },
+        "net_released": 45564.98
+      },
+      {
+        "id": "56668c80-110e-42d8-abdb-93f98046561c",
+        "version": 2,
+        "is_active": true,
+        "signed_at": null,
+        "principal": 100000,
+        "input_amount": 100000,
+        "other_deductions": {
+          "offset": 0,
+          "offsets": [],
+          "otherLoan": 0,
+          "otherLoans": [],
+          "offsetMonths": null,
+          "advanceMonths": 2,
+          "accountOpening": 4600,
+          "advancePayment": 38000,
+          "offsetAccountNo": null,
+          "otherLoanAccountNo": null,
+          "previousLoanBalance": 0
+        },
+        "net_released": 45464.98
+      }
+    ]
+  },
+  {
+    "id": "37dd736c-2a24-47a7-a6d1-1a64d6b31ebb",
+    "application_no": "QA7-20261226-SME-ONLINE",
+    "status": "for_approval",
+    "blocker": null,
+    "negotiation": {
+      "status": "pending_disclosure",
+      "active_computation_id": "1ec96803-65f3-4544-832d-159fa326004b",
+      "current_amount": 54000,
+      "last_counter_by": "csa",
+      "last_counter_amount": null
+    },
+    "votes": 0,
+    "computations": [
+      {
+        "id": "cc309c2d-cf3b-47b8-a947-8863214189cf",
+        "version": 1,
+        "is_active": false,
+        "signed_at": null,
+        "principal": 108000,
+        "input_amount": 100000,
+        "other_deductions": {
+          "offset": 0,
+          "offsets": [],
+          "otherLoan": 0,
+          "otherLoans": [],
+          "offsetMonths": null,
+          "advanceMonths": 2,
+          "accountOpening": 4250,
+          "advancePayment": 39780,
+          "offsetAccountNo": null,
+          "otherLoanAccountNo": null,
+          "previousLoanBalance": 0
+        },
+        "net_released": 53970
+      },
+      {
+        "id": "1ec96803-65f3-4544-832d-159fa326004b",
+        "version": 2,
+        "is_active": true,
+        "signed_at": null,
+        "principal": 108000,
+        "input_amount": 100000,
+        "other_deductions": {
+          "offset": 0,
+          "offsets": [],
+          "otherLoan": 0,
+          "otherLoans": [],
+          "offsetMonths": null,
+          "advanceMonths": 2,
+          "accountOpening": 4350,
+          "advancePayment": 39780,
+          "offsetAccountNo": null,
+          "otherLoanAccountNo": null,
+          "previousLoanBalance": 0
+        },
+        "net_released": 53870
+      }
+    ]
+  }
+]

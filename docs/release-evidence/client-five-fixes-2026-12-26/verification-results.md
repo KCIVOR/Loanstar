@@ -2,6 +2,8 @@
 
 December 26, 2026. Candidate `codex/client-five-fixes-release`, base main `91cd440`. **No push, merge or production deployment/database change.**
 
+Claude change review and fresh browser gap completion: [current review](claude-review/results.md). No additional application code change was needed; all release gates were rerun successfully on the reviewed code.
+
 Current authoritative results: [final follow-up record](followup/results.md) and [machine-readable summary](followup/check-summary.json).
 
 | Gate | Final result |

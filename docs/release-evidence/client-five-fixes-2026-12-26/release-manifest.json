@@ -1,7 +1,7 @@
 {
   "baseCommit": "91cd440bc1788dd6ac77314a075621a09db59e08",
   "branch": "codex/client-five-fixes-release",
-  "fileCountExcludingManifest": 178,
+  "fileCountExcludingManifest": 208,
   "note": "Final staged Git blobs relative to main; deleted files have null blobs. Manifest does not hash itself. No environments, credentials or staging build assets included.",
   "templateSha256": "a3d716c3b73d7b37f9b7e131f4c4ce34e334ae1a75e8ba6665133f20327690e7",
   "htmlTemplateManifest": "docs/release-assets/client-five-fixes-html/manifest.json",
@@ -14,17 +14,17 @@
     {
       "path": "docs/client-five-fixes-release-checklist-2026-12-26.md",
       "status": "A",
-      "gitBlob": "ae1de487ad4718b7cae2cd5e7261bee364a0ce69"
+      "gitBlob": "7bdd0a60b67ba3524f76cd377746dbbcb53d0a0d"
     },
     {
       "path": "docs/client-five-fixes-verification-handover-2026-12-26.md",
       "status": "A",
-      "gitBlob": "79c632c636b05edf9e9576661dd8b3e324f163d4"
+      "gitBlob": "f9cbf9301b116a292b99b6f287ea038d49991d29"
     },
     {
       "path": "docs/handover-5-client-fixes-to-main-2026-12-26.md",
       "status": "A",
-      "gitBlob": "12367fa4f91c176865cbee54460e4e6c987ecd55"
+      "gitBlob": "d32b878c841344f8247574871faa1d1942828f3f"
     },
     {
       "path": "docs/release-assets/client-five-fixes-html/cash_voucher.html",
@@ -65,6 +65,156 @@
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/candidate-lint.txt",
       "status": "A",
       "gitBlob": "9ba633c54ef0a7d4e2f3a7af9ae7157891dd422e"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/SF-DISCLOSED-source.png",
+      "status": "A",
+      "gitBlob": "ca6e71d660e9c1ea7025f732d337c6c93a0a771c"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/SF-borrower-confirmed.png",
+      "status": "A",
+      "gitBlob": "a777476eac12611aca1b3f47b582722de91220b5"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/SF-lra-handoff.png",
+      "status": "A",
+      "gitBlob": "ed88c186e6b51c544fd71fe77ef6f1ebc5d73a8f"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/SME-ONLINE-returned.png",
+      "status": "A",
+      "gitBlob": "e4509e3165ee68f8e64ccf3b31a763d75ba3123c"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/SME-ONLINE-source.png",
+      "status": "A",
+      "gitBlob": "61cc740b7c60f47222d3d2b0a149e9f1e092ded0"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/SME-borrower-confirmed.png",
+      "status": "A",
+      "gitBlob": "07e874aeb056337b406a338eede8162fbc3e71b4"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/SME-lra-handoff.png",
+      "status": "A",
+      "gitBlob": "2e4d287a857de9859c924d50f73262438e227a84"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/after-counteroffers.json",
+      "status": "A",
+      "gitBlob": "b620139c527d4bbb43c89ef2ce7c48be3f5c2d3b"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/all-live-tests.txt",
+      "status": "A",
+      "gitBlob": "418209653a49598a634cf3938934b74c560dfac8"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/before-counteroffers.json",
+      "status": "A",
+      "gitBlob": "605b26d910b7901820d0dce2d48c613423bcd1fd"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/build.txt",
+      "status": "A",
+      "gitBlob": "09018af647e520a3269fa3e805a1f4c238d47258"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/check-summary.json",
+      "status": "A",
+      "gitBlob": "819343261193f7028f05d5a7a265a3a0d845b873"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/counteroffer-ui-results.json",
+      "status": "A",
+      "gitBlob": "71d08ce1e438cc9fb9cc756bec83ab75b60db239"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-SF-1.png",
+      "status": "A",
+      "gitBlob": "2a0888e278a6f36952de482eadf17c682569b713"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-SF-2.png",
+      "status": "A",
+      "gitBlob": "320a8eda2cd7fd20278d92f9084e74c5f7010f3f"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-SF.pdf",
+      "status": "A",
+      "gitBlob": "c783a1ca288f339cd686ec5b52908208cc1d3269"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-SME-1.png",
+      "status": "A",
+      "gitBlob": "e00874ee0bdc489acff3c80a30eb99e7a0b7ad1a"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-SME-2.png",
+      "status": "A",
+      "gitBlob": "b83d0ac5d0cd6445c675300990808d9fc25704a0"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-SME.pdf",
+      "status": "A",
+      "gitBlob": "f16b39d8a3274391183666d096cbbf49de0335c4"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-browser-SME-page2.png",
+      "status": "A",
+      "gitBlob": "ed3f6b2a2068a1fd93c44a5974ff38b52deea8b4"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-browser-SME.png",
+      "status": "A",
+      "gitBlob": "6b76246c6c25df5bbc4b8c9b4a136d96e68ec803"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-downloads.json",
+      "status": "A",
+      "gitBlob": "77c21f1c512794b02d2e613b46f4aa8558777618"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-integrity.json",
+      "status": "A",
+      "gitBlob": "2f3b54a88162ca0ed3e32b2e2e9a5a7f2564bc2c"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/disclosure-layout-verification.json",
+      "status": "A",
+      "gitBlob": "47f141db21b3d778bc0fa81ffa42fd059f58e720"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/final-counteroffers.json",
+      "status": "A",
+      "gitBlob": "a292d6965a85f7b05e0b10ade51071c9f0261aec"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/lint.txt",
+      "status": "A",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/lra-handoff.json",
+      "status": "A",
+      "gitBlob": "c9e5ee5e112bc1426e9af1f9e0ee3bfc467fcf4b"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/results.md",
+      "status": "A",
+      "gitBlob": "aa5b94085b6b2c55fa27101a5add77a6835e0fc9"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/typecheck.txt",
+      "status": "A",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/release-evidence/client-five-fixes-2026-12-26/claude-review/workflow-assertions.json",
+      "status": "A",
+      "gitBlob": "ba98083a126ea77829ead69e9cc8221a91ec7ffc"
     },
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/completion/browser-results.md",
@@ -549,7 +699,7 @@
     {
       "path": "docs/release-evidence/client-five-fixes-2026-12-26/verification-results.md",
       "status": "A",
-      "gitBlob": "c6bc623f888e8ff6d21a18b7661b17db12857b51"
+      "gitBlob": "1aaadce433a9d987d8b521856d262ca2942548dc"
     },
     {
       "path": "package.json",

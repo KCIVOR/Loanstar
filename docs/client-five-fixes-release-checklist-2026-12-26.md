@@ -6,6 +6,8 @@ The scope is reports **2, 3, 4, 5 and 6** in the original December 3–4 client 
 
 Current final gates: **2,543/2,543 tests pass with every optional check enabled (zero skips), full default types/build pass, strict changed-file lint has zero warnings.** [Final follow-up evidence](release-evidence/client-five-fixes-2026-12-26/followup/results.md) supersedes earlier warning/skip/template-issue notes. [Claude verification prompt](claude-verify-five-client-fixes-prompt-2026-12-26.md) is prepared for independent egolite review.
 
+Claude's later timer-loading changes and the remaining Disclosure/counteroffer browser gaps have also been [independently checked](release-evidence/client-five-fixes-2026-12-26/claude-review/results.md). Both fresh entry points completed the entire new vote/disclosure/borrower-signing/LRA handoff; the Disclosure shift was not reproduced. No further application code fix was required.
+
 ## Client checklist
 
 | Report | Corrected behavior | Current verification |
@@ -28,11 +30,11 @@ The first-N-months rule was previously chosen by the user, not supplied by the c
 - Real release generation exposed relative `logo.png` references in published HTML templates. The PDF renderer resolves those references to the bundled logo; the regression failed before the fix. Staging's renderer setting remains `pdfmake`.
 - Repeated live Chromium renders exposed varying accessibility node IDs. Normalization preserves unique accessibility links, byte lengths and page content while stabilizing the generated IDs. Live reproducibility tests now pass.
 - Fresh SME sheet review exposed dates independently recomputed using Seafarer rules. BLRI/document context now uses the stored first-payment date, retaining the existing fallback only for legacy rows without one. New regression failed before the fix; final SME dates are 08/10/2026–01/10/2027, matching Accounting.
-- LRA hydrates saved path/ATM fields with the network response instead of a separate state-copy effect. The initial CSA/LRA network-loading effects have narrowly documented lint exceptions; no lint rule is disabled globally. All three calculator dependency warnings are now fixed without new suppressions; actual Committee refresh/save/reload behavior was verified.
+- LRA hydrates saved path/ATM fields with the network response instead of a separate state-copy effect. Claude removed the two earlier CSA/LRA startup-effect lint exceptions; the scheduled initial loads have timer cleanup and passed fresh load/reload checks. All three calculator dependency warnings are now fixed without new suppressions; actual Committee refresh/save/reload behavior was verified.
 
 ## Evidence and checks
 
-See [verification results](release-evidence/client-five-fixes-2026-12-26/verification-results.md), [browser completion record](release-evidence/client-five-fixes-2026-12-26/completion/browser-results.md) and [release manifest](release-evidence/client-five-fixes-2026-12-26/release-manifest.json). The completion folder contains current logs, screenshots, balances and final PDFs. Earlier files outside that folder are labeled historical where superseded.
+See [verification results](release-evidence/client-five-fixes-2026-12-26/verification-results.md), [browser completion record](release-evidence/client-five-fixes-2026-12-26/completion/browser-results.md) and [release manifest](release-evidence/client-five-fixes-2026-12-26/release-manifest.json). The `claude-review` folder contains the latest rerun logs and completed browser gaps; `followup` records the warning/template fixes, and `completion` retains the earlier full-release evidence. Earlier results are historical where superseded.
 
 Both release paths completed in the actual UI: SF With PDC (6 encoded checks and collection confirmation), SME existing ATM surrender path, generated packets, in-branch signing confirmation, briefing, release and close to Accounting. Briefing used the authorized UAT Super Admin because the Briefer test account's known password was invalid; no password/permission was changed. All other role checks used their own accounts.
 

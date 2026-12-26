@@ -4,6 +4,8 @@ Updated December 26, 2026 (Asia/Manila). This replaces the earlier audit-only in
 
 Final follow-up is complete: **2,543 tests pass with zero skips, full default type check/build pass, strict changed-file lint has zero warnings.** Both formerly optional checks executed. The remaining template issues are fixed on staging. See [final follow-up](release-evidence/client-five-fixes-2026-12-26/followup/results.md) and [Claude verification prompt](claude-verify-five-client-fixes-prompt-2026-12-26.md).
 
+Latest verification: [Claude code review and completed browser gaps](release-evidence/client-five-fixes-2026-12-26/claude-review/results.md). Claude's two startup-effect changes are retained, with no further application fix required. Disclosed and borrower-online counteroffers now have fresh full approval/signing/LRA-handoff evidence; both Disclosure layouts were visually inspected. Current tests/types/build/strict lint pass. No push or production change.
+
 ## Current boundary
 
 - Candidate: `codex/client-five-fixes-release`, isolated at `.worktrees/client-five-fixes-release`, based on main `91cd440`.
