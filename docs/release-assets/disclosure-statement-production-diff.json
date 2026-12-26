@@ -1,0 +1,57 @@
+{
+  "sourceSha256": "2558de887987da10817e435fb9c599862d70ece4a8802b8afcede8785ea1ef87",
+  "correctedSha256": "a14a1f271d4f43bc0c42d3849f7a716e0333c9faafbae082bc1ee3d3fd95cfed",
+  "changes": [
+    {
+      "index": 23,
+      "before": "                                 -   ",
+      "after": "{{securityFee}}"
+    },
+    {
+      "index": 24,
+      "before": "                                 {{processingFee}}   ",
+      "after": "{{processingFee}}"
+    },
+    {
+      "index": 25,
+      "before": "                                 -   ",
+      "after": "{{otherLoanDeduction}}"
+    },
+    {
+      "index": 26,
+      "before": "                                 {{notaryFee}}   ",
+      "after": "{{notaryFee}}"
+    },
+    {
+      "index": 27,
+      "before": " ",
+      "after": "{{previousLoanDeduction}}"
+    },
+    {
+      "index": 28,
+      "before": "                                 -   ",
+      "after": "{{advancePaymentDeduction}}"
+    },
+    {
+      "index": 29,
+      "before": "                                 {{docStamp}}   ",
+      "after": "{{docStamp}}"
+    },
+    {
+      "index": 30,
+      "before": "                                 -   ",
+      "after": "{{accountOpeningDeduction}}"
+    },
+    {
+      "index": 31,
+      "before": "                                 {{adminCost}}   ",
+      "after": "{{adminCost}}"
+    },
+    {
+      "index": 39,
+      "before": "CM",
+      "after": "Security"
+    }
+  ],
+  "otherXmlAndPackagePartsUnchanged": true
+}
