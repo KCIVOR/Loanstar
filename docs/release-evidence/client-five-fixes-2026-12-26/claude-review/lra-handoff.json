@@ -1,0 +1,24 @@
+[
+  {
+    "name": "SF",
+    "id": "d9b8244c-348b-45b2-97aa-22bca9f72c4b",
+    "application": "QA7-20261226-SF-DISCLOSED",
+    "status": "lra_pending",
+    "net": 45464.98,
+    "signedAt": "2026-12-26T15:46:30.367+00:00",
+    "signatureSource": "database snapshot; LRA summary DTO does not expose signature fields",
+    "releaseFileCreated": false,
+    "pageLoadedAndReloaded": true
+  },
+  {
+    "name": "SME",
+    "id": "37dd736c-2a24-47a7-a6d1-1a64d6b31ebb",
+    "application": "QA7-20261226-SME-ONLINE",
+    "status": "lra_pending",
+    "net": 53870,
+    "signedAt": "2026-12-26T15:46:37.827+00:00",
+    "signatureSource": "database snapshot; LRA summary DTO does not expose signature fields",
+    "releaseFileCreated": false,
+    "pageLoadedAndReloaded": true
+  }
+]

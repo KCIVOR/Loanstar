@@ -1,0 +1,42 @@
+{
+  "reviewedCommit": "f6b2a821929751c9bc5831cc4dfc1e6729b8a782",
+  "reviewedCodeChangeCommit": "d07ddf8",
+  "branch": "codex/client-five-fixes-release",
+  "stagingProject": "ddsvqjaknuniekygpbdr",
+  "additionalApplicationFixRequired": false,
+  "fullLiveTests": {
+    "passed": 2543,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  "fullDefaultTypecheck": {
+    "exitCode": 0,
+    "errors": 0
+  },
+  "productionBuild": {
+    "exitCode": 0
+  },
+  "changedFileEslint": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "disclosureLayout": {
+    "segments": [
+      "seafarer",
+      "sme"
+    ],
+    "pagesVisuallyReviewed": 4,
+    "nativeBrowserPdfPagesReviewed": 2,
+    "amountColumnAndRowCoordinatesPass": true,
+    "shiftReproduced": false
+  },
+  "counterofferEntryPoints": {
+    "awaiting_confirmation": "PASS",
+    "borrower_online_negotiating_terms": "PASS",
+    "freshVoteRedisclosureBorrowerSignatureLraHandoff": "PASS"
+  },
+  "mainPushed": false,
+  "productionChanged": false
+}

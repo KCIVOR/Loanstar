@@ -1,0 +1,28 @@
+[
+  {
+    "application": "QA7-20261226-SF-DISCLOSED",
+    "originalState": "awaiting_confirmation",
+    "oldVotes": 1,
+    "votesAfterCounter": 0,
+    "activeUnsignedAfterCounter": true,
+    "oldVersionInactive": true,
+    "disclosureReset": true,
+    "newCommitteeVoteAndApproval": true,
+    "borrowerConfirmedNewNet": true,
+    "finalStatus": "lra_pending",
+    "finalNet": 45464.98
+  },
+  {
+    "application": "QA7-20261226-SME-ONLINE",
+    "originalState": "negotiating_terms",
+    "oldVotes": 1,
+    "votesAfterCounter": 0,
+    "activeUnsignedAfterCounter": true,
+    "oldVersionInactive": true,
+    "disclosureReset": true,
+    "newCommitteeVoteAndApproval": true,
+    "borrowerConfirmedNewNet": true,
+    "finalStatus": "lra_pending",
+    "finalNet": 53870
+  }
+]

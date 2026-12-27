@@ -1,0 +1,12 @@
+{
+  "sha": "863e5cfb0d1d25d7f3e569d7e1868c68b3183ddf",
+  "productionDeployment": 8865374557,
+  "immutableOrigin": "https://loanstar-9eq8ks8sw-kcivors-projects.vercel.app",
+  "productionOrigin": "https://loanstar.vercel.app",
+  "httpStatus": 200,
+  "appLoginPresent": true,
+  "scriptAssetCount": 11,
+  "immutableDeploymentRequiresVercelLogin": true,
+  "buildAssetComparison": "not performed due to deployment protection",
+  "checkedAt": "2026-12-26T16:36:35.166Z"
+}

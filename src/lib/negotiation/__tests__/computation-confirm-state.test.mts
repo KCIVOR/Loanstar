@@ -87,3 +87,17 @@ test("post-sign negotiation status hides confirm button", () => {
     "confirmed",
   );
 });
+
+test("figures waiting for a new Committee decision are not shown as approved", () => {
+  for (const applicationStatus of ["for_approval", "committee_hold", "for_revision", "denied"]) {
+    assert.equal(
+      computationConfirmState({
+        signedAt: null,
+        negotiationStatus: "pending_disclosure",
+        applicationStatus,
+      }),
+      "hidden",
+      applicationStatus,
+    );
+  }
+});

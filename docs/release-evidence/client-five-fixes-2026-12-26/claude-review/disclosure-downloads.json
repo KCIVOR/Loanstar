@@ -1,0 +1,24 @@
+[
+  {
+    "name": "SF",
+    "id": "92c4ffc3-e6a8-44af-bf55-b4323e3b0cec",
+    "application": "QA6-20261226-SF",
+    "releaseStatus": "closed",
+    "documentId": "e4f1169f-aa26-4219-8db9-a8ed2f9de0e8",
+    "signedAt": "2026-12-26T14:09:57.769+00:00",
+    "finalized": false,
+    "pageLoadedAndReloaded": true,
+    "downloaded": true
+  },
+  {
+    "name": "SME",
+    "id": "72d48da0-9cbe-4529-96b9-e141f3a1e937",
+    "application": "QA5-20261226-SME-DATES",
+    "releaseStatus": "awaiting_signatures",
+    "documentId": "e655f9a7-9a1b-492e-a93b-a07240dfc419",
+    "signedAt": null,
+    "finalized": false,
+    "pageLoadedAndReloaded": true,
+    "downloaded": true
+  }
+]

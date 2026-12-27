@@ -36,7 +36,7 @@ for (const [role, recompute] of [["LRA", lraRecomputeComputation], ["Committee",
         const { computation: c } = await recompute(db.client, "app", "actor", input(mode));
         assert.equal(c.securityFeeRate, 0.0175);
         assert.equal(c.securityFee, halfUp(c.principal * 0.0175));
-        assert.ok(Math.abs((mode === "NET_SARADO" ? c.netReleased : c.netReleased + c.securityFee) - 201100) <= 0.01);
+        assert.ok(Math.abs((mode === "NET_SARADO" ? c.netReleased : c.netReleased + c.securityFee + c.otherDeductionsTotal) - 201100) <= 0.01);
       });
     }
     it("supports the first computation with no prior snapshot", async () => {

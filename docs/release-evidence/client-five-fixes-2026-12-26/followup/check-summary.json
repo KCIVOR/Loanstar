@@ -1,0 +1,33 @@
+{
+  "fullLiveSuite": {
+    "total": 2543,
+    "passed": 2543,
+    "failed": 0,
+    "skipped": 0,
+    "completePassingRuns": 2
+  },
+  "defaultTypecheck": {
+    "exitCode": 0,
+    "errors": 0
+  },
+  "productionBuild": {
+    "exitCode": 0
+  },
+  "changedFileEslint": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 0,
+    "maxWarnings": 0
+  },
+  "actualBrowserRetests": {
+    "calculator": true,
+    "lraTemplates": true
+  },
+  "stagingTemplateVersions": {
+    "check_voucher": 2,
+    "cash_voucher": 2,
+    "disclosure_statement": 6
+  },
+  "mainPushed": false,
+  "productionChanged": false
+}

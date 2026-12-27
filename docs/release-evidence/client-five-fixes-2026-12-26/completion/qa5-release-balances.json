@@ -1,0 +1,104 @@
+[
+  {
+    "no": "SF",
+    "id": "c6c0d379-3d6f-45ee-bae2-42c252a16ef5",
+    "balance": 76000,
+    "advance": 38000,
+    "aging": "current",
+    "schedules": [
+      {
+        "installment": 1,
+        "due": "2027-01-15",
+        "status": "paid",
+        "advance": 19000,
+        "paid": 19000
+      },
+      {
+        "installment": 2,
+        "due": "2027-02-15",
+        "status": "paid",
+        "advance": 19000,
+        "paid": 19000
+      },
+      {
+        "installment": 3,
+        "due": "2027-03-15",
+        "status": "pending",
+        "advance": 0,
+        "paid": 0
+      },
+      {
+        "installment": 4,
+        "due": "2027-04-15",
+        "status": "pending",
+        "advance": 0,
+        "paid": 0
+      },
+      {
+        "installment": 5,
+        "due": "2027-05-15",
+        "status": "pending",
+        "advance": 0,
+        "paid": 0
+      },
+      {
+        "installment": 6,
+        "due": "2027-06-15",
+        "status": "pending",
+        "advance": 0,
+        "paid": 0
+      }
+    ]
+  },
+  {
+    "no": "SME",
+    "id": "77532181-1d44-4101-9e67-bbc020f27ebd",
+    "balance": 79560,
+    "advance": 39780,
+    "aging": "current",
+    "schedules": [
+      {
+        "installment": 1,
+        "due": "2026-08-10",
+        "status": "paid",
+        "advance": 19890,
+        "paid": 19890
+      },
+      {
+        "installment": 2,
+        "due": "2026-09-10",
+        "status": "paid",
+        "advance": 19890,
+        "paid": 19890
+      },
+      {
+        "installment": 3,
+        "due": "2026-10-10",
+        "status": "pending",
+        "advance": 0,
+        "paid": 0
+      },
+      {
+        "installment": 4,
+        "due": "2026-11-10",
+        "status": "pending",
+        "advance": 0,
+        "paid": 0
+      },
+      {
+        "installment": 5,
+        "due": "2026-12-10",
+        "status": "pending",
+        "advance": 0,
+        "paid": 0
+      },
+      {
+        "installment": 6,
+        "due": "2027-01-10",
+        "status": "pending",
+        "advance": 0,
+        "paid": 0
+      }
+    ]
+  }
+]

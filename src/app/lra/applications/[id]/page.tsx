@@ -442,7 +442,16 @@ export default function LraApplicationPage() {
       try {
         const res = await fetch(`/api/lra/applications/${applicationId}`);
         if (!res.ok) throw new Error("Failed to load");
-        setData((await res.json()) as LraWorkspace);
+        const workspace = (await res.json()) as LraWorkspace;
+        setData(workspace);
+        const rf = workspace.releaseFile;
+        if (rf) {
+          const paths = pathsFromReleaseFile(rf);
+          if (paths.length > 0) setSelectedPaths(new Set(paths));
+          if (rf.atm_bank_name) setAtmBank(rf.atm_bank_name);
+          if (rf.atm_card_last4) setAtmCardLast4(rf.atm_card_last4);
+          if (rf.atm_account_number) setAtmAccountNumber(rf.atm_account_number);
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load");
       } finally {
@@ -453,20 +462,10 @@ export default function LraApplicationPage() {
   );
 
   useEffect(() => {
-    void load();
+    // Start the workspace request after the effect returns; load() owns its loading/error state.
+    const timer = setTimeout(() => void load(), 0);
+    return () => clearTimeout(timer);
   }, [load]);
-
-  useEffect(() => {
-    const rf = data?.releaseFile;
-    if (!rf) return;
-    const paths = pathsFromReleaseFile(rf);
-    if (paths.length > 0) {
-      setSelectedPaths(new Set(paths));
-    }
-    if (rf.atm_bank_name) setAtmBank(rf.atm_bank_name);
-    if (rf.atm_card_last4) setAtmCardLast4(rf.atm_card_last4);
-    if (rf.atm_account_number) setAtmAccountNumber(rf.atm_account_number);
-  }, [data?.releaseFile]);
 
   useEffect(() => {
     let cancelled = false;
@@ -2039,7 +2038,7 @@ export default function LraApplicationPage() {
 
           <GeneratedDocPanel
             title="Final Computation Sheet"
-            description="Original-vs-renegotiated computation summary."
+            description="Final computation sheet for this loan, from its active computation."
             endpoint={`/api/lra/applications/${applicationId}/final-computation-sheet`}
             generateLabel="Generate sheet"
           />

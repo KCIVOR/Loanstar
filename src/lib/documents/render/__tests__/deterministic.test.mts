@@ -3,6 +3,24 @@ import assert from "node:assert/strict";
 
 import { makeDeterministic } from "../deterministic";
 
+test("canonicalises generated accessibility IDs and their name-tree references without losing unique IDs", () => {
+  const sample = (first: string, second: string) => Buffer.from(
+    `<< /Type /StructElem /ID (${first}) >>\n<< /Type /StructElem /ID (${second}) >>\n` +
+    `<< /Names [(${first}) 11 0 R (${second}) 12 0 R] /Limits [(${first}) (${second})] >>\n` +
+    `content text node00000008 stays untouched`, "latin1",
+  );
+  const a = sample("node00000008", "node00000012");
+  const b = sample("node00000009", "node00000013");
+  const output = makeDeterministic(a).toString("latin1");
+  assert.deepEqual(makeDeterministic(a), makeDeterministic(b));
+  assert.equal(output.length, a.length);
+  assert.match(output, /\/ID \(node00000001\)/);
+  assert.match(output, /\/ID \(node00000002\)/);
+  assert.match(output, /\/Names \[\(node00000001\) 11 0 R \(node00000002\) 12 0 R\]/);
+  assert.match(output, /\/Limits \[\(node00000001\) \(node00000002\)\]/);
+  assert.ok(output.includes("content text node00000008 stays untouched"));
+});
+
 // Pure unit tests for the shared PDF-byte normaliser. No renderer needed — these
 // always run and guard the length-preserving contract (xref offsets stay valid).
 
@@ -70,4 +88,17 @@ test("is idempotent", () => {
   const once = makeDeterministic(src);
   const twice = makeDeterministic(once);
   assert.equal(once.toString("latin1"), twice.toString("latin1"));
+});
+
+test("accessibility node allocation order may swap while owner objects and content remain identical", () => {
+  const sample = (swapped: boolean) => Buffer.from(
+    `11 0 obj\n<< /Type /StructElem /ID (${swapped ? 'node00000012':'node00000008'}) >>\nendobj\n`+
+    `12 0 obj\n<< /Type /StructElem /ID (${swapped ? 'node00000008':'node00000012'}) >>\nendobj\n`+
+    `13 0 obj\n<< /Limits [(node00000008) (node00000012)] /Names [(node00000008) ${swapped?12:11} 0 R (node00000012) ${swapped?11:12} 0 R] >>\nendobj\n`,"latin1");
+  const first=sample(false),second=sample(true);
+  const normalized=makeDeterministic(first);
+  assert.deepEqual(normalized,makeDeterministic(second));
+  assert.equal(normalized.length,first.length);
+  assert.match(normalized.toString('latin1'),/\/Names \[\(node00000001\) 11 0 R \(node00000002\) 12 0 R\]/);
+  assert.match(normalized.toString('latin1'),/\/Limits \[\(node00000001\) \(node00000002\)\]/);
 });

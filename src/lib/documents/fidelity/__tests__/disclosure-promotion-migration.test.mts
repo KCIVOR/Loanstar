@@ -18,7 +18,8 @@ function extractBody(sql: string): string {
 
 test("Disclosure promotion migration publishes the exact reviewed source-faithful body", async () => {
   const sql = await readFile(migrationPath, "utf8");
-  assert.equal(extractBody(sql), SOURCE_FAITHFUL_DISCLOSURE_PREVIEW.trim());
+  // Windows Git checkouts can use CRLF in SQL while the TS literal is LF.
+  assert.equal(extractBody(sql).replace(/\r\n/g, "\n"), SOURCE_FAITHFUL_DISCLOSURE_PREVIEW.trim().replace(/\r\n/g, "\n"));
   assert.match(sql, /data-document-footer="none"/);
   assert.match(sql, /data-underline/);
   assert.doesNotMatch(extractBody(sql), /<style/i);

@@ -13,6 +13,9 @@ export type DeskLedgerSchedule = {
   dueDate: string;
   amountDue: number;
   amountPaid?: number;
+  /** Part settled by an advance payment at release (Report 4). */
+  advancePaidAmount?: number;
+  paidAt?: string | null;
   penaltyAmount: number;
   /** Origination or early-settlement discount on this installment, if any. */
   discountAmount?: number;
@@ -72,6 +75,8 @@ export function buildDeskLedgerRows({
       dueDate: row.dueDate,
       target: Number(row.amountDue ?? 0),
       amountPaid: Number(row.amountPaid ?? 0),
+      advancePaid: Number(row.advancePaidAmount ?? 0),
+      advancePaidAt: row.paidAt ?? null,
       penalty: Number(row.penaltyAmount ?? 0),
       discount: Number(row.discountAmount ?? 0),
       installmentNo: row.installmentNo,

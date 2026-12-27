@@ -1,0 +1,69 @@
+[
+  {
+    "file": "qa5-browser-corrected-SME-blri.pdf",
+    "pages": 2,
+    "requiredValues": [
+      "08/10/26",
+      "01/10/27"
+    ],
+    "passed": true
+  },
+  {
+    "file": "qa5-browser-corrected-SME-cash_voucher.pdf",
+    "pages": 1,
+    "requiredValues": [
+      "5003015",
+      "39,780.00",
+      "53,970.00"
+    ],
+    "passed": true
+  },
+  {
+    "file": "qa5-browser-corrected-SME-disclosure_statement.pdf",
+    "pages": 2,
+    "requiredValues": [
+      "08/10/26",
+      "01/10/27"
+    ],
+    "passed": true
+  },
+  {
+    "file": "qa5-browser-corrected-SME-letter_of_intent.pdf",
+    "pages": 1,
+    "requiredValues": [
+      "08/10/26",
+      "01/10/27"
+    ],
+    "passed": true
+  },
+  {
+    "file": "qa5-browser-corrected-SME-loan_agreement.pdf",
+    "pages": 3,
+    "requiredValues": [
+      "08/10/26",
+      "01/10/27"
+    ],
+    "passed": true
+  },
+  {
+    "file": "qa5-browser-corrected-SME-promissory_note.pdf",
+    "pages": 2,
+    "requiredValues": [
+      "08/10/26",
+      "01/10/27"
+    ],
+    "passed": true
+  },
+  {
+    "file": "qa5-browser-corrected-SME-sheet.pdf",
+    "pages": 1,
+    "requiredValues": [
+      "08/10/2026",
+      "01/10/2027",
+      "4,250.00",
+      "39,780.00",
+      "53,970.00"
+    ],
+    "passed": true
+  }
+]

@@ -1,4 +1,5 @@
-import { describe, it, expect } from "vitest";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 import { computeInvoiceLoan } from "../invoice";
 
 describe("computeInvoiceLoan", () => {
@@ -10,11 +11,11 @@ describe("computeInvoiceLoan", () => {
         releaseDate: new Date("2026-09-01"),
       });
 
-      expect(result.principal).toBe(100_000);
-      expect(result.terms).toBe(3);
-      expect(result.weeklySchedule).toHaveLength(12);
-      expect(result.principalAmount).toBe(100_000);
-      expect(result.penaltyAmount).toBe(5_000); // 5% of 100k
+      assert.equal(result.principal, 100_000);
+      assert.equal(result.terms, 3);
+      assert.equal((result.weeklySchedule).length, 12);
+      assert.equal(result.principalAmount, 100_000);
+      assert.equal(result.penaltyAmount, 5_000); // 5% of 100k
     });
 
     it("calculates correct weekly amounts: 1% → 2% → 2.5%", () => {
@@ -26,23 +27,23 @@ describe("computeInvoiceLoan", () => {
 
       // Month 1: weeks 1-4 at 1% each
       for (let i = 0; i < 4; i++) {
-        expect(result.weeklySchedule[i].amountDue).toBe(1_000);
-        expect(result.weeklySchedule[i].interestRate).toBe(0.01);
-        expect(result.weeklySchedule[i].month).toBe(1);
+        assert.equal(result.weeklySchedule[i].amountDue, 1_000);
+        assert.equal(result.weeklySchedule[i].interestRate, 0.01);
+        assert.equal(result.weeklySchedule[i].month, 1);
       }
 
       // Month 2: weeks 5-8 at 2% each
       for (let i = 4; i < 8; i++) {
-        expect(result.weeklySchedule[i].amountDue).toBe(2_000);
-        expect(result.weeklySchedule[i].interestRate).toBe(0.02);
-        expect(result.weeklySchedule[i].month).toBe(2);
+        assert.equal(result.weeklySchedule[i].amountDue, 2_000);
+        assert.equal(result.weeklySchedule[i].interestRate, 0.02);
+        assert.equal(result.weeklySchedule[i].month, 2);
       }
 
       // Month 3: weeks 9-12 at 2.5% each
       for (let i = 8; i < 12; i++) {
-        expect(result.weeklySchedule[i].amountDue).toBe(2_500);
-        expect(result.weeklySchedule[i].interestRate).toBe(0.025);
-        expect(result.weeklySchedule[i].month).toBe(3);
+        assert.equal(result.weeklySchedule[i].amountDue, 2_500);
+        assert.equal(result.weeklySchedule[i].interestRate, 0.025);
+        assert.equal(result.weeklySchedule[i].month, 3);
       }
     });
 
@@ -54,7 +55,7 @@ describe("computeInvoiceLoan", () => {
       });
 
       // 4% + 8% + 10% = 22%
-      expect(result.totalInterest).toBe(22_000);
+      assert.equal(result.totalInterest, 22_000);
     });
 
     it("sets principal due 1 week after final interest payment", () => {
@@ -67,7 +68,7 @@ describe("computeInvoiceLoan", () => {
       // Release: Sep 1
       // Week 12 (final interest): Sep 1 + 12*7 = Nov 24
       // Principal due: Sep 1 + 13*7 = Dec 1
-      expect(result.principalDueDate).toBe("2026-12-01");
+      assert.equal(result.principalDueDate, "2026-12-01");
     });
 
     it("generates correct weekly due dates (7 day intervals)", () => {
@@ -78,16 +79,16 @@ describe("computeInvoiceLoan", () => {
       });
 
       // Week 1: Sep 1 + 7 = Sep 8
-      expect(result.weeklySchedule[0].dueDate).toBe("2026-09-08");
-      expect(result.weeklySchedule[0].weekNo).toBe(1);
+      assert.equal(result.weeklySchedule[0].dueDate, "2026-09-08");
+      assert.equal(result.weeklySchedule[0].weekNo, 1);
 
       // Week 4: Sep 1 + 28 = Sep 29
-      expect(result.weeklySchedule[3].dueDate).toBe("2026-09-29");
-      expect(result.weeklySchedule[3].weekNo).toBe(4);
+      assert.equal(result.weeklySchedule[3].dueDate, "2026-09-29");
+      assert.equal(result.weeklySchedule[3].weekNo, 4);
 
       // Week 12: Sep 1 + 84 = Nov 24
-      expect(result.weeklySchedule[11].dueDate).toBe("2026-11-24");
-      expect(result.weeklySchedule[11].weekNo).toBe(12);
+      assert.equal(result.weeklySchedule[11].dueDate, "2026-11-24");
+      assert.equal(result.weeklySchedule[11].weekNo, 12);
     });
   });
 
@@ -99,8 +100,8 @@ describe("computeInvoiceLoan", () => {
         releaseDate: new Date("2026-09-01"),
       });
 
-      expect(result.weeklySchedule).toHaveLength(8);
-      expect(result.terms).toBe(2);
+      assert.equal((result.weeklySchedule).length, 8);
+      assert.equal(result.terms, 2);
     });
 
     it("calculates correct interest: 1% + 2% = 12% total", () => {
@@ -113,7 +114,7 @@ describe("computeInvoiceLoan", () => {
       // Month 1: 4 weeks × 1% × 50k = 4 × 500 = 2,000
       // Month 2: 4 weeks × 2% × 50k = 4 × 1,000 = 4,000
       // Total: 6,000 (12% of 50k)
-      expect(result.totalInterest).toBe(6_000);
+      assert.equal(result.totalInterest, 6_000);
     });
 
     it("sets principal due at week 9", () => {
@@ -126,7 +127,7 @@ describe("computeInvoiceLoan", () => {
       // Release: Sep 1
       // Week 8 (final): Sep 1 + 8*7 = Oct 27
       // Principal due: Sep 1 + 9*7 = Nov 3
-      expect(result.principalDueDate).toBe("2026-11-03");
+      assert.equal(result.principalDueDate, "2026-11-03");
     });
   });
 
@@ -138,8 +139,8 @@ describe("computeInvoiceLoan", () => {
         releaseDate: new Date("2026-09-01"),
       });
 
-      expect(result.weeklySchedule).toHaveLength(4);
-      expect(result.terms).toBe(1);
+      assert.equal((result.weeklySchedule).length, 4);
+      assert.equal(result.terms, 1);
     });
 
     it("calculates correct interest: 1% × 4 = 4% total", () => {
@@ -150,7 +151,7 @@ describe("computeInvoiceLoan", () => {
       });
 
       // 4 weeks × 1% × 25k = 4 × 250 = 1,000
-      expect(result.totalInterest).toBe(1_000);
+      assert.equal(result.totalInterest, 1_000);
     });
 
     it("sets principal due at week 5", () => {
@@ -163,39 +164,36 @@ describe("computeInvoiceLoan", () => {
       // Release: Sep 1
       // Week 4 (final): Sep 1 + 4*7 = Sep 29
       // Principal due: Sep 1 + 5*7 = Oct 6
-      expect(result.principalDueDate).toBe("2026-10-06");
+      assert.equal(result.principalDueDate, "2026-10-06");
     });
   });
 
   describe("validation", () => {
     it("throws on terms < 1", () => {
-      expect(() =>
+      assert.throws(() =>
         computeInvoiceLoan({
           principal: 100_000,
           terms: 0,
           releaseDate: new Date("2026-09-01"),
-        }),
-      ).toThrow("Invoice financing terms must be 1, 2, or 3 months");
+        }), new RegExp("Invoice financing terms must be 1, 2, or 3 months"));
     });
 
     it("throws on terms > 3", () => {
-      expect(() =>
+      assert.throws(() =>
         computeInvoiceLoan({
           principal: 100_000,
           terms: 4,
           releaseDate: new Date("2026-09-01"),
-        }),
-      ).toThrow("Invoice financing terms must be 1, 2, or 3 months");
+        }), new RegExp("Invoice financing terms must be 1, 2, or 3 months"));
     });
 
     it("throws on non-integer terms", () => {
-      expect(() =>
+      assert.throws(() =>
         computeInvoiceLoan({
           principal: 100_000,
           terms: 2.5,
           releaseDate: new Date("2026-09-01"),
-        }),
-      ).toThrow("Invoice financing terms must be 1, 2, or 3 months");
+        }), new RegExp("Invoice financing terms must be 1, 2, or 3 months"));
     });
   });
 
@@ -210,9 +208,9 @@ describe("computeInvoiceLoan", () => {
         releaseDate: new Date("2026-09-01"),
       });
 
-      expect(result.weeklySchedule[0].amountDue).toBe(1); // 1% of 100
-      expect(result.weeklySchedule[4].amountDue).toBe(2); // 2% of 100
-      expect(result.weeklySchedule[8].amountDue).toBe(2.5); // 2.5% of 100
+      assert.equal(result.weeklySchedule[0].amountDue, 1); // 1% of 100
+      assert.equal(result.weeklySchedule[4].amountDue, 2); // 2% of 100
+      assert.equal(result.weeklySchedule[8].amountDue, 2.5); // 2.5% of 100
     });
 
     it("accumulates interest with half-up", () => {
@@ -223,7 +221,7 @@ describe("computeInvoiceLoan", () => {
       });
 
       // 4×1 + 4×2 + 4×2.5 = 4 + 8 + 10 = 22
-      expect(result.totalInterest).toBe(22);
+      assert.equal(result.totalInterest, 22);
     });
 
     it("rounds a genuinely fractional-centavo amount up (true half-up case)", () => {
@@ -236,7 +234,7 @@ describe("computeInvoiceLoan", () => {
         releaseDate: new Date("2026-09-01"),
       });
 
-      expect(result.weeklySchedule[0].amountDue).toBe(1.02);
+      assert.equal(result.weeklySchedule[0].amountDue, 1.02);
     });
   });
 
@@ -248,7 +246,7 @@ describe("computeInvoiceLoan", () => {
         releaseDate: new Date("2026-09-01"),
       });
 
-      expect(result.penaltyAmount).toBe(5_000); // 5% of 100k
+      assert.equal(result.penaltyAmount, 5_000); // 5% of 100k
     });
 
     it("rounds a genuinely fractional-centavo penalty up (true half-up case)", () => {
@@ -260,7 +258,7 @@ describe("computeInvoiceLoan", () => {
         releaseDate: new Date("2026-09-01"),
       });
 
-      expect(result.penaltyAmount).toBe(5.08);
+      assert.equal(result.penaltyAmount, 5.08);
     });
   });
 });

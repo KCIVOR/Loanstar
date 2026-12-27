@@ -1,0 +1,32 @@
+{
+  "origin": "https://loanstar.vercel.app",
+  "checkedAt": "2026-12-26T16:38:45.166Z",
+  "role": "authorized Super Admin",
+  "checks": [
+    {
+      "check": "/api/csa/applications",
+      "status": 200,
+      "parseable": true
+    },
+    {
+      "check": "/api/lra/queue",
+      "status": 200,
+      "parseable": true
+    },
+    {
+      "check": "csa application load and reload",
+      "status": 200,
+      "matchingRecord": true,
+      "computationPresent": true,
+      "readOnly": true
+    },
+    {
+      "check": "lra application load and reload",
+      "status": 200,
+      "matchingRecord": true,
+      "computationPresent": true,
+      "readOnly": true
+    }
+  ],
+  "loanMutationsPerformed": false
+}

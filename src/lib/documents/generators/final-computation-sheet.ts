@@ -7,8 +7,10 @@ import { buildDeductionBreakdownRows } from "@/lib/computation/deduction-breakdo
 import type { OtherDeductions } from "@/lib/computation/types";
 import { seafarerBorrowerTypeLabel, type SeafarerBorrowerType } from "@/lib/computation/seafarer-borrower-type";
 import { renderAndStore, type RenderedDocumentResult } from "@/lib/documents/render-store";
+import { loadBlriContext } from "@/lib/lra/blri-data";
+import { buildReleaseTemplateContext, looseDateSlash } from "@/lib/lra/template-context";
 
-import { COMPANY_NAME, formatDate, formatMoney, joinAddress } from "./shared";
+import { COMPANY_NAME, formatMoney, joinAddress } from "./shared";
 
 /** The subset of computation figures the sheet compares. */
 export type ComputationFigures = {
@@ -30,6 +32,62 @@ export function buildBorrowerTypeRow(original: SeafarerBorrowerType | null | und
 
 function pct(rate: number): string {
   return `${(rate * 100).toFixed(2)}%`;
+}
+
+/**
+ * "Disclosed to" line, upper case like the calculators print it. SF Calculator
+ * (AX24): borrower and co-borrower. Calculator SME (AY24): the representative(s)
+ * (falls back to the company when none is captured).
+ */
+export function buildDisclosedTo(input: {
+  smeLayout: boolean;
+  borrowerName: string;
+  coBorrowerName: string;
+  clientName: string;
+  borrowerRepresentative: string;
+}): string {
+  const names = input.smeLayout
+    ? [input.borrowerRepresentative.trim() || input.clientName.trim()]
+    : [input.borrowerName.trim(), input.coBorrowerName.trim()];
+  return names.filter(Boolean).join(" and ").toUpperCase();
+}
+
+/** Calculator "entry" cell (C3): RELOAN for the RELOAN loan types, otherwise FRESH. Blank without a loan type. */
+export function loanEntryTypeFor(loanTypeName: string | null | undefined): string {
+  const name = (loanTypeName ?? "").trim();
+  if (!name) return "";
+  return /^reloan\b/i.test(name) ? "RELOAN" : "FRESH";
+}
+
+/**
+ * Header values the client's printed sheet shows that the release context does
+ * not carry: "Loan Entry Type" (the calculator's print sheet shows its entry
+ * cell: RELOAN for a reloan type, otherwise FRESH), the Co-Borrower name(s) from the application, the
+ * long date ("November 13, 2026") and four-digit-year payment dates.
+ */
+export function buildSheetHeaderFields(input: {
+  loanTypeName?: string | null;
+  coBorrowers?: Array<{ fullName?: string | null }> | null;
+  today: Date;
+  firstPaymentDate?: string | null;
+  paymentEnds?: string | null;
+}): {
+  loanEntryType: string;
+  coBorrowerName: string;
+  todayDate: string;
+  firstPaymentDate: string;
+  paymentEnds: string;
+} {
+  return {
+    loanEntryType: loanEntryTypeFor(input.loanTypeName),
+    coBorrowerName: (input.coBorrowers ?? [])
+      .map((c) => (c?.fullName ?? "").trim())
+      .filter(Boolean)
+      .join("; "),
+    todayDate: input.today.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
+    firstPaymentDate: looseDateSlash(input.firstPaymentDate),
+    paymentEnds: looseDateSlash(input.paymentEnds),
+  };
 }
 
 /**
@@ -92,6 +150,34 @@ export function buildDeductionRows(
   }));
 }
 
+/**
+ * Two figures the client's printed sheet shows that no other document has:
+ * "Loan Desired" (the principal less Processing Fee, Notary, Admin and Doc
+ * Stamp; 65,939.43 -> 61,055.03 on the client's sample; SME admin cost sits
+ * outside the fee bundle, so it is not subtracted there) and the borrower type
+ * line (SEAFARER / SME / INDIVIDUAL).
+ */
+export function buildFinalSheetFields(input: {
+  principal: number;
+  processingFee?: number | null;
+  notaryFee?: number | null;
+  adminCost?: number | null;
+  docStamp?: number | null;
+  segment: string;
+}): { computationLoanDesired: string; borrowerSegmentLabel: string } {
+  const cents = (v: number | null | undefined) => Math.round((v ?? 0) * 100);
+  const desired =
+    cents(input.principal) -
+    cents(input.processingFee) -
+    cents(input.notaryFee) -
+    (input.segment === "seafarer" ? cents(input.adminCost) : 0) -
+    cents(input.docStamp);
+  return {
+    computationLoanDesired: formatMoney(desired / 100),
+    borrowerSegmentLabel: input.segment === "sme" ? "SME" : input.segment === "individual" ? "INDIVIDUAL" : "SEAFARER",
+  };
+}
+
 function toFigures(c: ReturnType<typeof mapComputationRow>): ComputationFigures {
   return {
     principal: c.principal,
@@ -105,16 +191,15 @@ function toFigures(c: ReturnType<typeof mapComputationRow>): ComputationFigures 
 }
 
 /**
- * Generate the Final Computation Sheet for an application: original (earliest
- * version) vs renegotiated (active version, when it differs) and store it as a
+ * Generate the Final Computation Sheet for an application from its active
+ * computation (the client's original single-column layout) and store it as a
  * rendered_documents row (module = release_lra). replaceUnsigned keeps one live
  * sheet per application.
  */
-export async function generateFinalComputationSheet(
+export async function loadFinalComputationSheetContext(
   supabase: SupabaseClient,
-  params: { applicationId: string; actorId: string },
-): Promise<RenderedDocumentResult> {
-  const { applicationId, actorId } = params;
+  applicationId: string,
+): Promise<Record<string, unknown>> {
 
   const { data: rows, error } = await supabase
     .from("computations")
@@ -127,14 +212,12 @@ export async function generateFinalComputationSheet(
     throw new Error("No computation found for this application");
   }
 
-  const original = mapComputationRow(rows[0]!);
   const activeRaw = rows.find((r) => r.is_active) ?? rows.at(-1)!;
   const active = mapComputationRow(activeRaw);
-  const renegotiated = active.version !== original.version ? active : null;
 
   const { data: app, error: appError } = await supabase
     .from("loan_applications")
-    .select("application_no, segment, borrowers (*)")
+    .select("application_no, segment, co_borrowers, borrowers (*)")
     .eq("id", applicationId)
     .single();
   if (appError || !app) throw new Error("Application not found");
@@ -154,32 +237,89 @@ export async function generateFinalComputationSheet(
   );
   const performerNames = await resolvePerformerNames(supabase, performerIds);
 
+  // The client's original single-column layout: every figure comes from the
+  // loan's active computation (no original-vs-renegotiated comparison). The
+  // flat keys are the same ones the release documents use, so a Word template
+  // can bind them directly.
+  const blri = await loadBlriContext(supabase, applicationId);
+  const releaseContext = buildReleaseTemplateContext(
+    blri,
+    {
+      netReleased: active.netReleased,
+      releaseDate: active.releaseDate,
+      addonMonths: active.addonMonths,
+      interestRate: active.interestRate,
+      loanTypeName: active.loanTypeName,
+      seafarerBorrowerType: active.seafarerBorrowerType,
+      paymentFrequency: active.paymentFrequency,
+      processingFee: active.processingFee,
+      securityFee: active.securityFee,
+      docStamp: active.docStamp,
+      adminCost: active.adminCost,
+      notaryFee: active.notaryFee,
+    },
+    borrower,
+    "without_pdc",
+    { segment: (app.segment as "seafarer" | "sme" | "individual") ?? "seafarer", collateralType: "none" },
+  );
+
+  const rel = releaseContext as Record<string, unknown>;
+  const headerFields = buildSheetHeaderFields({
+    loanTypeName: active.loanTypeName,
+    coBorrowers: Array.isArray(app.co_borrowers) ? (app.co_borrowers as Array<{ fullName?: string | null }>) : [],
+    today: new Date(),
+    firstPaymentDate: rel.firstPaymentDate as string | undefined,
+    paymentEnds: rel.paymentEnds as string | undefined,
+  });
+  const borrowerFullName = [borrower.firstName, borrower.lastName].filter(Boolean).join(" ");
+
   const context = {
+    ...releaseContext,
+    ...buildFinalSheetFields({
+      principal: active.principal,
+      processingFee: active.processingFee,
+      notaryFee: active.notaryFee,
+      adminCost: active.adminCost,
+      docStamp: active.docStamp,
+      segment: app.segment as string,
+    }),
     companyName: COMPANY_NAME,
-    borrowerName: [borrower.firstName, borrower.lastName].filter(Boolean).join(" "),
+    borrowerName: borrowerFullName,
     borrowerNo: borrower.borrowerNo,
     address: joinAddress(borrower.presentAddress),
     loanAccountNo: (app.application_no as string) ?? "",
     loanType: active.loanTypeName ?? "",
     seafarerBorrowerType: isSeafarer ? active.seafarerBorrowerType ?? "" : "",
-    todayDate: formatDate(new Date()),
+    ...headerFields,
+    // SME and Individual loans are computed on Calculator SME.xlsm, whose print
+    // sheet differs from the SF one; the template carries both layouts.
+    isSmeLayout: !isSeafarer,
+    disclosedTo: buildDisclosedTo({
+      smeLayout: !isSeafarer,
+      borrowerName: borrowerFullName,
+      coBorrowerName: headerFields.coBorrowerName,
+      clientName: String(rel.clientName ?? ""),
+      borrowerRepresentative: String(rel.borrowerRepresentative ?? ""),
+    }),
     preparedBy: active.computedBy ? (performerNames.get(active.computedBy) ?? "") : "",
     checkedBy: "",
     approvedBy: active.signedBy ? (performerNames.get(active.signedBy) ?? "") : "",
     computationRows: [
-      ...(isSeafarer ? [buildBorrowerTypeRow(original.seafarerBorrowerType,
-        renegotiated ? renegotiated.seafarerBorrowerType : undefined)] : []),
-      ...buildFinalComputationRows(
-        toFigures(original),
-        renegotiated ? toFigures(renegotiated) : null,
-      ),
-      ...buildDeductionRows(
-        original.otherDeductions,
-        renegotiated?.otherDeductions,
-        renegotiated !== null,
-      ),
+      ...(isSeafarer ? [buildBorrowerTypeRow(active.seafarerBorrowerType)] : []),
+      ...buildFinalComputationRows(toFigures(active), null),
+      ...buildDeductionRows(active.otherDeductions, null, false),
     ],
   };
+
+  return context;
+}
+
+export async function generateFinalComputationSheet(
+  supabase: SupabaseClient,
+  params: { applicationId: string; actorId: string },
+): Promise<RenderedDocumentResult> {
+  const { applicationId, actorId } = params;
+  const context = await loadFinalComputationSheetContext(supabase, applicationId);
 
   return renderAndStore(supabase, {
     slug: "final_computation_sheet",

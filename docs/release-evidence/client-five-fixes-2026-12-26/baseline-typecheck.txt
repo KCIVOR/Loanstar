@@ -1,0 +1,22 @@
+src/lib/account/__tests__/preferences-phase4.test.mts(70,37): error TS2339: Property 'notifications' does not exist on type '{ timezone: string; }'.
+src/lib/account/__tests__/preferences.test.mts(59,20): error TS2638: Type '{}' may represent a primitive value, which is not permitted as the right operand of the 'in' operator.
+src/lib/ar/__tests__/initialize-ar-account.test.mts(58,31): error TS2339: Property 'masterlist_id' does not exist on type 'never'.
+src/lib/ar/__tests__/initialize-ar-account.test.mts(59,38): error TS2339: Property 'processed_at' does not exist on type 'never'.
+src/lib/ar/__tests__/schedule.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/cig/__tests__/field-visit.test.mts(83,3): error TS2322: Type '{ id: string; loanApplicationId: string; fieldCompletenessOk: boolean | null; fieldCompletenessNotes: string | null; biIdentityConfirmed: boolean | null; biPurposeConfirmed: boolean | null; ... 36 more ...; forwardedAt: string | null; }' is not assignable to type 'VerificationRecord'.
+  Types of property 'cmInspection' are incompatible.
+    Type 'CmInspection | null | undefined' is not assignable to type 'CmInspection | null'.
+      Type 'undefined' is not assignable to type 'CmInspection | null'.
+src/lib/cig/__tests__/queue.test.mts(21,3): error TS2741: Property 'segment' is missing in type '{ id: string; applicationNo: string; status: string; endorsedAt: string | null; createdAt: string; borrower: { borrowerNo: string; firstName: string; middleName: string | null; lastName: string; email: string; } | null; isRevision: boolean; callbackOverdueAt: string | null; }' but required in type 'CigQueueItem'.
+src/lib/cig/__tests__/sequence.test.mts(28,3): error TS2322: Type '{ id: string; loanApplicationId: string; fieldCompletenessOk: boolean | null; fieldCompletenessNotes: string | null; biIdentityConfirmed: boolean | null; biPurposeConfirmed: boolean | null; ... 36 more ...; forwardedAt: string | null; }' is not assignable to type 'VerificationRecord'.
+  Types of property 'cmInspection' are incompatible.
+    Type 'CmInspection | null | undefined' is not assignable to type 'CmInspection | null'.
+      Type 'undefined' is not assignable to type 'CmInspection | null'.
+src/lib/computation/__tests__/discount-units.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/computation/__tests__/invoice.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/csa/__tests__/change-owner-contract.test.mts(32,28): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+src/lib/ledger/__tests__/account-ledger-overflow.test.mts(27,80): error TS1501: This regular expression flag is only available when targeting 'es2018' or later.
+src/lib/ledger/__tests__/account-ledger-overflow.test.mts(31,73): error TS1501: This regular expression flag is only available when targeting 'es2018' or later.
+src/lib/legacy-import/__tests__/active-import.test.mts(46,45): error TS2322: Type 'unknown[]' is not assignable to type 'CellValue[]'.
+  Type 'unknown' is not assignable to type 'CellValue'.
+src/lib/lra/__tests__/blri-f2.test.mts(56,5): error TS2740: Type '{ id: string; loanApplicationId: string; version: number; inputMode: "NET_SARADO"; seafarerBorrowerType: null; inputAmount: number; terms: number; addonMonths: number; pfRate: number; interestRate: number; ... 27 more ...; createdAt: string; }' is missing the following properties from type '{ id: string; loanApplicationId: string; version: number; inputMode: InputMode; seafarerBorrowerType: SeafarerBorrowerType | null; inputAmount: number; ... 38 more ...; createdAt: string; }': originationDiscounts, adminRate, chattelRate, chattelFee, and 3 more.

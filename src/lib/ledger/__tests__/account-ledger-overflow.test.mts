@@ -24,11 +24,11 @@ describe("AccountLedger overflow containment", () => {
 
     assert.match(
       css,
-      /\.table-wrap\.is-ledger\s*\{[^}]*min-width:\s*0;[^}]*max-width:\s*100%;/s,
+      /\.table-wrap\.is-ledger\s*\{[^}]*min-width:\s*0;[^}]*max-width:\s*100%;/,
     );
     assert.match(
       css,
-      /\.table-wrap\.is-ledger table\.tbl\s*\{[^}]*min-width:\s*1060px;/s,
+      /\.table-wrap\.is-ledger table\.tbl\s*\{[^}]*min-width:\s*1060px;/,
     );
   });
 

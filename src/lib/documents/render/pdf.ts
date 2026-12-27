@@ -4,6 +4,7 @@ import type { TDocumentDefinitions } from "pdfmake/interfaces";
 
 import { makeDeterministic } from "./deterministic";
 import { getPrinter } from "./fonts";
+import { getLogoDataUri } from "./logo-asset";
 
 // `makeDeterministic` moved to ./deterministic (shared with the Gotenberg path);
 // behaviour for pdfmake output is byte-identical to the previous inline version.
@@ -60,7 +61,14 @@ export function htmlToPdf(
   customDefaultStyles?: Record<string, unknown>,
 ): Promise<Uint8Array> {
   const { window } = new JSDOM("");
-  const content = htmlToPdfmake(html, {
+  // Published source-faithful forms use the same bundled logo.png filename
+  // as Gotenberg's asset attachment. pdfmake needs those bytes embedded;
+  // otherwise it tries to open a nonexistent logo.png in the working folder.
+  const logo = getLogoDataUri();
+  const resolvedHtml = logo
+    ? html.replace(/(<img\b[^>]*\bsrc\s*=\s*["'])(?:\.\/)?logo\.png(["'])/gi, `$1${logo}$2`)
+    : html;
+  const content = htmlToPdfmake(resolvedHtml, {
     window,
     // Merges over html-to-pdfmake's built-in per-tag defaults (undefined = leave
     // them untouched, i.e. the legacy byte-for-byte path).

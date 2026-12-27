@@ -1,0 +1,20 @@
+Borrower No.  QA5-BR-20261226
+QA BORROWERBorrower's Name : Loan Entry Type : FRESH
+Date : December 26, 2026 Borrower Type : Business Loan
+Representative : Position :
+LOAN INFORMATION
+TERMS / INTEREST DEDUCTION SUMMARY
+Terms 6 Processing Fee 7,092.80 Total Loan Amount 119,340.00
+Monthly Amort. 19,890.00 Notary Fee 97.20 Total Interest 11,340.00
+Interest Rate 1.75% Other Loan Principal Loan 108,000.00
+Processing Fee 7,092.80 Account Opening 4,250.00
+Interest 11,340.00 Security Fee 0.00 Total Deduction 54,030.00
+Add-on Interest 0.00 Admin Cost 2,000.00
+Payment Start 08/10/2026 Doc. Stamp 810.00
+Payment End 01/10/2027 Previous Loan
+Processing Fee Rate 9.26% Advance Payment 39,780.00
+Admin Cost Rate 1.852% Chattel Mortgage Fee
+NET DESIRED 53,970.00 TOTAL 54,030.00 NET LOAN AMOUNT 53,970.00
+Prepared By: Approved By: Disclosed to:
+QA BORROWERUAT CSA QA Five Fixes
+BorrowerRemarks:

@@ -1,0 +1,82 @@
+[
+  {
+    "segment": "SF",
+    "pages": 2,
+    "pageSize": [
+      595.28,
+      841.89
+    ],
+    "amountColumnBounds": [
+      495.74,
+      554.78
+    ],
+    "checks": [
+      {
+        "label": "Advance",
+        "amount": "39,319.50",
+        "labelTop": 387.226,
+        "amountTop": 387.226,
+        "amountBounds": [
+          500.24,
+          544.72
+        ],
+        "insideLastColumn": true,
+        "correctRow": true
+      },
+      {
+        "label": "Opening",
+        "amount": "4,800.00",
+        "labelTop": 415.726,
+        "amountTop": 415.726,
+        "amountBounds": [
+          500.24,
+          539.16
+        ],
+        "insideLastColumn": true,
+        "correctRow": true
+      }
+    ],
+    "allPagesVisuallyReviewed": true,
+    "shiftReproduced": false
+  },
+  {
+    "segment": "SME",
+    "pages": 2,
+    "pageSize": [
+      595.28,
+      841.89
+    ],
+    "amountColumnBounds": [
+      495.74,
+      554.78
+    ],
+    "checks": [
+      {
+        "label": "Advance",
+        "amount": "39,780.00",
+        "labelTop": 387.226,
+        "amountTop": 387.226,
+        "amountBounds": [
+          500.24,
+          544.72
+        ],
+        "insideLastColumn": true,
+        "correctRow": true
+      },
+      {
+        "label": "Opening",
+        "amount": "4,250.00",
+        "labelTop": 415.726,
+        "amountTop": 415.726,
+        "amountBounds": [
+          500.24,
+          539.16
+        ],
+        "insideLastColumn": true,
+        "correctRow": true
+      }
+    ],
+    "allPagesVisuallyReviewed": true,
+    "shiftReproduced": false
+  }
+]

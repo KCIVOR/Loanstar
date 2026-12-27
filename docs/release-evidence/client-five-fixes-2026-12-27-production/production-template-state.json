@@ -1,0 +1,60 @@
+{
+  "templates": [
+    {
+      "id": "ea55a3bf-c0c4-4a36-9af9-8a27ec1a9ce0",
+      "slug": "final_computation_sheet",
+      "format": "docx",
+      "status": "published",
+      "version": 2
+    },
+    {
+      "id": "b1907ebb-0dd6-4e1a-a57e-7ba4e9bb6ad7",
+      "slug": "final_computation_sheet",
+      "format": "html",
+      "status": "archived",
+      "version": 1
+    },
+    {
+      "id": "a899f6bb-25f5-4f7c-9d56-7ff0c9453c1b",
+      "slug": "disclosure_statement",
+      "format": "docx",
+      "status": "published",
+      "version": 13
+    },
+    {
+      "id": "c0efbbde-4f87-41ad-b7a6-3cc9bf2b6953",
+      "slug": "disclosure_statement",
+      "format": "docx",
+      "status": "archived",
+      "version": 12
+    },
+    {
+      "id": "68837c27-468e-46e5-9448-d4595fcd89d5",
+      "slug": "check_voucher",
+      "format": "docx",
+      "status": "published",
+      "version": 4
+    },
+    {
+      "id": "98133439-61e5-4974-8344-37befca61d61",
+      "slug": "cash_voucher",
+      "format": "docx",
+      "status": "published",
+      "version": 5
+    }
+  ],
+  "publicationAudit": [
+    {
+      "at": "2026-12-26T16:37:16.411066+00:00",
+      "action": "update",
+      "status": "published",
+      "entityId": "a899f6bb-25f5-4f7c-9d56-7ff0c9453c1b"
+    },
+    {
+      "at": "2026-12-26T16:37:06.405235+00:00",
+      "action": "update",
+      "status": "published",
+      "entityId": "ea55a3bf-c0c4-4a36-9af9-8a27ec1a9ce0"
+    }
+  ]
+}

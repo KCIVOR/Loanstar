@@ -31,6 +31,15 @@ export function computationConfirmState(input: {
 }): ComputationConfirmState {
   const negotiationStatus = input.negotiationStatus ?? null;
 
+  // A CSA counteroffer keeps the negotiation at pending_disclosure while the
+  // Committee decides again: nothing is approved yet, so say nothing.
+  if (
+    negotiationStatus === "pending_disclosure" &&
+    input.applicationStatus !== "approved"
+  ) {
+    return "hidden";
+  }
+
   const waitingForDisclosure =
     negotiationStatus === "pending_disclosure" ||
     (input.applicationStatus === "approved" && !negotiationStatus);

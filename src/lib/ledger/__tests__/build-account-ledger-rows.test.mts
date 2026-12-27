@@ -618,6 +618,8 @@ describe("mapScheduleRowForLedger (2026-08-31 — the one shared DB-row-to-ledge
       dueDate: "2026-09-30",
       target: 33224.4,
       amountPaid: 0,
+      advancePaid: 0,
+      advancePaidAt: null,
       penalty: 50,
       discount: 1544.4,
       // Collector Discount fields (feature-collector-discount-implementation-plan.md,
@@ -1425,5 +1427,31 @@ describe("buildAccountLedgerRows — per-month remaining columns (This month / P
     assert.equal(opening?.penaltyRemaining, null);
     assert.equal(moveRow?.monthRemaining, null);
     assert.equal(moveRow?.penaltyRemaining, null);
+  });
+});
+
+describe("advance-paid installments", () => {
+  it("shows the advance as a credit so the balance stays opening debit minus credits", () => {
+    const rows = buildAccountLedgerRows({
+      openingDebit: 2000,
+      schedules: [
+        { id: "a1", dueDate: "2026-08-10", target: 1000, penalty: 0, installmentNo: 1, status: "paid", amountPaid: 1000, advancePaid: 1000, advancePaidAt: "2026-07-10" },
+        { id: "a2", dueDate: "2026-09-10", target: 1000, penalty: 0, installmentNo: 2, status: "pending" },
+      ],
+      payments: [],
+    });
+    const totals = rows.at(-1);
+    assert.equal(totals?.kind, "totals");
+    assert.equal(totals?.credit, 1000);
+    assert.equal(totals?.balance, 1000);
+    const credit = rows.find((r) => r.kind === "payment");
+    assert.equal(credit?.credit, 1000);
+    assert.equal(credit?.scheduleId, "a1");
+  });
+  it("maps the advance columns from a raw schedule row", () => {
+    const mapped = mapScheduleRowForLedger({ id: "x", installment_no: 1, due_date: "2026-08-10", amount_due: 500, advance_paid_amount: "500.00", paid_at: "2026-07-10" });
+    assert.equal(mapped.advancePaid, 500);
+    assert.equal(mapped.advancePaidAt, "2026-07-10");
+    assert.ok(AMORTIZATION_SCHEDULE_LEDGER_COLUMNS.includes("advance_paid_amount"));
   });
 });

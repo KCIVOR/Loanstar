@@ -96,6 +96,7 @@ const overrideSchema = z.object({
         )
         .optional(),
       advancePayment: z.number().min(0).optional(),
+      advanceMonths: z.number().int().min(0).optional(),
       previousLoanBalance: z.number().min(0).optional(),
       accountOpening: z.number().min(0).optional(),
     })

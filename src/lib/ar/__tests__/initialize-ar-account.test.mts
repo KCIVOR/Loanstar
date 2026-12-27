@@ -8,8 +8,33 @@ import {
 } from "../masterlist";
 
 describe("initializeArAccount", () => {
+  it("rejects an underfunded saved advance before creating an AR account", async () => {
+    const writes: string[] = [];
+    const client = {
+      from(table: string) {
+        const query = {
+          select: () => query, eq: () => query, order: () => query, limit: () => query,
+          insert: () => { writes.push(table); return query; },
+          single: async () => ({ error: null, data: table === "loan_applications"
+            ? { id: "app", borrower_id: "borrower", segment: "sme", borrowers: null }
+            : {} }),
+          maybeSingle: async () => ({ error: null, data: table === "masterlist" ? null : {
+            id: "comp", loan_application_id: "app", input_mode: "PRINCIPAL",
+            principal: 1000, total_loan: 1200, total_interest: 200, gross_total_interest: 200,
+            monthly_amortization: 200, terms: 6, addon_months: 0, payment_frequency: "monthly",
+            release_date: "2026-12-01", first_payment_date: "2027-01-01",
+            other_deductions: { advanceMonths: 1, advancePayment: 199.99 },
+          } }),
+        };
+        return query;
+      },
+    };
+    await assert.rejects(initializeArAccount(client as never, "app", "release"), /Advance payment must equal 200\.00/);
+    assert.deepEqual(writes, []);
+  });
+
   it("marks ar_queue processed when the masterlist row already exists", async () => {
-    let queueUpdate: Record<string, unknown> | null = null;
+    const queueUpdates: Record<string, unknown>[] = [];
 
     const supabase = {
       from(table: string) {
@@ -32,7 +57,7 @@ describe("initializeArAccount", () => {
         if (table === "ar_queue") {
           return {
             update(payload: Record<string, unknown>) {
-              queueUpdate = payload;
+              queueUpdates.push(payload);
               return {
                 eq() {
                   return {
@@ -55,8 +80,8 @@ describe("initializeArAccount", () => {
     );
 
     assert.deepEqual(result, { masterlistId: "ml-1", created: false });
-    assert.equal(queueUpdate?.masterlist_id, "ml-1");
-    assert.equal(typeof queueUpdate?.processed_at, "string");
+    assert.equal(queueUpdates[0]?.masterlist_id, "ml-1");
+    assert.equal(typeof queueUpdates[0]?.processed_at, "string");
   });
 });
 

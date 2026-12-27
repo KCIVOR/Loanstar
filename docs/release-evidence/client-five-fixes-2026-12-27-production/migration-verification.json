@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "CHECK ((advance_paid_amount >= (0)::numeric))"
+  ],
+  "column": {
+    "data_type": "numeric",
+    "is_nullable": "NO",
+    "numeric_scale": 2,
+    "column_default": "0",
+    "numeric_precision": 14
+  },
+  "project": "acopcwlhkovssjnrqygk",
+  "function": {
+    "config": [
+      "search_path=\"\""
+    ],
+    "invoker": true,
+    "anonExecute": false,
+    "serviceExecute": true,
+    "authenticatedExecute": false
+  },
+  "receipts": [
+    {
+      "name": "advance_paid_installments",
+      "version": "20261226160124"
+    },
+    {
+      "name": "atomic_csa_counteroffer",
+      "version": "20261226160126"
+    }
+  ],
+  "settings": {
+    "sms_enabled": false,
+    "email_enabled": true,
+    "doc_render_engine": "chromium"
+  }
+}

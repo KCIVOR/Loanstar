@@ -1,0 +1,28 @@
+[
+  {
+    "name": "SF-DISCLOSED",
+    "id": "d9b8244c-348b-45b2-97aa-22bca9f72c4b",
+    "source": "awaiting_confirmation",
+    "after": "for_approval",
+    "amountInputUnchanged": "100000",
+    "principal": 100000,
+    "netBefore": 45564.98,
+    "netAfter": 45464.98,
+    "accountOpening": 4600,
+    "advance": 38000,
+    "months": 2
+  },
+  {
+    "name": "SME-ONLINE",
+    "id": "37dd736c-2a24-47a7-a6d1-1a64d6b31ebb",
+    "source": "negotiating_terms",
+    "after": "for_approval",
+    "amountInputUnchanged": "100000",
+    "principal": 108000,
+    "netBefore": 53970,
+    "netAfter": 53870,
+    "accountOpening": 4350,
+    "advance": 39780,
+    "months": 2
+  }
+]

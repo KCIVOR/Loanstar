@@ -66,8 +66,8 @@ describe("preferences polish (Phase 4)", () => {
     const { stored, resolved } = preparePreferencesResponse({
       timezone: "Asia/Manila",
     });
-    assert.deepEqual(stored, { timezone: "Asia/Manila" });
     assert.equal("email" in (stored.notifications ?? {}), false);
+    assert.deepEqual(stored, { timezone: "Asia/Manila" });
     assert.equal(resolved.notifications.email, true);
     assert.equal(resolved.notifications.inApp, true);
   });

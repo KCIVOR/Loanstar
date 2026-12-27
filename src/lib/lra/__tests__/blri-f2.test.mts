@@ -86,6 +86,13 @@ test("F2 BLRI data — Del Poso field values match sample", () => {
       releaseDate: "2026-06-10",
       firstPaymentDate: "2026-08-10",
       dueDay: 10,
+      originationDiscounts: null,
+      adminRate: null,
+      chattelRate: null,
+      chattelFee: null,
+      withDsAndNotary: null,
+      paymentFrequency: "monthly",
+      witnessedBy: null,
       lineItems: [
         { key: "processing_fee", label: "Processing Fee", amount: r.processingFee },
         { key: "admin_cost", label: "Admin Cost", amount: r.adminCost },

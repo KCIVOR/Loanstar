@@ -379,7 +379,7 @@ test("SF Loan Information keys: interest split, fee rate, other-deduction cells"
       { label: "Doc Stamp", amount: 480.44, accountCode: "5003014" },
       { label: "Security Fee", amount: 1284.76, accountCode: "2100002" },
       { label: "Notary Fee", amount: 111.34, accountCode: "5003011" },
-      { label: "Advance Payment", amount: 500, accountCode: "" },
+      { label: "Advance Payment", amount: 500, accountCode: "5003015" },
     ],
   };
   const ctx = buildReleaseTemplateContext(
@@ -392,6 +392,10 @@ test("SF Loan Information keys: interest split, fee rate, other-deduction cells"
   assert.equal(ctx.addonInterest, "5,010.30");
   assert.equal(ctx.processingAndOtherFeesRate, "10.19%");
   assert.equal(ctx.advancePaymentDeduction, "500.00");
+  const entries = ctx.accountingEntries as Array<{ description: string; accountCode: string; credit: string }>;
+  const advanceEntry = entries.find((e) => e.accountCode === "5003015");
+  assert.equal(advanceEntry?.description, "Account Receivable - Advance Payment");
+  assert.equal(advanceEntry?.credit, "500.00");
   assert.equal(ctx.otherLoanDeduction, "");
   assert.equal(ctx.previousLoanDeduction, "");
   assert.equal(ctx.accountOpeningDeduction, "");
@@ -499,4 +503,19 @@ test("Loan Information rates follow the calculator: fee / principal loan, three 
     "with_pdc",
   );
   assert.equal(zero.adminCostRate, "0.000%");
+});
+
+test("Disclosure non-finance total includes the printed repayment and account-opening deductions", () => {
+  const blri = {...BLRI, particulars: [
+    {label:"Advance Payment",amount:39780,accountCode:"5003015"},
+    {label:"Account Opening",amount:4250,accountCode:""},
+    {label:"Other Loan (QA)",amount:100,accountCode:""},
+    {label:"Previous Loan Balance",amount:200,accountCode:""},
+  ]};
+  const ctx = buildReleaseTemplateContext(blri, {...COMPUTATION,processingFee:7092.8,adminCost:2000,docStamp:810,notaryFee:97.2}, BORROWER, "without_pdc", {segment:"sme"});
+  assert.equal(ctx.advancePaymentDeduction,"39,780.00");
+  assert.equal(ctx.accountOpeningDeduction,"4,250.00");
+  assert.equal(ctx.otherLoanDeduction,"100.00");
+  assert.equal(ctx.previousLoanDeduction,"200.00");
+  assert.equal(ctx.nonFinanceCharges,"54,330.00");
 });

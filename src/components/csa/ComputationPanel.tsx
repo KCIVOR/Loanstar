@@ -3,6 +3,7 @@
 import {
   FormEvent,
   forwardRef,
+  useCallback,
   useEffect,
   useImperativeHandle,
   useMemo,
@@ -19,6 +20,8 @@ import { fakeComputationInputs } from "@/lib/dev/fake-data";
 import { halfUp } from "@/lib/computation/money";
 import { formatDateLocal } from "@/lib/computation/release-date";
 import { computeOffsetDiscount } from "@/lib/computation/offset-discount";
+import { buildOtherDeductionsPayload } from "@/lib/computation/other-deductions-payload";
+import { monthlyAdvancePayment } from "@/lib/computation/advance-months";
 import {
   Alert,
   Button,
@@ -113,12 +116,15 @@ export type Computation = {
     }>;
     offsets?: Array<{ accountNo: string | null; amount: number; months: number | null }>;
     advancePayment?: number;
+    advanceMonths?: number;
+    previousLoanBalance?: number;
     accountOpening?: number;
   } | null;
   otherDeductionsTotal: number;
   totalDeductions: number;
   netReleased: number;
   totalInterest: number;
+  grossTotalInterest?: number;
   totalLoan: number;
   monthlyAmortization: number;
   releaseDate?: string | null;
@@ -180,6 +186,8 @@ type ComputationPanelProps = {
    * `message` (logged as a negotiation offer note), which this shared panel
    * has no UI of its own for. */
   extraFields?: Record<string, unknown>;
+  /** Replaces the Compute/Recalculate button text (CSA counteroffer). */
+  submitLabel?: string;
   /** SME or Individual — the loan's unified schedule/product choice, decided
    * at intake (loan_applications.payment_schedule) rather than as a free
    * choice here by default. Both segments have access to the full 8-value
@@ -250,7 +258,9 @@ function buildComputationSteps(c: Computation) {
   const principalFormula =
     c.inputMode === "PRINCIPAL"
       ? "Entered directly as the loan principal"
-      : `Solved so Net Released = ₱${formatMoney(c.inputAmount)} (${INPUT_MODE_LABEL[c.inputMode] ?? c.inputMode})`;
+      : c.inputMode === "NET_LESS_SECURITY"
+        ? `₱${formatMoney(c.inputAmount)} plus the PF bundle (${INPUT_MODE_LABEL[c.inputMode]})`
+        : `Solved so Net Released = ₱${formatMoney(c.inputAmount)} (${INPUT_MODE_LABEL[c.inputMode] ?? c.inputMode})`;
 
   return [
     { label: "Principal", formula: principalFormula, value: c.principal },
@@ -389,7 +399,9 @@ export function buildDetailedComputationBreakdown(
           formula:
             c.inputMode === "PRINCIPAL"
               ? "Entered directly as the loan principal"
-              : `Solved so Net Released = ${money(c.inputAmount)} (${INPUT_MODE_LABEL[c.inputMode] ?? c.inputMode})`,
+              : c.inputMode === "NET_LESS_SECURITY"
+                ? `${money(c.inputAmount)} plus the PF bundle (${INPUT_MODE_LABEL[c.inputMode]})`
+                : `Solved so Net Released = ${money(c.inputAmount)} (${INPUT_MODE_LABEL[c.inputMode] ?? c.inputMode})`,
           value: money(c.principal),
         },
       ],
@@ -436,7 +448,13 @@ export function buildDetailedComputationBreakdown(
           value: money(r.amount),
         })),
         ...(od?.advancePayment
-          ? [{ label: "Advance payment", formula: "Deducted upfront at release", value: money(od.advancePayment) }]
+          ? [{
+              label: "Advance payment",
+              formula: od.advanceMonths
+                ? `Deducted upfront at release; first ${od.advanceMonths} month(s) paid`
+                : "Deducted upfront at release",
+              value: money(od.advancePayment),
+            }]
           : []),
         ...(od?.accountOpening
           ? [{ label: "Account opening", formula: "Deducted upfront at release", value: money(od.accountOpening) }]
@@ -545,6 +563,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
       mode = "csa",
       beforeCompute,
       extraFields,
+      submitLabel,
       paymentSchedule: paymentScheduleProp = "monthly",
     }: ComputationPanelProps,
     ref,
@@ -562,7 +581,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
   const [activeLoans, setActiveLoans] = useState<ActiveLoanOption[]>([]);
 
   /** Real remaining installments when known, else the balance÷monthly approximation. */
-  function maxMonthsFor(accountNo: string): number {
+  const maxMonthsFor = useCallback((accountNo: string): number => {
     const match = activeLoans.find((l) => l.loanAccountNo === accountNo);
     if (!match) return 12;
     return Math.min(
@@ -571,7 +590,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
         ? match.remainingInstallments
         : Math.ceil(match.outstandingBalance / (match.monthlyAmortization || 1)),
     );
-  }
+  }, [activeLoans]);
 
   const [inputMode, setInputMode] = useState<
     "NET_SARADO" | "NET_LESS_SECURITY" | "PRINCIPAL"
@@ -667,6 +686,9 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
   >(new Map());
   const [offsetEntries, setOffsetEntries] = useState<OffsetEntry[]>([]);
   const [offsetManualAmount, setOffsetManualAmount] = useState("");
+  const [accountOpening, setAccountOpening] = useState("");
+  const [advancePayment, setAdvancePayment] = useState("");
+  const [advanceMonths, setAdvanceMonths] = useState("");
   const [offsetModalOpen, setOffsetModalOpen] = useState(false);
   const [rateHistoryModalOpen, setRateHistoryModalOpen] = useState(false);
   const [rateHistorySearch, setRateHistorySearch] = useState("");
@@ -733,9 +755,11 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
 
   // Hydrate inputs from the saved active computation so refresh keeps the
   // last calculated loan params instead of blank/default fields.
-  const otherDeductionsKey = JSON.stringify(computation?.otherDeductions ?? null);
-  const originationDiscountsKey = JSON.stringify(computation?.originationDiscounts ?? null);
+  // Value-based snapshot: a parent refresh with identical saved values must
+  // not erase in-progress edits, while any changed saved field must hydrate.
+  const savedComputationKey = JSON.stringify(computation);
   useEffect(() => {
+    const computation = JSON.parse(savedComputationKey) as Computation | null;
     if (!computation) return;
     if (
       computation.inputMode === "NET_SARADO" ||
@@ -800,6 +824,9 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
       setChattelRatePct(String((computation.chattelRate ?? 0) * 100));
     }
     const od = computation.otherDeductions;
+    setAccountOpening(od?.accountOpening ? String(od.accountOpening) : "");
+    setAdvancePayment(od?.advancePayment ? String(od.advancePayment) : "");
+    setAdvanceMonths(od?.advanceMonths ? String(od.advanceMonths) : "");
     if (od?.otherLoans && od.otherLoans.length > 0) {
       setOtherLoanRows(
         od.otherLoans.map((e) => ({
@@ -822,14 +849,25 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
     }
 
     if (od?.offsets && od.offsets.length > 0) {
-      setOffsetEntries(
-        od.offsets.map((e) => ({
-          accountNo: e.accountNo,
-          amount: e.amount,
-          months: e.months ?? 0,
-        })),
-      );
-      setOffsetManualAmount("");
+      if (od.offsets.every((e) => !e.accountNo)) {
+        // Only custom (no linked account) amounts were saved - show them in
+        // the editable amount box, not as read-only chips. Otherwise a saved
+        // custom amount could never be changed or cleared when the borrower
+        // has no active loans (LS-DEF-012).
+        setOffsetEntries([]);
+        setOffsetManualAmount(
+          String(od.offsets.reduce((sum, e) => sum + Number(e.amount), 0)),
+        );
+      } else {
+        setOffsetEntries(
+          od.offsets.map((e) => ({
+            accountNo: e.accountNo,
+            amount: e.amount,
+            months: e.months ?? 0,
+          })),
+        );
+        setOffsetManualAmount("");
+      }
     } else if (od?.offset) {
       if (od.offsetAccountNo) {
         setOffsetEntries([
@@ -844,22 +882,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
       setOffsetEntries([]);
       setOffsetManualAmount("");
     }
-  }, [
-    computation?.id,
-    computation?.inputMode,
-    computation?.seafarerBorrowerType,
-    computation?.inputAmount,
-    computation?.terms,
-    computation?.addonMonths,
-    computation?.loanTypeId,
-    computation?.interestRate,
-    computation?.pfRate,
-    computation?.adminRate,
-    computation?.chattelRate,
-    isRateEditableSegment,
-    otherDeductionsKey,
-    originationDiscountsKey,
-  ]);
+  }, [savedComputationKey, isRateEditableSegment]);
 
   // Pre-fill sme/individual rate inputs from the borrower's most recent past
   // loan when there's no active computation yet (brand-new form) — a
@@ -914,10 +937,9 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
       }),
     );
     // Deliberately excludes offsetEntries/otherLoanRows (this effect writes
-    // them — including them would re-run this on every write it makes) and
-    // maxMonthsFor (recreated each render, but its output only meaningfully
-    // changes when activeLoans does, already a dep below).
-  }, [activeLoans, computation?.id]);
+    // them — including them would re-run this on every write it makes).
+    // maxMonthsFor is stable until the underlying account balances change.
+  }, [activeLoans, computation?.id, maxMonthsFor]);
 
   // -- Other Loan rows -------------------------------------------------
   const usedOtherLoanAccounts = new Set(
@@ -1066,6 +1088,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
     interestRatePct,
     loanTypes,
     selectedLoanTypeId,
+    selectedScheduleType,
     derivedPaymentFrequency,
     dueDay,
     segment,
@@ -1174,7 +1197,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
     rateHistoryPageSafe * RATE_HISTORY_PAGE_SIZE + RATE_HISTORY_PAGE_SIZE,
   );
 
-  function useRateHistoryRow(h: {
+  function applyRateHistoryRow(h: {
     pfRate: number;
     interestRate: number;
     adminRate: number | null;
@@ -1481,14 +1504,17 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
             releaseDate,
             ...(selectedScheduleType === "daily" ? { paymentDate } : {}),
             originationDiscounts: originationDiscountsPayload,
-            ...(otherLoansPayload.length > 0 || offsetsPayload.length > 0
-              ? {
-                  otherDeductions: {
-                    otherLoans: otherLoansPayload,
-                    offsets: offsetsPayload,
-                  },
-                }
-              : {}),
+            ...(() => {
+              const otherDeductions = buildOtherDeductionsPayload({
+                otherLoans: otherLoansPayload,
+                offsets: offsetsPayload,
+                accountOpening,
+                advancePayment,
+                advanceMonths: derivedPaymentFrequency === "monthly" ? advanceMonths : "",
+                saved: computation?.otherDeductions,
+              });
+              return otherDeductions ? { otherDeductions } : {};
+            })(),
             ...(isRateEditableSegment
               ? {
                   ...(interestRatePct.trim()
@@ -2192,6 +2218,87 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
               )}
             </div>
           </div>
+
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div className="rounded-[var(--r-md)] border border-line-soft bg-surface-1 p-3">
+            <Label htmlFor="accountOpening">Account opening</Label>
+            <div className="affix mt-1">
+              <span className="add">₱</span>
+              <Input
+                id="accountOpening"
+                type="number"
+                min="0"
+                step="0.01"
+                value={accountOpening}
+                onChange={(e) => setAccountOpening(e.target.value)}
+                placeholder="0.00"
+                mono
+              />
+            </div>
+            <p className="mt-1 text-[11px] text-ink-400">
+              Fee for opening a new bank account, deducted from proceeds. Leave empty for
+              additional or own-check loans.
+            </p>
+          </div>
+
+          <div className="rounded-[var(--r-md)] border border-line-soft bg-surface-1 p-3">
+            <Label htmlFor="advancePayment">Advance payment</Label>
+            <div className="affix mt-1">
+              <span className="add">₱</span>
+              <Input
+                id="advancePayment"
+                type="number"
+                min="0"
+                step="0.01"
+                value={advancePayment}
+                onChange={(e) => setAdvancePayment(e.target.value)}
+                placeholder="0.00"
+                mono
+              />
+            </div>
+            <p className="mt-1 text-[11px] text-ink-400">
+              Deducted from proceeds. When months are selected, the amount must cover those
+              installments, including any discounts.
+            </p>
+            {derivedPaymentFrequency === "monthly" && (
+              <div className="mt-3">
+                <Label htmlFor="advanceMonths">Months paid in advance</Label>
+                <Input
+                  id="advanceMonths"
+                  type="number"
+                  min="0"
+                  max={Math.max(0, (Number(terms) || 1) - 1)}
+                  step="1"
+                  className="mt-1"
+                  value={advanceMonths}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setAdvanceMonths(value);
+                    const months = Math.max(0, Math.floor(Number(value) || 0));
+                    if (months > 0 && months < (computation?.terms ?? 0) && computation) {
+                      setAdvancePayment(
+                        String(monthlyAdvancePayment({
+                          terms: computation.terms,
+                          advanceMonths: months,
+                          principal: computation.principal,
+                          grossTotalInterest: computation.grossTotalInterest ?? computation.totalInterest,
+                          originationDiscounts: computation.originationDiscounts,
+                        })),
+                      );
+                    }
+                  }}
+                  placeholder="0"
+                  mono
+                />
+                <p className="mt-1 text-[11px] text-ink-400">
+                  The first months of the schedule are marked paid when the loan is released.
+                  Fills the amount from the current schedule, including discounts. If you change
+                  the loan terms, update the advance amount to match before recalculating.
+                </p>
+              </div>
+            )}
+          </div>
+          </div>
         </div>
       </div>
 
@@ -2553,7 +2660,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
                       type="button"
                       variant="ghost"
                       size="sm"
-                      onClick={() => useRateHistoryRow(h)}
+                      onClick={() => applyRateHistoryRow(h)}
                     >
                       Use
                     </Button>
@@ -2594,7 +2701,7 @@ export const ComputationPanel = forwardRef<ComputationPanelHandle, ComputationPa
           block
           disabled={!interviewComplete}
         >
-          {computation ? "Recalculate" : "Compute"}
+          {submitLabel ?? (computation ? "Recalculate" : "Compute")}
         </Button>
       </div>
     </form>

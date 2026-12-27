@@ -1,0 +1,19 @@
+Borrower No.  QA5-BR-20261226
+QA BORROWERBorrower's Name : Loan Entry Type : RELOAN
+Date : December 26, 2026 Borrower Type : SEAFARER
+Co-Borrower Name :
+LOAN INFORMATION
+TERMS / INTEREST DEDUCTION SUMMARY
+Terms 6 Processing Fee 6,000.00 Total Loan Amount 114,000.00
+Monthly Amort. 19,000.00 Notary Fee 100.00 Total Interest 14,000.00
+Interest Rate 1.75% Other Loan Principal Loan 100,000.00
+Processing Fee 6,000.00 Account Opening 4,500.00
+Interest 10,500.00 Security Fee 1,750.00 Total Deduction 54,435.02
+Add-on Interest 3,500.00 Admin Cost 3,643.24
+Payment Start 01/15/2027 Documentary Stamp 441.78
+Payment End 06/15/2027 Previous Loan
+Processing Fee Rate 10.19% Advance Payment 38,000.00
+LOAN DESIRED 89,814.98 TOTAL 54,435.02 NET LOAN AMOUNT 45,564.98
+Prepared By: Approved By: Disclosed to:
+QA BORROWERUAT LRA
+Remarks:

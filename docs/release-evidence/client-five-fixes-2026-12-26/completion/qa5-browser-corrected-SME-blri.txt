@@ -1,0 +1,53 @@
+Loan Star Lending Group Corp. BORROWER NO. QA5-BR-20261226
+
+BORROWER'S LOAN RELEASED INFORMATION
+
+CLIENT INFORMATION
+
+Name: QA BORROWER Manning Agency:
+Address: Principal Ship:
+
+LOAN ACCOUNT INFORMATION
+
+Loan Type: SME - Standard Loan Amount: 108,000.00
+Loan No.: QA5-20261226-SME-DATES Terms (months): 6
+Date Released: 2026-07-10 Add-on (months): 0
+Payment Starts: 08/10/26 Interest Rate: 1.75%
+Payment Ends: 01/10/27 Total Interest: 11,340.00
+Total Loan: 119,340.00
+
+CHEQUE INFORMATION
+
+Check Voucher No.: Check Number:
+Bank Name: Check Amount: 53,970.00
+Bank Account No.: Check Date: 2026-07-10
+
+AMORTIZATION SCHEDULE
+
+Due Date Bank Name Check Number Ref Account Number Amount
+08/10/26 19,890.00
+09/10/26 19,890.00
+10/10/26 19,890.00
+11/10/26 19,890.00
+12/10/26 19,890.00
+01/10/27 19,890.00
+
+PARTICULARS
+
+Approved Loan Amount Php 108,000.00
+Processing Fee 7,092.80
+Admin Cost 2,000.00
+Doc Stamp 810.00
+Security Fee 0.00
+Notary Fee 97.20
+Advance Payment 39,780.00
+Account Opening 4,250.00
+NET LOAN AMOUNT Php 53,970.00
+
+Amount in Words: Fifty Three Thousand Nine Hundred Seventy Pesos
+
+Received from LSLGC in full payment of the amount described above.
+
+Prepared By: UAT CSA Received By: QA BORROWER
+Checked By: Co-Borrower:
+Approved By: QA Five Fixes Borrower Date: 2026-07-10

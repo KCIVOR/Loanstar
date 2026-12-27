@@ -4,7 +4,7 @@ import { formatZodError } from "@/lib/api/zod-error";
 
 import { writeAuditEvent } from "@/lib/audit/writer";
 import { handleApiError, jsonOk } from "@/lib/api/handler";
-import { assertCsaCanEdit } from "@/lib/csa/application";
+import { assertCsaCanEdit, getApplicationForStaff } from "@/lib/csa/application";
 import {
   getActiveComputation,
   persistComputation,
@@ -18,6 +18,9 @@ import {
   findDuplicateAccountNos,
 } from "@/lib/computation/deduction-breakdown";
 import { assertInterviewRecordedForComputation } from "@/lib/csa/initial-interview";
+import { canCsaCounterOffer } from "@/lib/negotiation/csa-counteroffer";
+import { getNegotiation } from "@/lib/negotiation/service";
+import { notifyWorkflowEvent } from "@/lib/notifications/workflow-events";
 import { requireModulePermission } from "@/lib/permissions/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { formatDateLocal } from "@/lib/computation/release-date";
@@ -72,6 +75,7 @@ const computeSchema = z.object({
         )
         .optional(),
       advancePayment: z.number().min(0).optional(),
+      advanceMonths: z.number().int().min(0).optional(),
       previousLoanBalance: z.number().min(0).optional(),
       accountOpening: z.number().min(0).optional(),
     })
@@ -103,6 +107,9 @@ const computeSchema = z.object({
   /** Daily Interest only — CSA-entered manual payment date. Required when
    * the resolved schedule type is "daily"; ignored otherwise. */
   paymentDate: z.string().optional(),
+  /** Recalculate approved, unsigned terms on the borrower's behalf and send
+   * the file back to Committee. */
+  counteroffer: z.boolean().optional(),
   /** SME or Individual — overrides the application's own intake-level
    * payment_schedule for this computation. Omitted → defaults to the
    * application's value (unchanged behavior). CSA and Committee both may
@@ -299,7 +306,22 @@ export async function POST(request: Request, { params }: RouteParams) {
     const { id } = await params;
     const body = computeSchema.parse(await request.json());
     const supabase = await createClient();
-    const application = await assertCsaCanEdit(supabase, id);
+    // A counteroffer happens after the file has left CSA's editable statuses,
+    // so it has its own permission and status check instead.
+    let application;
+    if (body.counteroffer) {
+      await requireModulePermission("negotiation", "edit");
+      application = await getApplicationForStaff(supabase, id);
+      const negotiation = await getNegotiation(supabase, id);
+      if (!canCsaCounterOffer(application.status, negotiation?.status)) {
+        return NextResponse.json(
+          { error: "A counteroffer is only allowed on approved terms the borrower has not signed" },
+          { status: 400 },
+        );
+      }
+    } else {
+      application = await assertCsaCanEdit(supabase, id);
+    }
 
     try {
       assertInterviewRecordedForComputation(
@@ -482,10 +504,14 @@ export async function POST(request: Request, { params }: RouteParams) {
       }
     }
 
+    const previous = await getActiveComputation(supabase, id);
     const priorClassification = body.seafarerBorrowerType === undefined
-      ? (await getActiveComputation(supabase, id))?.seafarerBorrowerType ?? null
+      ? previous?.seafarerBorrowerType ?? null
       : body.seafarerBorrowerType;
-    const saved = await persistComputation(supabase, {
+    // The computations policies do not let CSA write at these statuses, so a
+    // counteroffer saves with the service client (checked above).
+    const writer = body.counteroffer ? createServiceClient() : supabase;
+    const saved = await persistComputation(writer, {
       loanApplicationId: id,
       segment,
       collateralType,
@@ -520,6 +546,7 @@ export async function POST(request: Request, { params }: RouteParams) {
       manualPaymentDate: body.paymentDate,
       monthlyIncome,
       computedBy: user.id,
+      counterofferFromStatus: body.counteroffer ? application.status : undefined,
     });
 
     await writeAuditEvent({
@@ -532,8 +559,21 @@ export async function POST(request: Request, { params }: RouteParams) {
         applicationId: id,
         principal: saved.computation.principal,
         netReleased: saved.computation.netReleased,
+        ...(body.counteroffer
+          ? {
+              trigger: "csa_counteroffer",
+              previousPrincipal: previous?.principal ?? null,
+              previousNetReleased: previous?.netReleased ?? null,
+              previousTerms: previous?.terms ?? null,
+              terms: saved.computation.terms,
+            }
+          : {}),
       },
     });
+
+    if (body.counteroffer) {
+      await notifyWorkflowEvent("revision_completed_for_committee", id, { actorId: user.id });
+    }
 
     return jsonOk({
       computation: saved.computation,

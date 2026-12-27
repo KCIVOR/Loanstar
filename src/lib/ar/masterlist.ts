@@ -15,6 +15,7 @@ import {
 } from "@/lib/ar/paid-off";
 import { generateAmortizationSchedule } from "@/lib/ar/schedule";
 import type { AmortizationInstallment } from "@/lib/ar/schedule";
+import { advancePaidAmounts, validateAdvanceMonths, validateAdvancePayment } from "@/lib/computation/advance-months";
 import { halfUp, netInstallmentDue } from "@/lib/computation/money";
 import { computeInvoiceLoan } from "@/lib/computation/invoice";
 import type { InvoiceComputeResult } from "@/lib/computation/invoice";
@@ -192,44 +193,6 @@ export async function initializeArAccount(
   const releaseDate =
     computation.releaseDate ?? new Date().toISOString().slice(0, 10);
 
-  const { data: masterlist, error: mlError } = await supabase
-    .from("masterlist")
-    .insert({
-      loan_application_id: loanApplicationId,
-      borrower_id: app.borrower_id,
-      release_file_id: releaseFileId,
-      computation_id: computation.id,
-      loan_account_no: app.application_no,
-      borrower_no: borrower?.borrowerNo ?? "",
-      borrower_name: borrower ? formatBorrowerName(borrower) : "Unknown",
-      segment,
-      loan_amount: computation.principal,
-      principal: computation.principal,
-      total_loan: computation.totalLoan,
-      net_released: computation.netReleased,
-      monthly_amortization: computation.monthlyAmortization,
-      terms: computation.terms,
-      first_payment_date: computation.firstPaymentDate,
-      release_date: releaseDate,
-      loan_type_name: computation.loanTypeName,
-      manning_agency: employment.manningAgency,
-      vessel_name: employment.vesselName,
-      coverage_ratio: computation.coverageRatio,
-      release_paths: releaseFile?.release_paths ?? [],
-      atm_bank_name: releaseFile?.atm_bank_name ?? null,
-      atm_card_last4: releaseFile?.atm_card_last4 ?? null,
-      atm_account_number: releaseFile?.atm_account_number ?? null,
-      outstanding_balance: computation.totalLoan,
-      aging_bucket: "current",
-      account_status: "active",
-    })
-    .select("id")
-    .single();
-
-  if (mlError || !masterlist) {
-    throw new Error(mlError?.message ?? "Failed to create masterlist record");
-  }
-
   // Gross (pre-discount) basis for building the real schedule — using the
   // NET totalLoan/totalInterest/monthlyAmortization here (as this used to)
   // silently diluted the discount evenly across every installment via the
@@ -321,25 +284,98 @@ export async function initializeArAccount(
     }
   }
 
+  const scheduleWithDiscount = schedule.map((row) => {
+    const unitNo = unitNoByInstallmentNo.get(row.installmentNo);
+    const percent = unitNo != null ? discountByUnit.get(unitNo) : undefined;
+    const interestPerRow = interestPerRowByInstallmentNo.get(row.installmentNo) ?? 0;
+    const discountAmount =
+      percent != null ? halfUp((percent / 100) * interestPerRow) : 0;
+    return { row, discountAmount };
+  });
+
+  // Advance payment months (Report 4): the first N installments are settled by
+  // the advance the borrower paid at release, so they start out paid.
+  const advanceByInstallmentNo = advancePaidAmounts(
+    scheduleWithDiscount.map(({ row, discountAmount }) => ({
+      installmentNo: row.installmentNo,
+      netDue: netInstallmentDue({ amountDue: row.amountDue, discountAmount }),
+    })),
+    computation.otherDeductions?.advanceMonths,
+  );
+  const advancePaidTotal = halfUp(
+    [...advanceByInstallmentNo.values()].reduce((sum, v) => sum + v, 0),
+  );
+
+  const monthsError = validateAdvanceMonths(
+    computation.otherDeductions?.advanceMonths, computation.terms, computation.paymentFrequency,
+  );
+  if (monthsError) throw new Error(monthsError);
+  const amountError = validateAdvancePayment(
+    scheduleWithDiscount.map(({ row, discountAmount }) => ({
+      installmentNo: row.installmentNo,
+      netDue: netInstallmentDue({ amountDue: row.amountDue, discountAmount }),
+    })),
+    computation.otherDeductions?.advanceMonths,
+    computation.otherDeductions?.advancePayment,
+  );
+  if (amountError) throw new Error(amountError);
+
+  const { data: masterlist, error: mlError } = await supabase
+    .from("masterlist")
+    .insert({
+      loan_application_id: loanApplicationId,
+      borrower_id: app.borrower_id,
+      release_file_id: releaseFileId,
+      computation_id: computation.id,
+      loan_account_no: app.application_no,
+      borrower_no: borrower?.borrowerNo ?? "",
+      borrower_name: borrower ? formatBorrowerName(borrower) : "Unknown",
+      segment,
+      loan_amount: computation.principal,
+      principal: computation.principal,
+      total_loan: computation.totalLoan,
+      net_released: computation.netReleased,
+      monthly_amortization: computation.monthlyAmortization,
+      terms: computation.terms,
+      first_payment_date: computation.firstPaymentDate,
+      release_date: releaseDate,
+      loan_type_name: computation.loanTypeName,
+      manning_agency: employment.manningAgency,
+      vessel_name: employment.vesselName,
+      coverage_ratio: computation.coverageRatio,
+      release_paths: releaseFile?.release_paths ?? [],
+      atm_bank_name: releaseFile?.atm_bank_name ?? null,
+      atm_card_last4: releaseFile?.atm_card_last4 ?? null,
+      atm_account_number: releaseFile?.atm_account_number ?? null,
+      outstanding_balance: halfUp(computation.totalLoan - advancePaidTotal),
+      aging_bucket: "current",
+      account_status: "active",
+    })
+    .select("id")
+    .single();
+
+  if (mlError || !masterlist) {
+    throw new Error(mlError?.message ?? "Failed to create masterlist record");
+  }
+
   const { error: schedError } = await supabase.from("amortization_schedules").insert(
-    schedule.map((row) => {
-      const unitNo = unitNoByInstallmentNo.get(row.installmentNo);
-      const percent = unitNo != null ? discountByUnit.get(unitNo) : undefined;
-      const interestPerRow = interestPerRowByInstallmentNo.get(row.installmentNo) ?? 0;
-      const discountAmount =
-        percent != null ? halfUp((percent / 100) * interestPerRow) : 0;
-      const initialStatus = initialScheduleRowStatus({
-        amountDue: row.amountDue,
-        discountAmount,
-        releaseDate,
-      });
+    scheduleWithDiscount.map(({ row, discountAmount }) => {
+      const advancePaid = advanceByInstallmentNo.get(row.installmentNo) ?? 0;
+      const initialStatus = advancePaid > 0
+        ? { status: "paid" as const, paidAt: releaseDate }
+        : initialScheduleRowStatus({
+            amountDue: row.amountDue,
+            discountAmount,
+            releaseDate,
+          });
       return {
         masterlist_id: masterlist.id,
         installment_no: row.installmentNo,
         due_date: row.dueDate,
         amount_due: row.amountDue,
         discount_amount: discountAmount,
-        amount_paid: 0,
+        amount_paid: advancePaid,
+        advance_paid_amount: advancePaid,
         line_type: row.lineType ?? "standard",
         status: initialStatus.status,
         paid_at: initialStatus.paidAt,

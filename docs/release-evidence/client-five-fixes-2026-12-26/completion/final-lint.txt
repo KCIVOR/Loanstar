@@ -1,0 +1,7 @@
+
+C:\Users\Rovick\Desktop\Loanstar System\loanstar\.worktrees\client-five-fixes-release\src\components\csa\ComputationPanel.tsx
+   882:6  warning  React Hook useEffect has a missing dependency: 'computation'. Either include it or remove the dependency array         react-hooks/exhaustive-deps
+   955:6  warning  React Hook useEffect has a missing dependency: 'maxMonthsFor'. Either include it or remove the dependency array        react-hooks/exhaustive-deps
+  1095:6  warning  React Hook useMemo has a missing dependency: 'selectedScheduleType'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 3 problems (0 errors, 3 warnings)

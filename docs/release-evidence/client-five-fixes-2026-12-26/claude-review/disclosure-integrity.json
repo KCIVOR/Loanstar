@@ -1,0 +1,20 @@
+[
+  {
+    "segment": "SF",
+    "id": "e4f1169f-aa26-4219-8db9-a8ed2f9de0e8",
+    "templateVersionId": "1f0a5a83-ba8a-43f5-8a54-1bec9e25c2b6",
+    "signedAt": "2026-12-26T14:09:57.769+00:00",
+    "sha256": "8e17bd175ee220562924ced8e68fe518f73fc34db27f03fd44854f0045286024",
+    "storedHashMatches": true,
+    "signatureTimestampUnchanged": true
+  },
+  {
+    "segment": "SME",
+    "id": "e655f9a7-9a1b-492e-a93b-a07240dfc419",
+    "templateVersionId": "1f0a5a83-ba8a-43f5-8a54-1bec9e25c2b6",
+    "signedAt": null,
+    "sha256": "023a1a1de1d892815f6c103f762e05d0195936b9f9991dab68d93088d73e8e38",
+    "storedHashMatches": true,
+    "signatureTimestampUnchanged": true
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "sha": "863e5cfb0d1d25d7f3e569d7e1868c68b3183ddf",
+  "state": "success",
+  "checkedAt": "2026-12-26T16:34:19.299Z",
+  "statuses": [
+    {
+      "state": "success",
+      "context": "Vercel",
+      "url": "https://vercel.com/kcivors-projects/loanstar/9tYVP7Z3YLbx9fdny7YwXKhJ4Nta",
+      "description": "Deployment has completed"
+    }
+  ],
+  "deployments": [
+    {
+      "id": 8865374557,
+      "sha": "863e5cfb0d1d25d7f3e569d7e1868c68b3183ddf",
+      "environment": "Production",
+      "statuses": [
+        {
+          "state": "success",
+          "url": "https://loanstar-9eq8ks8sw-kcivors-projects.vercel.app",
+          "description": "Deployment has completed"
+        }
+      ]
+    }
+  ]
+}

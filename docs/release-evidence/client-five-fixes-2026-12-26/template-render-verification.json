@@ -1,0 +1,18 @@
+{
+  "project": "ddsvqjaknuniekygpbdr",
+  "templateSha256": "a3d716c3b73d7b37f9b7e131f4c4ce34e334ae1a75e8ba6665133f20327690e7",
+  "storageBytesEqual": true,
+  "method": "read-only context loader and local PDF render; no generated_documents or storage writes",
+  "cases": [
+    {
+      "case": "SF",
+      "bytes": 48118,
+      "rendered": true
+    },
+    {
+      "case": "SME",
+      "bytes": 49279,
+      "rendered": true
+    }
+  ]
+}

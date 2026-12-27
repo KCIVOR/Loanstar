@@ -1,0 +1,36 @@
+{
+  "npmTest": {
+    "exitCode": 0,
+    "total": 2541,
+    "passed": 2532,
+    "failed": 0,
+    "optInSkipped": 9
+  },
+  "defaultTypecheckIncludingTests": {
+    "exitCode": 0,
+    "errors": 0
+  },
+  "productionBuild": {
+    "exitCode": 0,
+    "typeCheckingEnabled": true,
+    "configuration": "default tsconfig.json, tests included"
+  },
+  "changedFileEslint": {
+    "exitCode": 0,
+    "errors": 0,
+    "existingWarnings": 3,
+    "fullRepositoryLint": false
+  },
+  "liveRendererChecks": {
+    "exitCode": 0,
+    "passed": 7,
+    "failed": 0,
+    "unconfiguredGoldenSkipped": 1
+  },
+  "markdownLinks": {
+    "checked": 4,
+    "missing": 0
+  },
+  "productionMutations": false,
+  "pushed": false
+}

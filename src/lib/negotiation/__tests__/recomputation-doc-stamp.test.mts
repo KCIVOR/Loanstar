@@ -52,7 +52,7 @@ for (const [role, run] of Object.entries(compute)) {
         const db = database("seafarer", 0.0199, 0.0199);
         const { computation: c } = await run(db, { ...input, inputMode: mode });
         assert.equal(c.docStamp, Math.round(c.principal * 0.0075 * 90 / 365 * 100) / 100);
-        assert.ok(Math.abs((mode === "NET_SARADO" ? c.netReleased : c.netReleased + c.securityFee) - 100000) <= 0.01);
+        assert.ok(Math.abs((mode === "NET_SARADO" ? c.netReleased : c.netReleased + c.securityFee + c.otherDeductionsTotal) - 100000) <= 0.01);
       });
     }
     it("includes the 22nd cutoff through the actual final payment date", async () => {

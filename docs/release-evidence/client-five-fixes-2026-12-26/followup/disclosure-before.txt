@@ -1,0 +1,56 @@
+✔ pesosInWords spells whole-peso amounts (3.0377ms)
+✔ pesosAndCentavosInWords adds a Cents clause only when non-zero (0.5341ms)
+✔ countInWords uses the 'Six (6)' house style (0.5818ms)
+✔ pctInWords spells the monthly rate LSLGC-style (0.3851ms)
+✔ printing context uses the saved prorated stamp and reconciled fee components (35.8135ms)
+✔ with_pdc context disburses via Bank (check) (4.9844ms)
+✔ without_pdc context disburses via CASH (3.257ms)
+✔ borrower classification reaches templates without replacing people or amounts (9.645ms)
+✔ particulars and money fields are formatted (2.1252ms)
+✔ Seafarer context keeps Seafarer loan receivable and no SME keys (6.0213ms)
+✔ SME context uses business fields and SME loan receivable (5.6699ms)
+✔ v2 LSLGC merge keys are present and segment-aware (5.4602ms)
+✔ servicing-document keys: loan-derived slots filled, uncaptured stay empty (3.0614ms)
+✔ audit fix: preparedBy/approvedBy resolve from the caller-supplied names; checkedBy stays blank (5.4536ms)
+✔ audit fix: checkVoucherNo derives from the loan account no.'s LA->CV prefix swap; checkNumber/checkDate stay blank (no source) (5.1527ms)
+✔ collateral gap fix: vehicles/properties come from the CI inspection, not hardcoded empty (7.66ms)
+✔ SF source-document keys: long-form payment dates and the terms + add-on interest period (3.8344ms)
+✔ SF Loan Information keys: interest split, fee rate, other-deduction cells (3.9359ms)
+✔ schedule flags follow the computation's payment frequency; mortgage flag follows the collateral (24.099ms)
+✔ schedule-specific agreement fields come from the check schedule (3.0048ms)
+✔ bank authorization accounts: application-form bank list first, else the financial-info account (7.3492ms)
+✔ Loan Information rates follow the calculator: fee / principal loan, three decimals (2.4833ms)
+✖ Disclosure non-finance total includes the printed repayment and account-opening deductions (11.148ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 22
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 689.563
+
+✖ failing tests:
+
+test at src\lib\lra\__tests__\template-context.test.mts:1:15706
+✖ Disclosure non-finance total includes the printed repayment and account-opening deductions (11.148ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + '10,000.00'
+  - '54,330.00'
+
+      at TestContext.<anonymous> (C:\Users\Rovick\Desktop\Loanstar System\loanstar\.worktrees\client-five-fixes-release\src\lib\lra\__tests__\template-context.test.mts:520:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '10,000.00',
+    expected: '54,330.00',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

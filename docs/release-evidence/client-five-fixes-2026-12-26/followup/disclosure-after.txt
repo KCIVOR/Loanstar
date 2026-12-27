@@ -1,0 +1,31 @@
+✔ pesosInWords spells whole-peso amounts (1.5294ms)
+✔ pesosAndCentavosInWords adds a Cents clause only when non-zero (0.2513ms)
+✔ countInWords uses the 'Six (6)' house style (0.2542ms)
+✔ pctInWords spells the monthly rate LSLGC-style (0.3415ms)
+✔ printing context uses the saved prorated stamp and reconciled fee components (18.1318ms)
+✔ with_pdc context disburses via Bank (check) (1.043ms)
+✔ without_pdc context disburses via CASH (0.968ms)
+✔ borrower classification reaches templates without replacing people or amounts (5.0689ms)
+✔ particulars and money fields are formatted (1.9888ms)
+✔ Seafarer context keeps Seafarer loan receivable and no SME keys (3.7321ms)
+✔ SME context uses business fields and SME loan receivable (0.9412ms)
+✔ v2 LSLGC merge keys are present and segment-aware (1.5655ms)
+✔ servicing-document keys: loan-derived slots filled, uncaptured stay empty (1.9362ms)
+✔ audit fix: preparedBy/approvedBy resolve from the caller-supplied names; checkedBy stays blank (1.56ms)
+✔ audit fix: checkVoucherNo derives from the loan account no.'s LA->CV prefix swap; checkNumber/checkDate stay blank (no source) (3.2761ms)
+✔ collateral gap fix: vehicles/properties come from the CI inspection, not hardcoded empty (4.2114ms)
+✔ SF source-document keys: long-form payment dates and the terms + add-on interest period (1.7751ms)
+✔ SF Loan Information keys: interest split, fee rate, other-deduction cells (1.708ms)
+✔ schedule flags follow the computation's payment frequency; mortgage flag follows the collateral (10.3251ms)
+✔ schedule-specific agreement fields come from the check schedule (1.0356ms)
+✔ bank authorization accounts: application-form bank list first, else the financial-info account (2.4321ms)
+✔ Loan Information rates follow the calculator: fee / principal loan, three decimals (1.9114ms)
+✔ Disclosure non-finance total includes the printed repayment and account-opening deductions (3.056ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 462.2575

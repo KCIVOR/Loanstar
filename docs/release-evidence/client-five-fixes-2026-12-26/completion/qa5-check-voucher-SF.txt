@@ -1,0 +1,37 @@
+Loan Star Lending Group Corp.
+
+4th Floor, Carson Building, Orense St. Corner Del Carmen St., Guadalupe Nuevo, 1212 Makati City, Philippines
+
+PHP 45,564.98 CHECK VOUCHER
+
+Date: 2026-11-12
+
+BORROWER: QA BORROWER ADDRESS:
+
+DETAILS OF PAYMENT: SEAFARER LOAN – QA5-20261226-SF
+
+Bank Name Account No. Check No. Check Amount Date
+45,564.98 2026-11-12
+
+Amount in Words: Forty Five Thousand Five Hundred Sixty Four Pesos
+
+Account Description Account Code Debit Credit
+Loans Receivable - Seafarer Loan 1100001 100,000.00
+Bank 1100115 45,564.98
+Processing Fee 5003010 6,000.00
+Admin Cost 5003012 3,643.24
+Doc Stamp 5003014 441.78
+Security Fee 2100002 1,750.00
+Notary Fee 5003011 100.00
+Account Receivable - Advance Payment 5003015 38,000.00
+Account Opening 4,500.00
+
+Received from Loan Star Lending Group Corp. the amount of Forty Five Thousand Five Hundred Sixty Four
+Pesos in full payment of the above account.
+
+Prepared by: UAT LRA Checked by: Approved by:
+
+
+
+Received by: ____________________________
+QA BORROWER — Borrower

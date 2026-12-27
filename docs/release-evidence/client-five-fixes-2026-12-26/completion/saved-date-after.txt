@@ -1,0 +1,20 @@
+✔ Seafarer day 31 clamps February and returns to 31 in March in document PDC rows (11.7823ms)
+✔ sme: document PDCs retain a release-based anchor despite legacy due_day 31 (0.8774ms)
+✔ individual: document PDCs retain a release-based anchor despite legacy due_day 31 (0.5136ms)
+✔ monthly document dates use the saved SME schedule instead of recomputing Seafarer dates (0.521ms)
+✔ legacy document dates without a saved first payment retain the existing fallback (0.8293ms)
+✔ particulars still show the 4 original fees when everything else is zero (no regression) (0.6182ms)
+✔ Notary Fee appears (with its GL code) only when non-zero (1.2123ms)
+✔ Chattel Mortgage Fee appears only when the computation has one (0.8928ms)
+✔ Other Deductions expand into one row per real entry (Previous Loan Balance, Advance Payment, Offset) (1.0408ms)
+✔ particulars order: fixed 4, then Notary Fee, then Chattel Mortgage Fee, then Other Deductions (0.5299ms)
+✔ F2 BLRI data — Del Poso field values match sample (7.8715ms)
+✔ BLRI fallback PDC schedule clamps to Feb 28 instead of overflowing to March (month-overflow bug fix, 2026-08-30) (0.7049ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2322.2387

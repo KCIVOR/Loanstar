@@ -1,0 +1,96 @@
+[
+  {
+    "file": "followup-chromium-SF-cash_voucher.pdf",
+    "engine": "chromium",
+    "pages": 1,
+    "requiredValues": [
+      "38,000.00",
+      "4,500.00",
+      "45,564.98",
+      "Seafarer Loan",
+      "5003015"
+    ],
+    "accessibilityReferencesVerified": 140,
+    "strictPdfParse": true
+  },
+  {
+    "file": "followup-chromium-SF-check_voucher.pdf",
+    "engine": "chromium",
+    "pages": 1,
+    "requiredValues": [
+      "38,000.00",
+      "4,500.00",
+      "45,564.98",
+      "Seafarer Loan",
+      "5003015"
+    ],
+    "accessibilityReferencesVerified": 134,
+    "strictPdfParse": true
+  },
+  {
+    "file": "followup-chromium-SF-disclosure_statement.pdf",
+    "engine": "chromium",
+    "pages": 1,
+    "requiredValues": [
+      "38,000.00",
+      "4,500.00",
+      "45,564.98",
+      "54,435.02"
+    ],
+    "accessibilityReferencesVerified": 254,
+    "strictPdfParse": true
+  },
+  {
+    "file": "followup-chromium-SME-cash_voucher.pdf",
+    "engine": "chromium",
+    "pages": 1,
+    "requiredValues": [
+      "39,780.00",
+      "4,250.00",
+      "53,970.00",
+      "Business Loan",
+      "5003015"
+    ],
+    "accessibilityReferencesVerified": 140,
+    "strictPdfParse": true
+  },
+  {
+    "file": "followup-chromium-SME-check_voucher.pdf",
+    "engine": "chromium",
+    "pages": 1,
+    "requiredValues": [
+      "39,780.00",
+      "4,250.00",
+      "53,970.00",
+      "Business Loan",
+      "5003015"
+    ],
+    "accessibilityReferencesVerified": 134,
+    "strictPdfParse": true
+  },
+  {
+    "file": "followup-chromium-SME-disclosure_statement.pdf",
+    "engine": "chromium",
+    "pages": 1,
+    "requiredValues": [
+      "39,780.00",
+      "4,250.00",
+      "53,970.00",
+      "54,030.00"
+    ],
+    "accessibilityReferencesVerified": 254,
+    "strictPdfParse": true
+  },
+  {
+    "file": "followup-cash_voucher.pdf",
+    "engine": "pdfmake, actual egolite LRA generation",
+    "pages": 1,
+    "passed": true
+  },
+  {
+    "file": "followup-disclosure_statement.pdf",
+    "engine": "pdfmake, actual egolite LRA generation",
+    "pages": 2,
+    "passed": true
+  }
+]

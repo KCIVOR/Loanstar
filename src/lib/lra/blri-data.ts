@@ -36,6 +36,7 @@ export type BlriData = {
 };
 
 const ACCOUNT_CODES = {
+  advancePayment: "5003015",
   loansReceivable: "1100001",
   processingFee: "5003010",
   securityFee: "2100002",
@@ -77,11 +78,15 @@ export function buildBlriData(input: {
   const releaseDate = input.computation.releaseDate
     ? new Date(input.computation.releaseDate)
     : new Date();
-  const firstPayment = computeFirstPaymentDate(
-    releaseDate,
-    input.computation.addonMonths,
-    input.computation.dueDay ?? 10,
-  );
+  // Persisted dates already include the segment's scheduling rules. Reusing
+  // them keeps printed dates aligned with PDC encoding and Accounting's ledger.
+  const firstPayment = input.computation.firstPaymentDate
+    ? new Date(`${input.computation.firstPaymentDate}T00:00:00`)
+    : computeFirstPaymentDate(
+        releaseDate,
+        input.computation.addonMonths,
+        input.computation.dueDay ?? 10,
+      );
 
   const lineByKey = Object.fromEntries(
     input.computation.lineItems.map((item) => [item.key, item.amount]),
@@ -137,7 +142,12 @@ export function buildBlriData(input: {
     });
   }
   for (const row of buildDeductionBreakdownRows(input.computation.otherDeductions)) {
-    particulars.push({ label: row.label, amount: row.amount, accountCode: "" });
+    particulars.push({
+      label: row.label,
+      amount: row.amount,
+      // Client's Check/Cash Voucher code for this line (SF and SME workbooks).
+      accountCode: row.label === "Advance Payment" ? ACCOUNT_CODES.advancePayment : "",
+    });
   }
 
   let pdcSchedule: BlriPdcRow[];
